@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>Vini Jr: Run to Goal | Parthiv Farazi</title>
+    <meta name="description" content="A Game Boy Advance game written in C, playable in the browser." />
+    <meta name="theme-color" content="#0e1428" />
+    <style>
+      :root {
+        --ink: #0e1428;
+        --panel: #172044;
+        --line: #2a376b;
+        --text: #eef1fb;
+        --muted: #9aa6cf;
+        --gold: #e4b028;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; background: var(--ink); color: var(--text); }
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+      }
+      main { max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; }
+      a { color: inherit; }
+      .back {
+        display: inline-flex; align-items: center; gap: 7px; margin-bottom: 14px; padding: 7px 13px;
+        border: 1px solid var(--line); border-radius: 8px; font-size: 14.5px; font-weight: 500; text-decoration: none;
+      }
+      .back:hover { border-color: var(--muted); }
+      h1 { margin: 0 0 6px; font-size: clamp(26px, 5vw, 36px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; }
+      .lede { margin: 0 0 16px; color: var(--muted); font-size: 16px; }
+
+      .screen {
+        position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 12px;
+        background: #000; aspect-ratio: 3 / 2;
+      }
+      canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+      .cover {
+        position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center;
+        background: rgba(14, 20, 40, 0.92);
+      }
+      .cover[hidden] { display: none; }
+      .play {
+        padding: 14px 28px; border: 0; border-radius: 10px; background: var(--gold); color: #1a1405;
+        font: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
+      }
+      .play:disabled { opacity: 0.6; cursor: default; }
+      .status { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+
+      .pad {
+        display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
+        margin-top: 16px; touch-action: none; user-select: none; -webkit-user-select: none;
+      }
+      .dpad { display: grid; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(3, 56px); }
+      .btn {
+        display: grid; place-items: center; border: 1px solid var(--line); background: var(--panel); color: var(--text);
+        font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; touch-action: none;
+      }
+      .btn.is-down { background: var(--gold); border-color: var(--gold); color: #1a1405; }
+      .dpad .btn { border-radius: 10px; font-size: 20px; }
+      .up { grid-area: 1 / 2; } .left { grid-area: 2 / 1; } .right { grid-area: 2 / 3; } .down { grid-area: 3 / 2; }
+      .middle { display: grid; gap: 10px; justify-items: center; }
+      .middle .btn { width: 92px; height: 38px; border-radius: 999px; font-size: 13px; }
+      .actions { display: grid; justify-items: center; gap: 6px; }
+      .actions .btn { width: 84px; height: 84px; border-radius: 50%; font-size: 22px; }
+      .actions span { color: var(--muted); font-size: 12.5px; }
+
+      .help { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+      .help h2 { margin: 0 0 8px; font-size: 18px; font-weight: 650; }
+      .help p, .help li { color: var(--muted); font-size: 15px; }
+      .help ul { margin: 0 0 12px; padding-left: 20px; }
+      .help strong { color: var(--text); font-weight: 600; }
+      kbd {
+        padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px;
+        background: var(--panel); color: var(--text); font: inherit; font-size: 13px;
+      }
+      @media (max-width: 430px) {
+        .pad { gap: 8px; }
+        .dpad { grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); }
+        .middle .btn { width: 76px; height: 36px; font-size: 12px; }
+        .actions .btn { width: 72px; height: 72px; }
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .pad { opacity: 0.9; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/"><span aria-hidden="true">←</span> Back to portfolio</a>
+      <h1>Vini Jr: Run to Goal</h1>
+      <p class="lede">A Game Boy Advance game written in C. It is running here on a Game Boy Advance emulator, in your browser.</p>
+
+      <div class="screen">
+        <canvas id="screen" width="240" height="160" aria-label="Game screen"></canvas>
+        <div class="cover" id="cover">
+          <div>
+            <button class="play" id="play" type="button" disabled>Loading</button>
+            <p class="status" id="status">Starting the emulator.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pad" aria-label="Game controls">
+        <div class="dpad">
+          <button class="btn up" type="button" data-key="Up" aria-label="Up">▲</button>
+          <button class="btn left" type="button" data-key="Left" aria-label="Left">◀</button>
+          <button class="btn right" type="button" data-key="Right" aria-label="Right">▶</button>
+          <button class="btn down" type="button" data-key="Down" aria-label="Down">▼</button>
+        </div>
+        <div class="middle">
+          <button class="btn" type="button" data-key="Start">START</button>
+          <button class="btn" type="button" data-key="Select">SELECT</button>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" data-key="A" aria-label="A, sprint">A</button>
+          <span>Sprint</span>
+        </div>
+      </div>
+
+      <section class="help">
+        <h2>How to play</h2>
+        <ul>
+          <li>Press <strong>START</strong>, then dribble Vini Jr past the defenders into the goal on the right.</li>
+          <li>Hold <strong>A</strong> to sprint while the bar lasts. Three tackles end the game, and five goals win it.</li>
+          <li>On a keyboard: arrow keys to move, <kbd>X</kbd> or <kbd>Space</kbd> to sprint, <kbd>Enter</kbd> for START, <kbd>Backspace</kbd> for SELECT.</li>
+        </ul>
+        <p>
+          The game is a real Game Boy Advance cartridge file. The emulator is
+          <a href="https://mgba.io/" target="_blank" rel="noopener noreferrer">mGBA</a>, an open-source project, compiled for the web.
+        </p>
+      </section>
+    </main>
+
+    <script type="module">
+      import mGBA from './mgba.wrapper.js';
+
+      const canvas = document.getElementById('screen');
+      const cover = document.getElementById('cover');
+      const play = document.getElementById('play');
+      const status = document.getElementById('status');
+
+      const KEYS = {
+        ArrowUp: 'Up', ArrowDown: 'Down', ArrowLeft: 'Left', ArrowRight: 'Right',
+        Enter: 'Start', Backspace: 'Select', x: 'A', X: 'A', ' ': 'A', z: 'B', Z: 'B',
+      };
+
+      let emulator = null;
+      const held = new Set();
+
+      // The game reads its buttons once per frame, so a very quick tap could fall
+      // between two reads. Every press is held for at least this long.
+      const MIN_HOLD_MS = 80;
+      const pressedAt = new Map();
+      const releaseTimers = new Map();
+
+      const setButton = (name, down) => {
+        if (!emulator) return;
+        document.querySelectorAll(`[data-key="${name}"]`).forEach((el) => el.classList.toggle('is-down', down));
+        if (down) {
+          clearTimeout(releaseTimers.get(name));
+          if (!held.has(name)) {
+            held.add(name);
+            pressedAt.set(name, performance.now());
+            emulator.buttonPress(name);
+          }
+          return;
+        }
+        if (!held.has(name)) return;
+        const wait = Math.max(0, MIN_HOLD_MS - (performance.now() - pressedAt.get(name)));
+        clearTimeout(releaseTimers.get(name));
+        releaseTimers.set(name, setTimeout(() => {
+          held.delete(name);
+          emulator.buttonUnpress(name);
+        }, wait));
+      };
+
+      // On-screen buttons: each one tracks its own finger, so two can be held at once.
+      document.querySelectorAll('[data-key]').forEach((el) => {
+        const name = el.dataset.key;
+        el.addEventListener('pointerdown', (event) => { event.preventDefault(); el.setPointerCapture(event.pointerId); setButton(name, true); });
+        ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((type) => el.addEventListener(type, () => setButton(name, false)));
+        el.addEventListener('contextmenu', (event) => event.preventDefault());
+      });
+
+      window.addEventListener('keydown', (event) => {
+        const name = KEYS[event.key];
+        if (!name || !emulator) return;
+        event.preventDefault();
+        setButton(name, true);
+      });
+      window.addEventListener('keyup', (event) => {
+        const name = KEYS[event.key];
+        if (name) setButton(name, false);
+      });
+      window.addEventListener('blur', () => [...held].forEach((name) => setButton(name, false)));
+
+      const fail = (message) => { status.textContent = message; play.textContent = 'Could not start'; play.disabled = true; };
+
+      try {
+        if (!window.crossOriginIsolated) throw new Error('isolation');
+        const [module, rom] = await Promise.all([
+          mGBA({ canvas }),
+          fetch('./vinirun.gba').then((response) => {
+            if (!response.ok) throw new Error('rom');
+            return response.arrayBuffer();
+          }),
+        ]);
+        await module.FSInit();
+        const path = `${module.filePaths().gamePath}/vinirun.gba`;
+        module.FS.writeFile(path, new Uint8Array(rom));
+        // Always start from the title screen: no resuming a saved moment from an earlier visit.
+        module.setCoreSettings({ autoSaveStateEnable: false, restoreAutoSaveStateOnLoad: false });
+        // The page handles the keyboard itself, so the same mapping works everywhere.
+        module.toggleInput(false);
+
+        play.disabled = false;
+        play.textContent = 'Play';
+        status.textContent = 'Ready.';
+        play.addEventListener('click', () => {
+          if (!module.loadGame(path)) return fail('The game file did not load.');
+          emulator = module;
+          cover.hidden = true;
+        }, { once: true });
+      } catch (error) {
+        fail(error.message === 'isolation'
+          ? 'This browser tab is missing the settings the emulator needs. Try reloading the page.'
+          : 'The emulator could not start in this browser.');
+        console.error(error);
+      }
+    </script>
+  </body>
+</html>

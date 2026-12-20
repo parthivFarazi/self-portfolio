@@ -28,10 +28,10 @@ export function ArchivePanel({ width = 900, height = 780 }: PanelProps) {
             The Whispering Archive · Vol. III
           </div>
           <h1 style={{ font: 'italic 38px/1.1 var(--rw-serif)', margin: '8px 0 4px', color: '#2a1a0e', whiteSpace: 'nowrap' }}>
-            490,000<br/>whispers, indexed.
+            493,000<br/>whispers, indexed.
           </h1>
           <div style={{ font: '11.5px var(--rw-mono)', color: '#7a5a30', marginBottom: 14 }}>
-            2024 · FAISS · Gemma-3 · PACE H100 cluster
+            2025 · FAISS · EmbeddingGemma · PACE H100 cluster
           </div>
 
           <div style={{
@@ -103,7 +103,7 @@ export function ArchivePanel({ width = 900, height = 780 }: PanelProps) {
 
             <div style={{ font: '16px/1.55 var(--rw-serif)', color: '#2a1a0e', marginBottom: 12 }}>
               <div style={{ font: '9.5px var(--rw-mono)', letterSpacing: '.16em', color: '#7a5a30', marginBottom: 5, textTransform: 'uppercase' }}>readme · excerpt</div>
-              A semantic search engine over 490k quotations. Encodes each quote with Gemma-3 embeddings, indexes them in FAISS, and serves nearest-neighbor retrieval in single-digit milliseconds. Trained on the PACE H100 cluster at Georgia Tech.
+              A semantic search engine over 493,000 quotations. Encodes each quote with EmbeddingGemma-300m, indexes them in FAISS, and finds the nearest quotes in under 100 milliseconds. The index was built on the PACE cluster at Georgia Tech.
             </div>
 
             <div style={{ font: '10px/1.6 "JetBrains Mono", monospace', color: '#5a3e20', background: 'rgba(120,90,40,.08)', border: '1px solid rgba(120,90,40,.2)', padding: '8px 10px', marginBottom: 12 }}>
@@ -140,7 +140,7 @@ export function ArchivePanel({ width = 900, height = 780 }: PanelProps) {
 
           <div style={{ marginTop: 16, paddingTop: 12, borderTop: '1px solid #b89860' }}>
             <P2StatStrip
-              items={[['490k+', 'quotes'], ['<5ms', 'retrieval'], ['H100', 'PACE cluster'], ['Gemma-3', 'FAISS']]}
+              items={[['493k', 'quotes'], ['<100ms', 'retrieval'], ['H100', 'PACE cluster'], ['25 min', 'to build the index']]}
               accent="#c44a3a"
               labelColor="#7a5a30"
               valueColor="#2a1a0e"

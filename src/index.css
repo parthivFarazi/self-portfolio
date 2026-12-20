@@ -226,3 +226,40 @@ body,
 *::after {
   box-sizing: border-box;
 }
+
+/* ── Moving between pages ───────────────────────────────────────────────
+   The portfolio's own pages change in place. The old page fades into the new
+   one, and a project's name and diagram travel from its row on the home page
+   to their place on its own page, and back. */
+.vt-shared h3,
+.v2-page-head h1,
+.vr-header h1 {
+  width: fit-content;
+  view-transition-name: project-title;
+}
+
+.vt-shared .bd-emblem,
+.bd-crest .bd-emblem {
+  view-transition-name: project-mark;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+  animation-timing-function: ease;
+}
+
+::view-transition-group(project-title),
+::view-transition-group(project-mark) {
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* The two sizes of a name fade through each other instead of stretching. */
+::view-transition-old(project-title),
+::view-transition-new(project-title) {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  object-position: left center;
+}

@@ -1,0 +1,170 @@
+/* A project's own page. Shares the paper, ink and buttons of the other detail pages. */
+
+.wk-shell {
+  max-width: 900px;
+}
+
+.wk-meta {
+  margin: 6px 0 12px;
+  color: var(--pg-accent);
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.wk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.wk-part {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid color-mix(in srgb, var(--pg-accent) 24%, transparent);
+}
+
+.wk-part h2 {
+  margin: 0 0 10px;
+  color: var(--pg-accent);
+  font-family: var(--rw-serif);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 1.15;
+}
+
+.wk-part > p {
+  max-width: 700px;
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.wk-part > p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* ── Pictures ───────────────────────────────────────────────────────── */
+
+.wk-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.wk-figures[data-count='1'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.wk-figures.is-tall {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 720px;
+}
+
+.wk-figures figure {
+  margin: 0;
+}
+
+.wk-figures img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--vr-line);
+  border-radius: 12px;
+  background: #10130f;
+}
+
+.wk-figures.is-tall img {
+  border-radius: 18px;
+}
+
+.wk-figures img.is-pixelated {
+  image-rendering: pixelated;
+}
+
+.wk-figures figcaption {
+  margin-top: 8px;
+  color: var(--vr-muted);
+  font-size: 14px;
+}
+
+/* ── Skills and the way onwards ─────────────────────────────────────── */
+
+.wk-skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wk-skills li {
+  padding: 6px 12px;
+  border: 1px solid var(--vr-line);
+  border-radius: 999px;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--pg-accent) 13%, transparent);
+  font-size: 15px;
+}
+
+.wk-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid color-mix(in srgb, var(--pg-accent) 24%, transparent);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.wk-next a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .wk-figures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wk-figures.is-tall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .wk-figures.is-tall img {
+    border-radius: 10px;
+  }
+
+  .wk-figures.is-tall figcaption {
+    font-size: 12.5px;
+  }
+}
+
+/* ── The project's own colour ───────────────────────────────────────── */
+
+.wk-page .vr-btn-primary {
+  border-color: var(--pg-accent);
+  background: var(--pg-accent);
+}
+
+.wk-page .vr-btn-primary:hover {
+  filter: brightness(1.12);
+}
+
+.wk-next a {
+  text-decoration-color: var(--pg-accent);
+}
+
+/* The game's title is set in the pixel font. */
+.wk-page .vr-header h1.is-pixel {
+  font-family: var(--rw-pixel);
+  font-size: clamp(30px, 4.6vw, 46px);
+  letter-spacing: 0;
+  line-height: 1.1;
+}

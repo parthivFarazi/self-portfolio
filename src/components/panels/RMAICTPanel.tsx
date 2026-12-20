@@ -54,12 +54,12 @@ export function RMAICTPanel({ width = 760, height = 850 }: PanelProps) {
             fontStyle: 'italic',
             maxWidth: 580,
           }}>
-            "First the model only read receipts. Then we taught it invoices — same architecture, two more weekends of training. The Donut, now reading two languages."
+            "First the model only read receipts. Then I started teaching it invoices, which needed a format of their own."
           </div>
 
           <div style={{ marginTop: 'auto', paddingTop: 16, borderTop: '1px solid rgba(245,217,122,.2)' }}>
             <P2StatStrip
-              items={[['1,000+', 'receipts processed'], ['3 hrs', 'saved per day'], ['+2 hrs', 'invoice transfer learning']]}
+              items={[['1,000+', 'receipts for fine-tuning'], ['2 hrs', 'saved per week'], ['Invoices', 'in progress']]}
               accent="#c44a3a"
               labelColor="rgba(245,217,122,.55)"
               valueColor="#fffaee"

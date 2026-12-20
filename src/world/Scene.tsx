@@ -17,6 +17,33 @@ import { useGame } from '@/state/gameStore';
 // the world renders its first frame before the composer code arrives.
 const PostFX = lazy(() => import('./PostFX'));
 
+/**
+ * A frame tick that still resolves while the document is hidden.
+ *
+ * rAF callbacks are only queued against a *rendering opportunity*, and a
+ * hidden document never gets one — so a load that begins in a background tab,
+ * or on a phone that locks mid-load, parks every rAF in the readiness chain
+ * indefinitely and the loading screen never lifts. setTimeout keeps running
+ * when hidden, so whichever fires first wins.
+ */
+// Longest the loading screen may wait on the full preload + shader-compile
+// path before revealing the world regardless. Fast connections finish the
+// real chain well inside this and never hit it.
+const REVEAL_CAP_MS = 2500;
+
+function nextFrame(): Promise<void> {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      resolve();
+    };
+    requestAnimationFrame(finish);
+    window.setTimeout(finish, 32); // ~2 frames at 60fps
+  });
+}
+
 export function Scene({ onReady }: { onReady?: () => void }) {
   const liteWorld = useMemo(() => {
     // ?lite=1 / ?lite=0 lets you force lite-world on/off for testing
@@ -45,7 +72,7 @@ export function Scene({ onReady }: { onReady?: () => void }) {
 
   return (
     <Canvas
-      shadows
+      shadows={!new URLSearchParams(window.location.search).get('noshadow')}
       dpr={dpr}
       gl={{
         // All rendering goes through the EffectComposer's offscreen target
@@ -76,18 +103,25 @@ export function Scene({ onReady }: { onReady?: () => void }) {
           // AND its shaders have compiled (KHR_parallel_shader_compile —
           // ~99% iOS support). Otherwise the chunks land during the first
           // seconds of play and each first-draw compile drops frames.
-          const ready = () => requestAnimationFrame(() => requestAnimationFrame(() => onReady()));
+          let revealed = false;
+          const reveal = () => {
+            if (revealed) return;
+            revealed = true;
+            onReady();
+          };
+          const ready = () => nextFrame().then(nextFrame).then(reveal);
           preloadAllBuildings()
-            .then(
-              () =>
-                new Promise<void>((resolve) => {
-                  // Two frames so the loaded components actually mount.
-                  requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
-                }),
-            )
+            // Two frames so the loaded components actually mount.
+            .then(() => nextFrame().then(nextFrame))
             .then(() => gl.compileAsync(scene, camera))
             .then(ready, ready)
             .finally(arm);
+          // Don't hold the world hostage to the slowest of ~15 building
+          // chunks. Whichever wins, the Buildings dispatcher already draws a
+          // Placeholder for anything whose chunk hasn't landed, so revealing
+          // early costs a few seconds of simple shapes — not a broken world —
+          // and beats staring at a spinner on a slow connection.
+          window.setTimeout(reveal, REVEAL_CAP_MS);
         } else {
           arm();
         }
@@ -95,8 +129,17 @@ export function Scene({ onReady }: { onReady?: () => void }) {
     >
       <RendererQuality dpr={dpr} />
       <FrameloopGovernor />
-      {/* Adaptive ratchet: if the frame rate sags for a sustained stretch,
-          shave render resolution rather than changing the art. Mounted only
+      {/* Adaptive ratchet — DOWNWARD ONLY, deliberately.
+          Changing the cap calls gl.setPixelRatio + setSize, which reallocates
+          the drawing buffer and every render target: a hard hitch, mid-walk.
+          With a two-way ratchet a machine sitting near the 52-58 bound would
+          decline, recover past 58, incline straight back, sag again — a stable
+          oscillation whose every step was one of those reallocations. That
+          read as constant shake while moving. Climbing back is not worth it:
+          once a device has shown it cannot hold the frame rate at a given
+          resolution, staying put is the correct answer for the rest of the
+          session, and a reload restores full DPR.
+          Shave render resolution rather than changing the art. Mounted only
           AFTER the world has loaded and settled — the dips during shader
           compilation / chunk mounts used to flipflop the monitor into its
           fallback, permanently pinning phones at the DPR floor while the
@@ -111,7 +154,6 @@ export function Scene({ onReady }: { onReady?: () => void }) {
           iterations={7}
           flipflops={6}
           onDecline={() => setAdaptiveCap((cap) => Math.max(1.5, cap - 0.25))}
-          onIncline={() => setAdaptiveCap((cap) => Math.min(2, cap + 0.25))}
           onFallback={() => setAdaptiveCap(1.5)}
         />
       )}
@@ -133,9 +175,11 @@ export function Scene({ onReady }: { onReady?: () => void }) {
       {/* Hero-match post-processing — bloom + saturation + vignette + ACES.
           This is most of the "vibrant" look, so phones run it too, in a
           trimmed pass (smaller bloom kernel, 2x MSAA) at capped DPR. */}
+      {!new URLSearchParams(window.location.search).get('nopost') && (
       <Suspense fallback={null}>
         <PostFX lite={liteWorld} />
       </Suspense>
+      )}
     </Canvas>
   );
 }

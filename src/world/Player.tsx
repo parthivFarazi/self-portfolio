@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Group, Vector3 } from 'three';
-import { useGame } from '@/state/gameStore';
+import { useGame, playerLive } from '@/state/gameStore';
 import { useKeyboardControls } from '@/hooks/useKeyboardControls';
 import { nearestBuilding } from '@/hooks/useProximity';
 import { BUILDINGS, type BuildingDef, type BuildingId, type Collider } from '@/data/buildings';
@@ -260,6 +260,15 @@ export function Player() {
 
     pos.x = nx;
     pos.z = nz;
+
+    // Publish the live transform for the camera every single frame, before any
+    // throttling. The camera needs continuous truth; the store below is the
+    // throttled copy for React consumers.
+    playerLive.x = nx;
+    playerLive.y = pos.y;
+    playerLive.z = nz;
+    playerLive.vx = vel.x;
+    playerLive.vz = vel.z;
 
     let yawDelta = 0;
     if (len > 0) {

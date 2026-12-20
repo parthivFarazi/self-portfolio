@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { OrthographicCamera } from '@react-three/drei';
-import { Vector3, MathUtils } from 'three';
+import { Vector3, MathUtils, Matrix4, Quaternion } from 'three';
 import {
   CAMERA_DISTANCE,
   CAMERA_LERP,
@@ -9,7 +9,7 @@ import {
   CAMERA_YAW_DEG,
   CAMERA_ZOOM,
 } from '@/constants/world';
-import { useGame } from '@/state/gameStore';
+import { playerLive } from '@/state/gameStore';
 import { BUILDINGS, getVisualTopY, footprintHalfExtents, type BuildingDef } from '@/data/buildings';
 
 // Honor OS-level reduced-motion — read once; it zeroes the breathing below.
@@ -55,6 +55,14 @@ const OFFSET = new Vector3(
   Math.cos(pitch) * Math.cos(yaw) * CAMERA_DISTANCE,
 );
 
+// The one true isometric orientation, derived once from OFFSET. This is exactly
+// the rotation the old lookAt() produced when the camera had settled — so the
+// framing is unchanged — but holding it constant is what stops the projection
+// shearing while the camera is catching up to a moving player.
+const ISO_QUATERNION = new Quaternion().setFromRotationMatrix(
+  new Matrix4().lookAt(OFFSET, new Vector3(0, 0, 0), new Vector3(0, 1, 0)),
+);
+
 // Vertical bias config — when player is near a tall building, lift the camera
 // target Y so the upper portions stay in the orthographic frustum.
 const BIAS_THRESHOLD = 12;   // tops below this height don't trigger bias
@@ -78,12 +86,20 @@ export function IsometricCamera() {
   const desired = useRef(new Vector3());
   const biasY = useRef(0);
   const zoomCurrent = useRef(CAMERA_ZOOM * responsiveZoomMultiplier(size.width, size.height));
-  const prevPos = useRef({ x: 0, z: 0, init: false });
   const lookAhead = useRef({ x: 0, z: 0 });
 
-  useFrame((state, delta) => {
+  useFrame((state, rawDelta) => {
     if (!camRef.current) return;
-    const [px, py, pz] = useGame.getState().playerPosition;
+    // Clamp exactly as Player.tsx does. When the two disagreed about how much
+    // time had passed, every frame spike made the camera mis-scale its own
+    // smoothing against a step the player had already clamped — a lurch on
+    // each hitch, worst in Chrome where frame pacing on a 120Hz display is far
+    // more variable than Safari's.
+    const delta = Math.min(rawDelta, 0.05);
+    // Live transform, not the throttled store copy. See playerLive.
+    const px = playerLive.x;
+    const py = playerLive.y;
+    const pz = playerLive.z;
 
     // Compute the desired bias: max across nearby tall buildings, weighted by
     // proximity. Cosine falloff so it eases in/out smoothly with distance.
@@ -131,18 +147,20 @@ export function IsometricCamera() {
     const breath = Math.sin(state.clock.getElapsedTime() * BREATH_FREQ * 2 * Math.PI)
       * BREATH_AMPLITUDE;
 
-    // Velocity-based look-ahead, estimated from the published position.
-    if (prevPos.current.init && delta > 0) {
-      const vx = (px - prevPos.current.x) / delta;
-      const vz = (pz - prevPos.current.z) / delta;
-      const wantX = REDUCED_MOTION ? 0 : MathUtils.clamp(vx * LOOKAHEAD_PER_SPEED, -LOOKAHEAD_MAX, LOOKAHEAD_MAX);
-      const wantZ = REDUCED_MOTION ? 0 : MathUtils.clamp(vz * LOOKAHEAD_PER_SPEED, -LOOKAHEAD_MAX, LOOKAHEAD_MAX);
-      lookAhead.current.x = MathUtils.damp(lookAhead.current.x, wantX, LOOKAHEAD_LERP, delta);
-      lookAhead.current.z = MathUtils.damp(lookAhead.current.z, wantZ, LOOKAHEAD_LERP, delta);
-    }
-    prevPos.current.x = px;
-    prevPos.current.z = pz;
-    prevPos.current.init = true;
+    // Look-ahead from the player's ACTUAL velocity. This used to differentiate
+    // the published position — (px - prevX) / delta — where the numerator was
+    // last frame's displacement quantised to 0.01u steps and the denominator
+    // was this frame's delta. Any frame-time variance made that ratio swing
+    // wildly, and it steers the camera's target, so the noise was visible as
+    // jitter. The integrator's own velocity has none of that.
+    const wantX = REDUCED_MOTION
+      ? 0
+      : MathUtils.clamp(playerLive.vx * LOOKAHEAD_PER_SPEED, -LOOKAHEAD_MAX, LOOKAHEAD_MAX);
+    const wantZ = REDUCED_MOTION
+      ? 0
+      : MathUtils.clamp(playerLive.vz * LOOKAHEAD_PER_SPEED, -LOOKAHEAD_MAX, LOOKAHEAD_MAX);
+    lookAhead.current.x = MathUtils.damp(lookAhead.current.x, wantX, LOOKAHEAD_LERP, delta);
+    lookAhead.current.z = MathUtils.damp(lookAhead.current.z, wantZ, LOOKAHEAD_LERP, delta);
 
     target.current.set(
       px + lookAhead.current.x,
@@ -151,9 +169,21 @@ export function IsometricCamera() {
     );
     desired.current.copy(target.current).add(OFFSET);
 
-    const t = Math.min(1, delta * CAMERA_LERP);
+    // Exponential damping, not `delta * K`. The linear form is frame-rate
+    // DEPENDENT: at 120fps it smooths far less per second than at 40fps, so on
+    // a display whose frame times alternate the follow distance breathes in and
+    // out — read as the world sliding under you. 1 - e^(-K·dt) is the correct
+    // frame-rate independent form and is identical when frame times are steady.
+    const t = 1 - Math.exp(-CAMERA_LERP * delta);
     camRef.current.position.lerp(desired.current, t);
-    camRef.current.lookAt(target.current);
+    // Orientation is FIXED — never lookAt(). The camera position lerps, so
+    // while the player is moving it always trails `desired`, which means
+    // (position - target) is tilted away from OFFSET. lookAt() turned that lag
+    // into a per-frame rotation of up to ~2 degrees, and on an ORTHOGRAPHIC
+    // camera any rotation shears the whole projection: every building in the
+    // world leaned back and forth in time with walking, then settled the
+    // instant you stopped. An isometric view must only ever translate.
+    camRef.current.quaternion.copy(ISO_QUATERNION);
     camRef.current.updateProjectionMatrix();
   });
 

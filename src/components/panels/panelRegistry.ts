@@ -19,6 +19,7 @@ const panelLoaders: Record<BuildingId, () => Promise<{ default: PanelComponent }
   heatmap: () => import('./HeatmapPanel').then((m) => ({ default: m.HeatmapPanel })),
   workshop: () => import('./WorkshopPanel').then((m) => ({ default: m.WorkshopPanel })),
   gba: () => import('./CartridgePanel').then((m) => ({ default: m.CartridgePanel })),
+  callbox: () => import('./CallboxPanel').then((m) => ({ default: m.CallboxPanel })),
 };
 
 const lazyPanels = new Map<BuildingId, LazyExoticComponent<PanelComponent>>();

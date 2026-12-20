@@ -17,6 +17,19 @@ import { preloadPanel } from '@/components/panels/panelRegistry';
 // flag from the previous behaviour is ignored.
 const INTRO_SEEN_KEY = 'rw-intro-seen-session';
 
+// Safety net for the loading screen. Scene's readiness chain runs through
+// dynamic imports, shader compilation and animation frames — a stalled chunk
+// fetch on a flaky connection, a driver that never settles compileAsync, or a
+// document hidden for the whole load can each leave a promise pending
+// forever. None of them reject, so nothing downstream ever recovers and the
+// spinner sits there until the visitor reloads by hand.
+//
+// The canvas is already mounted and rendering behind the overlay, so lifting
+// it early degrades to "the world pops in a moment later" — strictly better
+// than an infinite spinner. Deliberately not a page reload: that loses the
+// session and can loop on a device that reliably misses the deadline.
+const LOAD_WATCHDOG_MS = 12_000;
+
 export default function ExploreRoute({
   onBackHome,
   onOpenQuick,
@@ -66,6 +79,12 @@ export default function ExploreRoute({
     };
   }, []);
 
+  useEffect(() => {
+    if (!worldLoading) return;
+    const bail = window.setTimeout(() => setWorldLoading(false), LOAD_WATCHDOG_MS);
+    return () => window.clearTimeout(bail);
+  }, [worldLoading]);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="rw-explore-shell relative h-full w-full overflow-hidden bg-[#efeae0]">
@@ -111,8 +130,7 @@ export default function ExploreRoute({
             </button>
           ) : (
             <div className="absolute left-4 top-14 z-50 flex flex-col items-start gap-2">
-              <WorldNavButton onClick={onBackHome} label="Home Screen" />
-              <WorldNavButton onClick={onOpenQuick} label="Quick View" />
+              <WorldNavButton onClick={onBackHome} label="Back to portfolio" />
             </div>
           ))}
         {!worldLoading && <IntroToast />}

@@ -45,7 +45,7 @@ export function ForgePanel({ width = 760, height = 780 }: PanelProps) {
           ]}/>
           <Shelf label="AI / ML" accent="#e07ec3" items={[
             { name: 'PyTorch' }, { name: 'Hugging Face' }, { name: 'FAISS' },
-            { name: 'Donut' }, { name: 'Gemma-3' }, { name: 'OpenCV' },
+            { name: 'Donut' }, { name: 'EmbeddingGemma' }, { name: 'OpenCV' },
             { name: 'OpenAI API' }, { name: 'NumPy' },
           ]}/>
           <Shelf label="DevOps & Data" accent="#94e2c0" items={[

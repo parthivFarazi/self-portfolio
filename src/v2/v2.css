@@ -1,0 +1,1647 @@
+/* The portfolio's look. Five decisions, made once:
+   - Theme: one warm paper, dark ink. No gradients below the island, no shadows,
+     except on the physical things in About me (photo prints, a record).
+   - Colour: one accent (brick, from the island's path). Each project's own
+     colour appears only as a thin rule and on its links.
+   - Type: Archivo, slightly condensed and heavy, for headings, the way a match
+     programme sets them. Source Serif 4 for reading. Mono for figures.
+   - Layout: wide rows with a real picture each, then a plain list. 6px corners.
+   - Tone: plain sentences, a heading written for each section. */
+.v2 {
+  --v2-paper: #f5eee2;
+  --v2-ink: #1f1a17;
+  --v2-soft: #463c34;
+  --v2-muted: #6f6358;
+  --v2-line: #d8cab2;
+  --v2-accent: #b8432b;
+  --row-accent: var(--v2-accent);
+  --v2-night: #1f1a17;
+  --v2-lamp: #ffe9a6;
+  --v2-print: #fbf7ef;
+  --v2-print-shadow: 0 1px 2px rgba(31, 26, 23, 0.14), 0 14px 26px -14px rgba(31, 26, 23, 0.42);
+  --v2-head: 'Archivo', 'Arial Narrow', sans-serif;
+  --v2-body: 'Source Serif 4', Georgia, serif;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--v2-paper);
+  color: var(--v2-ink);
+  font-family: var(--v2-body);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.v2 a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.v2 a:focus-visible {
+  outline: 2px solid var(--v2-accent);
+  outline-offset: 3px;
+}
+
+.v2-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.v2 h1,
+.v2 h2,
+.v2 h3 {
+  margin: 0;
+  font-family: var(--v2-head);
+  font-stretch: 84%;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* ── The island: the one illustrated moment on the page ─────────────── */
+
+.v2-hero {
+  background: linear-gradient(180deg, #ead9e6 0%, #f6d9c4 46%, #fbe0ae 100%);
+}
+
+.v2-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 22px;
+  padding: 22px 0 0;
+  font-family: var(--v2-head);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.v2-top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  font-weight: 500;
+}
+
+.v2-top nav a {
+  text-decoration: none;
+}
+
+.v2-top nav a:hover {
+  text-decoration: underline;
+}
+
+.v2-intro {
+  max-width: 700px;
+  padding: 56px 0 4px;
+}
+
+.v2-intro h1 {
+  font-size: clamp(58px, 10.5vw, 132px);
+  font-stretch: 78%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+}
+
+.v2-intro p {
+  margin: 22px 0 0;
+  color: var(--v2-soft);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.v2 .hm-scene {
+  display: block;
+  width: 100%;
+  height: max(260px, calc(100vw * 260 / 1200));
+  margin-top: -30px;
+  pointer-events: none;
+}
+
+.v2 .hm-scene-paper {
+  fill: var(--v2-paper);
+}
+
+/* Nothing on this page moves by itself. */
+.v2 .hm-firefly {
+  display: none;
+}
+
+/* ── Work: one wide row for each project ────────────────────────────── */
+
+.v2 h2 {
+  font-size: clamp(34px, 4.6vw, 52px);
+}
+
+#v2-work {
+  padding-top: 40px;
+}
+
+.v2-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px;
+  align-items: center;
+  padding: 52px 0;
+}
+
+.v2-row:nth-of-type(even) .v2-media {
+  order: 2;
+}
+
+.v2-media {
+  display: block;
+  text-decoration: none;
+}
+
+.v2-shot,
+.v2-vision,
+.v2-phones img {
+  border: 1px solid var(--v2-line);
+}
+
+.v2-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.v2-shot.is-pixelated {
+  image-rendering: pixelated;
+}
+
+.v2-vision {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  aspect-ratio: 16 / 9;
+}
+
+.v2-vision img,
+.v2-vision svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v2-phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 560px;
+}
+
+.v2-phones img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+/* Projects with nothing to photograph show their real figures in type. */
+.v2-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 28px;
+  margin: 0;
+  padding: 34px 32px;
+  border-top: 4px solid var(--row-accent);
+  border-bottom: 1px solid var(--v2-line);
+}
+
+.v2-stats dt {
+  font-family: var(--v2-head);
+  font-size: clamp(38px, 5vw, 60px);
+  font-stretch: 78%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.v2-stats dd {
+  margin: 6px 0 0;
+  color: var(--v2-muted);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.v2-formula {
+  padding: 30px 30px 26px;
+  border-top: 4px solid var(--row-accent);
+  border-bottom: 1px solid var(--v2-line);
+  font-family: var(--rw-mono);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.v2-formula p {
+  margin: 0 0 14px;
+}
+
+.v2-formula span {
+  color: var(--v2-muted);
+  font-family: var(--v2-body);
+  font-size: 16px;
+}
+
+.v2-text h3 {
+  font-size: clamp(30px, 3.4vw, 42px);
+}
+
+.v2-text p {
+  margin: 12px 0 0;
+  color: var(--v2-soft);
+}
+
+.v2 p.v2-meta {
+  margin: 8px 0 0;
+  color: var(--row-accent);
+  font-family: var(--v2-head);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.v2-text p.v2-hook {
+  color: var(--v2-ink);
+  font-style: italic;
+}
+
+.v2 p.v2-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 18px 0 0;
+  font-family: var(--v2-head);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.v2-links a {
+  text-decoration-color: var(--v2-line);
+}
+
+.v2-links a:hover {
+  text-decoration-color: currentColor;
+}
+
+.v2-links a.v2-link-main {
+  font-weight: 700;
+  text-decoration-color: var(--row-accent);
+}
+
+/* ── More work: a compact list, with each project's links on the right ─ */
+
+#v2-more {
+  padding-top: 44px;
+}
+
+.v2-list {
+  margin: 22px 0 0;
+  padding: 0;
+  border-top: 2px solid var(--v2-ink);
+  list-style: none;
+}
+
+.v2-list li {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 190px;
+  gap: 6px 32px;
+  align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--v2-line);
+}
+
+.v2-list h3 {
+  font-size: 23px;
+  line-height: 1.12;
+}
+
+.v2-list h3 a {
+  text-decoration: none;
+}
+
+.v2-list h3 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--row-accent);
+}
+
+.v2-list p.v2-meta {
+  margin-top: 5px;
+  font-size: 14.5px;
+}
+
+.v2-list li > p {
+  margin: 0;
+  color: var(--v2-soft);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* The links stack at the right-hand edge of the row. */
+.v2-list li > p.v2-links {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  margin: 2px 0 0;
+  font-size: 15.5px;
+  text-align: right;
+}
+
+/* ── About ──────────────────────────────────────────────────────────── */
+/* The one part of the page that is allowed to be physical: photo prints and a
+   record in its sleeve. They are objects, so they sit at an angle and cast a
+   shadow. Everything above stays flat. */
+
+.v2-about {
+  padding: 84px 0 104px;
+}
+
+.v2-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 44px 64px;
+  align-items: stretch;
+  margin-top: 36px;
+}
+
+/* My music is one column beside the words: the record with its name next to
+   it, then the next four songs. Together they are one numbered list.
+   The two columns always end level: the words push their last part down to
+   the bottom, and so does the music. */
+.v2-music,
+.v2-bio {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.v2-music > .v2-credit {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.v2-bio > .v2-route {
+  margin-top: auto;
+}
+
+.v2-bio > .v2-facts {
+  margin-bottom: 36px;
+}
+
+/* The record and the name of the song on it. The gap leaves room for the
+   record to slide out of its sleeve. */
+.v2-first {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--record, 150px) * 0.4 + 22px);
+  margin-top: 24px;
+}
+
+.v2-first-name {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  text-decoration: none;
+}
+
+.v2-first-name .v2-track-no {
+  color: var(--v2-muted);
+  font-family: var(--rw-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.v2-first-name strong {
+  font-family: var(--v2-head);
+  font-size: 21px;
+  font-stretch: 84%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.v2-first-name em {
+  color: var(--v2-muted);
+  font-size: 15.5px;
+  font-style: normal;
+}
+
+.v2-first-name:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--v2-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* If my music has not arrived, the words take the row by themselves. */
+.v2-about-grid:not(:has(.v2-music)) {
+  grid-template-columns: minmax(0, 760px);
+}
+
+.v2-bio-top {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+}
+
+/* A few facts about me, as short rows: what it is on the left, the answer on the right.
+   The left column lines up under the photo, the right one under the opening line. */
+.v2-facts {
+  margin: 30px 0 0;
+  border-top: 1px solid var(--v2-line);
+}
+
+.v2-facts > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 4px 36px;
+  padding: 13px 0 14px;
+  border-bottom: 1px solid var(--v2-line);
+}
+
+.v2-facts dt {
+  padding-top: 2px;
+  font-family: var(--v2-head);
+  font-size: 16.5px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.v2-facts dd {
+  margin: 0;
+  color: var(--v2-soft);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.v2-portrait {
+  display: block;
+  margin-top: 6px;
+  padding: 8px;
+  background: var(--v2-print);
+  box-shadow: var(--v2-print-shadow);
+  rotate: -3deg;
+}
+
+.v2-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.v2-bio p {
+  margin: 0 0 12px;
+  color: var(--v2-soft);
+}
+
+.v2-bio p.v2-bio-lede {
+  margin-bottom: 0;
+  color: var(--v2-ink);
+  font-size: clamp(22px, 2.3vw, 27px);
+  line-height: 1.3;
+}
+
+/* Where I have lived, as three stops on a line. */
+.v2-route {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v2-route::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  width: 66.667%;
+  height: 2px;
+  background: var(--v2-accent);
+}
+
+.v2-route li {
+  position: relative;
+  padding: 28px 12px 0 0;
+}
+
+.v2-route li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--v2-accent);
+  border-radius: 50%;
+  background: var(--v2-paper);
+}
+
+.v2-route li:last-child::before {
+  background: var(--v2-accent);
+  box-shadow: 0 0 0 4px rgba(184, 67, 43, 0.18);
+}
+
+.v2-route strong {
+  display: block;
+  font-family: var(--v2-head);
+  font-size: 21px;
+  font-stretch: 84%;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.v2-route span {
+  color: var(--v2-muted);
+  font-size: 15.5px;
+}
+
+/* Music: my most played songs, from Spotify. Hidden until the data arrives. */
+.v2-music h3 {
+  font-size: clamp(26px, 2.8vw, 34px);
+}
+
+/* The song I play most is a record, half out of its sleeve. The sleeve shows
+   the album artwork whole, as Spotify supplies it. */
+.v2-record {
+  display: block;
+  flex: none;
+  width: fit-content;
+  text-decoration: none;
+}
+
+.v2-record-art {
+  position: relative;
+  display: block;
+  width: var(--record, 150px);
+  height: var(--record, 150px);
+}
+
+.v2-record-art img,
+.v2-record-blank {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: var(--record, 150px);
+  height: var(--record, 150px);
+  border-radius: 3px;
+  background: #2a221d;
+  box-shadow: var(--v2-print-shadow);
+}
+
+.v2-record-disc {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, var(--v2-paper) 0 3%, var(--v2-accent) 3.6% 33%, #0f0c0a 33.6% 35%, transparent 35.6%),
+    conic-gradient(from 30deg, transparent 0 6%, rgba(255, 255, 255, 0.17) 11%, transparent 16% 56%, rgba(255, 255, 255, 0.12) 61%, transparent 66%),
+    repeating-radial-gradient(circle closest-side, #17120f 0 1.5px, #29221c 1.5px 2.5px);
+  translate: 40% 0;
+}
+
+.v2-record-name {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  line-height: 1.25;
+}
+
+.v2-record-name strong {
+  font-family: var(--v2-head);
+  font-size: 25px;
+  font-stretch: 84%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.v2-record-name em {
+  color: var(--v2-muted);
+  font-size: 16.5px;
+  font-style: normal;
+}
+
+.v2-record:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--v2-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.v2-tracks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 24px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--v2-line);
+  list-style: none;
+}
+
+.v2-tracks li {
+  border-bottom: 1px solid var(--v2-line);
+}
+
+.v2-tracks a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  text-decoration: none;
+}
+
+/* Each song's place in the list, set like the project numbers. */
+.v2-tracks .v2-track-no {
+  flex: none;
+  width: 22px;
+  color: var(--v2-muted);
+  font-family: var(--rw-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+/* Album artwork is shown as Spotify supplies it. */
+.v2-tracks img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 3px;
+}
+
+.v2-tracks .v2-track-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.v2-tracks strong {
+  overflow: hidden;
+  font-family: var(--v2-head);
+  font-size: 17px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.v2-tracks a:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--v2-accent);
+  text-underline-offset: 4px;
+}
+
+.v2-tracks em {
+  overflow: hidden;
+  color: var(--v2-muted);
+  font-size: 15.5px;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.v2-artists {
+  margin: 6px 0 0;
+  color: var(--v2-soft);
+  font-size: 16.5px;
+}
+
+.v2-artists a {
+  text-decoration-color: var(--v2-line);
+}
+
+.v2-credit {
+  margin: 0;
+  color: var(--v2-muted);
+  font-size: 15px;
+}
+
+/* Photo prints. On a phone they sit in a simple grid. On a wider screen they
+   are spread across a table, overlapping a little. */
+.v2-table {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 18px;
+  margin-top: 56px;
+}
+
+.v2-table figure {
+  margin: 0;
+  --r: 2deg;
+}
+
+.v2-table figure.is-wide {
+  grid-column: 1 / -1;
+  --r: -1.5deg;
+}
+
+.v2-table figure:nth-of-type(3) {
+  --r: -2deg;
+}
+
+.v2-print {
+  padding: 12px 12px 0;
+  background: var(--v2-print);
+  box-shadow: var(--v2-print-shadow);
+  translate: var(--dx, 0px) var(--dy, 0px);
+  rotate: var(--r, 0deg);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.v2-print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.v2-table figure.is-wide .v2-print img {
+  aspect-ratio: auto;
+}
+
+/* The note written on the white edge of the print. */
+.v2-print figcaption {
+  padding: 9px 2px 12px;
+  color: var(--v2-soft);
+  font-family: 'Caveat', 'Bradley Hand', cursive;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.v2-table-hint {
+  display: none;
+  margin: 0;
+  color: var(--v2-muted);
+  font-size: 15.5px;
+}
+
+@media (min-width: 761px) {
+  .v2-table {
+    display: block;
+    aspect-ratio: 2.1;
+    margin-top: 72px;
+  }
+
+  .v2-table figure {
+    position: absolute;
+  }
+
+  .v2-table figure.is-wide {
+    top: 9%;
+    left: 1%;
+    width: 47%;
+    --r: -2.5deg;
+  }
+
+  .v2-table figure:nth-of-type(2) {
+    top: 0;
+    left: 49.5%;
+    width: 25%;
+    --r: 3deg;
+  }
+
+  .v2-table figure:nth-of-type(3) {
+    top: 15%;
+    left: 73.5%;
+    width: 25%;
+    --r: -2deg;
+  }
+
+  .v2-table-hint {
+    position: absolute;
+    bottom: 0;
+    left: 1%;
+  }
+}
+
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .v2-print {
+    cursor: grab;
+  }
+
+  .v2-print.is-held {
+    cursor: grabbing;
+  }
+
+  .v2-table-hint {
+    display: block;
+  }
+}
+
+/* ── The end of the page: the island after dark ─────────────────────── */
+
+.v2-end {
+  container-type: inline-size;
+  overflow: clip;
+}
+
+.v2-end-horizon {
+  position: relative;
+  height: 90px;
+}
+
+.v2-end-hills {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.v2-end-light {
+  position: absolute;
+  right: 9%;
+  bottom: 24px;
+  width: 52px;
+  height: auto;
+  overflow: visible;
+}
+
+.v2-end-night {
+  margin-top: -1px;
+  padding-top: 52px;
+  position: relative;
+  padding-bottom: 24px;
+  background: var(--v2-night);
+  color: var(--v2-paper);
+}
+
+/* A few stars, kept to the right of the words. */
+.v2-end-night::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40%;
+  height: 250px;
+  background-image:
+    radial-gradient(circle, rgba(255, 233, 166, 0.8) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255, 233, 166, 0.5) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(245, 238, 226, 0.6) 0 0.8px, transparent 1.4px);
+  background-position:
+    20% 34px,
+    64% 82px,
+    88% 20px;
+  background-size:
+    230px 150px,
+    310px 190px,
+    170px 210px;
+  pointer-events: none;
+}
+
+.v2-end-body,
+.v2-end-foot {
+  position: relative;
+}
+
+.v2-end a:hover {
+  color: var(--v2-lamp);
+}
+
+.v2-end a:focus-visible {
+  outline-color: var(--v2-lamp);
+}
+
+.v2-end-mail {
+  margin: 18px 0 0;
+  font-family: var(--v2-head);
+  font-size: clamp(24px, 4.3cqw, 54px);
+  font-stretch: 84%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.v2-end-mail a {
+  text-decoration-color: var(--v2-accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+
+.v2-end-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 26px 0 0;
+  font-family: var(--v2-head);
+  font-size: 18px;
+}
+
+.v2-end-links a {
+  text-decoration-color: rgba(245, 238, 226, 0.35);
+}
+
+.v2-end-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 26px;
+  color: rgba(245, 238, 226, 0.66);
+  font-family: var(--v2-head);
+  font-size: 15px;
+}
+
+.v2-end-foot a {
+  text-decoration: none;
+}
+
+/* My name, as wide as the page, with its feet below the bottom edge. */
+.v2-end-name {
+  margin: 0.5em 0 -0.07em;
+  clip-path: inset(-80% 0 0 0);
+  font-family: var(--v2-head);
+  font-size: 19cqw;
+  font-stretch: 70%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.8;
+  text-align: center;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.v2 .v2-end-name.v2-reveal,
+.v2 .v2-end-light.v2-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.v2-end-letter {
+  position: relative;
+  display: inline-block;
+}
+
+/* My portrait looks over the top of the F. It sits behind the letter, and its
+   box ends just under the letter's top edge, so the shoulders never show below it. */
+.v2-end-letter.has-mascot {
+  isolation: isolate;
+}
+
+.v2-end-mascot {
+  position: absolute;
+  z-index: -1;
+  bottom: 0.72em;
+  left: 54%;
+  overflow: hidden;
+  line-height: 0;
+  translate: -50% 0;
+}
+
+/* A moon behind his head, so dark hair shows against the night. */
+.v2-end-mascot::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0.36em;
+  height: 0.36em;
+  border-radius: 50%;
+  background: #f6e7b8;
+  translate: -50% 0;
+}
+
+.v2-end-avatar {
+  position: relative;
+  display: block;
+  width: 0.44em;
+  height: 0.44em;
+}
+
+/* ── A project's own page ───────────────────────────────────────────── */
+
+.v2-page {
+  max-width: 860px;
+  padding-top: 26px;
+  padding-bottom: 80px;
+}
+
+.v2-back {
+  font-family: var(--v2-head);
+  font-size: 15.5px;
+  font-weight: 600;
+  text-decoration-color: var(--v2-line);
+}
+
+.v2-page-head {
+  padding: 34px 0 6px;
+}
+
+.v2-page-head h1 {
+  font-size: clamp(44px, 7.4vw, 88px);
+  font-stretch: 78%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+}
+
+.v2-page-head h1.is-pixel {
+  font-family: var(--rw-pixel);
+  font-size: clamp(32px, 5vw, 56px);
+  font-stretch: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.05;
+}
+
+/* The project's own colour, once. */
+.v2-page-head h1::after {
+  display: block;
+  width: 72px;
+  height: 6px;
+  margin-top: 20px;
+  background: var(--row-accent);
+  content: '';
+}
+
+.v2-page-head .v2-meta {
+  margin-top: 16px;
+}
+
+.v2-lede {
+  margin: 14px 0 0;
+  font-size: 22px;
+  line-height: 1.45;
+}
+
+.v2-built {
+  margin: 12px 0 0;
+  color: var(--v2-muted);
+  font-size: 16.5px;
+}
+
+.v2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 0;
+}
+
+.v2 a.v2-button {
+  padding: 11px 18px;
+  border: 1.5px solid var(--v2-ink);
+  border-radius: 6px;
+  background: var(--v2-ink);
+  color: var(--v2-paper);
+  font-family: var(--v2-head);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.v2 a.v2-button.is-quiet {
+  background: transparent;
+  color: var(--v2-ink);
+}
+
+.v2 a.v2-button:hover {
+  border-color: var(--row-accent);
+  background: var(--row-accent);
+  color: #fff;
+}
+
+.v2-part {
+  padding-top: 54px;
+}
+
+.v2-part h2 {
+  max-width: 640px;
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.02;
+}
+
+.v2-part > p {
+  max-width: 660px;
+  margin: 16px 0 0;
+  color: var(--v2-soft);
+}
+
+.v2-figure,
+.v2-figures figure {
+  margin: 0;
+}
+
+.v2-figure {
+  max-width: 700px;
+  margin-top: 26px;
+}
+
+.v2-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.v2-figures[data-count='1'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.v2-figures.is-tall {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 700px;
+}
+
+.v2-figure img,
+.v2-figures img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--v2-line);
+  border-radius: 6px;
+}
+
+.v2-figures.is-tall img {
+  border-radius: 14px;
+}
+
+.v2-figures img.is-pixelated {
+  image-rendering: pixelated;
+}
+
+.v2 figcaption {
+  margin-top: 8px;
+  color: var(--v2-muted);
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+
+.v2-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: 72px;
+  padding-top: 22px;
+  border-top: 2px solid var(--v2-ink);
+  font-family: var(--v2-head);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.v2-next a {
+  text-decoration-color: var(--v2-line);
+}
+
+/* ── Narrow screens ─────────────────────────────────────────────────── */
+
+@media (max-width: 860px) {
+  .v2-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 38px 0;
+  }
+
+  .v2-row:nth-of-type(even) .v2-media {
+    order: 0;
+  }
+
+  .v2-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .v2-list li > p.v2-links {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px 22px;
+    text-align: left;
+  }
+
+  .v2-about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .v2-end-night::before {
+    display: none;
+  }
+
+}
+
+@media (max-width: 560px) {
+  .v2 {
+    font-size: 17px;
+  }
+
+  .v2-shell {
+    padding: 0 16px;
+  }
+
+  .v2-intro {
+    padding-top: 36px;
+  }
+
+  .v2-intro p {
+    font-size: 18px;
+  }
+
+  .v2 .hm-scene {
+    margin-top: -20px;
+  }
+
+  .v2-stats {
+    padding: 24px 0;
+    gap: 22px 18px;
+  }
+
+  .v2-formula {
+    padding: 22px 0 20px;
+    font-size: 14px;
+  }
+
+  .v2-about {
+    padding: 60px 0 76px;
+  }
+
+  .v2-bio-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .v2-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On a phone the song's name goes under the record. */
+  .v2-first {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    --record: 180px;
+  }
+
+  .v2-portrait {
+    width: 132px;
+  }
+
+  .v2-route strong {
+    font-size: 19px;
+  }
+
+  .v2-print {
+    padding: 8px 8px 0;
+  }
+
+  .v2-print figcaption {
+    font-size: 20px;
+  }
+
+  .v2-end-horizon {
+    height: 64px;
+  }
+
+  .v2-end-light {
+    bottom: 16px;
+    width: 40px;
+  }
+
+  .v2-lede {
+    font-size: 19.5px;
+  }
+
+  .v2-figures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .v2-figures.is-tall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+/* The arrow that marks a link to another site reads better in the plain sans. */
+.v2 a span[aria-hidden='true'] {
+  font-family: var(--rw-sans);
+}
+
+/* A single screenshot sits in a frame on its link, so the picture can grow inside it. */
+.v2-media:has(> .v2-shot) {
+  overflow: hidden;
+  border: 1px solid var(--v2-line);
+  border-radius: 6px;
+}
+
+.v2-media > .v2-shot {
+  border: 0;
+  border-radius: 0;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────
+   Small, and each piece has a job:
+   - the page settles in once when it opens, and the lanterns come on;
+   - a block eases into place the first time it scrolls into view;
+   - things you can click answer the pointer.
+   Rules followed throughout: nothing loops, nothing runs longer than about
+   half a second, only position and opacity move, and everything eases out.
+   People who ask their device for reduced motion get none of the movement. */
+
+.v2 {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Colour answers the pointer straight away, with or without motion. */
+.v2 a,
+.v2 a.v2-button {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    text-decoration-color 150ms ease;
+}
+
+/* The main link on each project carries an arrow. */
+.v2-link-main::after {
+  display: inline-block;
+  margin-left: 6px;
+  content: '→';
+  font-family: var(--rw-sans);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ── Opening the page ── */
+  @keyframes v2-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  @keyframes v2-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .v2-intro h1,
+  .v2-page-head h1 {
+    animation: v2-rise 480ms var(--ease-out) both;
+  }
+
+  .v2-intro p,
+  .v2-page-head > p {
+    animation: v2-rise 480ms var(--ease-out) 90ms both;
+  }
+
+  .v2 .hm-scene {
+    animation: v2-fade 600ms ease-out 140ms both;
+  }
+
+  /* Each lantern comes on after the one to its left, then the lighthouse. */
+  .v2 .hm-lit {
+    animation: v2-fade 420ms ease-out var(--lit, 0ms) both;
+  }
+
+  /* My music arrives a moment after the page, so it fades in when it does. */
+  .v2-music-top,
+  .v2-music-more {
+    animation: v2-rise 420ms var(--ease-out) both;
+  }
+
+  /* ── Scrolling into view, once ── */
+  .v2 .v2-reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 440ms var(--ease-out) var(--d, 0ms),
+      transform 440ms var(--ease-out) var(--d, 0ms);
+  }
+
+  .v2 .v2-reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── About me ── */
+  /* The line between the places I have lived draws itself, and each stop
+     appears as the line reaches it. */
+  .v2-route::before {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 700ms var(--ease-out) 250ms;
+  }
+
+  .v2-reveal.is-in .v2-route::before {
+    transform: none;
+  }
+
+  .v2-route li::before {
+    scale: 0;
+    transition: scale 320ms var(--ease-out) calc(250ms + var(--stop, 0) * 320ms);
+  }
+
+  .v2-route li:nth-child(2) {
+    --stop: 1;
+  }
+
+  .v2-route li:nth-child(3) {
+    --stop: 2;
+  }
+
+  .v2-reveal.is-in .v2-route li::before {
+    scale: 1;
+  }
+
+  /* The record slides out of its sleeve when my music arrives. */
+  @keyframes v2-disc {
+    from {
+      translate: 0 0;
+    }
+  }
+
+  .v2-record-disc {
+    animation: v2-disc 700ms var(--ease-out) 350ms backwards;
+  }
+
+  /* ── The end of the page ── */
+  /* The lighthouse comes on, and my name rises a letter at a time. */
+  .v2-end-lamp {
+    opacity: 0;
+    transition: opacity 600ms ease-out 250ms;
+  }
+
+  .v2-end-light.is-in .v2-end-lamp {
+    opacity: 1;
+  }
+
+  .v2-end-letter {
+    translate: 0 110%;
+    transition: translate 720ms var(--ease-out) calc(var(--k, 0) * 28ms);
+  }
+
+  .v2-end-name.is-in .v2-end-letter {
+    translate: 0 0;
+  }
+
+  .v2 {
+    scroll-behavior: smooth;
+  }
+
+  /* ── Pressing ── */
+  .v2 a.v2-button {
+    transition:
+      color 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease,
+      transform 160ms var(--ease-out);
+  }
+
+  .v2 a.v2-button:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ── Answering the pointer. Only where there is a real pointer: a touch screen
+   fires hover by accident. ── */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* The picture and the main link of a project move together. */
+  .v2-media .v2-shot,
+  .v2-vision img,
+  .v2-vision svg,
+  .v2-phones img,
+  .v2-link-main::after,
+  .v2-back span,
+  .v2-next a span,
+  .v2-tracks img {
+    transition: transform 320ms var(--ease-out);
+  }
+
+  .v2-row:has(.v2-media:hover, .v2-link-main:hover) .v2-shot,
+  .v2-row:has(.v2-media:hover, .v2-link-main:hover) .v2-vision img,
+  .v2-row:has(.v2-media:hover, .v2-link-main:hover) .v2-vision svg {
+    transform: scale(1.03);
+  }
+
+  /* Phones lift one after another. */
+  .v2-row:has(.v2-media:hover, .v2-link-main:hover) .v2-phones img {
+    transform: translateY(-5px);
+  }
+
+  .v2-phones img:nth-child(2) {
+    transition-delay: 40ms;
+  }
+
+  .v2-phones img:nth-child(3) {
+    transition-delay: 80ms;
+  }
+
+  .v2-row:has(.v2-media:hover, .v2-link-main:hover) .v2-link-main::after,
+  .v2-list li:has(a:hover) .v2-link-main::after,
+  .v2-next a:hover span {
+    transform: translateX(4px);
+  }
+
+  .v2-back span {
+    display: inline-block;
+  }
+
+  .v2-next a span {
+    display: inline-block;
+  }
+
+  .v2-back:hover span {
+    transform: translateX(-4px);
+  }
+
+  .v2-tracks a:hover img {
+    transform: scale(1.06);
+  }
+
+  /* A print straightens when you point at it, and lifts when you pick it up. */
+  .v2-print {
+    transition:
+      rotate 260ms var(--ease-out),
+      scale 260ms var(--ease-out),
+      box-shadow 260ms ease;
+  }
+
+  .v2-print:hover {
+    rotate: 0deg;
+    scale: 1.02;
+  }
+
+  .v2-print.is-held {
+    rotate: 0deg;
+    scale: 1.045;
+    box-shadow: 0 2px 4px rgba(31, 26, 23, 0.16), 0 30px 44px -18px rgba(31, 26, 23, 0.5);
+  }
+
+  /* The record comes further out of the sleeve and turns. */
+  .v2-record-disc {
+    transition:
+      translate 520ms var(--ease-out),
+      rotate 800ms var(--ease-out);
+  }
+
+  .v2-first:hover .v2-record-disc {
+    translate: 50% 0;
+    rotate: 160deg;
+  }
+
+  /* Two small things on the island: a lantern brightens under the pointer,
+     and the mascot hops. */
+  .v2 .hm-lantern,
+  .v2 .hm-mascot {
+    pointer-events: auto;
+  }
+
+  .v2 .hm-lantern .hm-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 260ms var(--ease-out);
+  }
+
+  .v2 .hm-lantern:hover .hm-glow {
+    transform: scale(1.7);
+  }
+
+  @keyframes v2-hop {
+    40% {
+      transform: translateY(-7px);
+    }
+  }
+
+  .v2 .hm-mascot:hover {
+    animation: v2-hop 380ms var(--ease-out);
+  }
+
+  /* He ducks behind the letter and comes back up. */
+  @keyframes v2-duck {
+    45% {
+      transform: translateY(62%);
+    }
+  }
+
+  .v2-end-mascot:hover .v2-end-avatar {
+    animation: v2-duck 620ms var(--ease-out);
+  }
+}
+
+/* Coming back to a page already seen: it is simply there, as it was left.
+   Nothing makes an entrance a second time. */
+.v2.is-returning :is(.v2-intro h1, .v2-intro p, .hm-scene, .bd-run-reveal, .v2-music-top, .v2-music-more, .v2-record-disc) {
+  animation: none;
+}
+
+.v2.is-returning .v2-reveal,
+.v2.is-returning .v2-reveal *,
+.v2.is-returning .v2-reveal::before,
+.v2.is-returning .v2-reveal::after,
+.v2.is-returning .v2-reveal *::before {
+  transition: none;
+}

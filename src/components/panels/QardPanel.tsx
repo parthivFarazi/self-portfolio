@@ -14,12 +14,12 @@ export function QardPanel({ width = 760, height = 780 }: PanelProps) {
       <NeonCorner pos="tl"/><NeonCorner pos="tr"/><NeonCorner pos="bl"/><NeonCorner pos="br"/>
 
       <div style={{ position: 'relative', padding: '32px 36px', height: '100%', display: 'flex', flexDirection: 'column' }}>
-        <div style={{ font: '10px "JetBrains Mono", monospace', letterSpacing: '.22em', color: '#6fd5e0', textTransform: 'uppercase' }}>qard.dev · founding frontend</div>
+        <div style={{ font: '10px "JetBrains Mono", monospace', letterSpacing: '.22em', color: '#6fd5e0', textTransform: 'uppercase' }}>qard · founding frontend</div>
         <h1 style={{ font: 'italic 44px/1 var(--rw-serif)', margin: '6px 0 4px', color: '#fffaee' }}>The card system,<br/>in bloom.</h1>
         <div style={{ font: '15px/1.45 var(--rw-sans, system-ui)', color: 'rgba(255,250,238,.78)', maxWidth: '60ch', margin: '4px 0 6px' }}>
           A fintech startup landing page with an interactive 3D card interface.
         </div>
-        <div style={{ font: '11.5px "JetBrains Mono", monospace', color: 'rgba(205,243,226,.65)' }}>Jun — Aug 2025 · Three.js · Framer Motion · Next.js</div>
+        <div style={{ font: '11.5px "JetBrains Mono", monospace', color: 'rgba(205,243,226,.65)' }}>Jun to Aug 2025 · Three.js · Framer Motion · Next.js</div>
 
         <div style={{ marginTop: 22, alignSelf: 'center', position: 'relative' }}>
           <div style={{ width: 320, height: 200, padding: 8, background: 'linear-gradient(135deg, rgba(148,226,192,.18), rgba(111,213,224,.18))', border: '1px solid rgba(148,226,192,.4)', borderRadius: 18, boxShadow: '0 0 32px rgba(148,226,192,.25), inset 0 0 0 1px rgba(255,255,255,.05)', transform: 'rotateY(-6deg)' }}>
@@ -39,7 +39,7 @@ export function QardPanel({ width = 760, height = 780 }: PanelProps) {
         </div>
 
         <div style={{ marginTop: 'auto', paddingTop: 18, display: 'flex', alignItems: 'stretch', gap: 14 }}>
-          <Metric n="200+" k="users · 30 days"/>
+          <Metric n="200+" k="waitlist sign-ups · 30 days"/>
           <Metric n="+40%" k="session duration"/>
           <Metric n="-35%" k="initial page load"/>
           <QardCardCTA/>
@@ -52,7 +52,7 @@ export function QardPanel({ width = 760, height = 780 }: PanelProps) {
 function QardCardCTA() {
   return (
     <a
-      href="https://qard.dev"
+      href="/qard/"
       target="_blank"
       rel="noopener noreferrer"
       style={{
@@ -83,9 +83,9 @@ function QardCardCTA() {
         e.currentTarget.style.borderColor = 'rgba(111,213,224,.65)';
       }}
     >
-      <span style={{ font: '9px "JetBrains Mono", monospace', letterSpacing: '.22em', color: '#6fd5e0', textTransform: 'uppercase' }}>Live</span>
+      <span style={{ font: '9px "JetBrains Mono", monospace', letterSpacing: '.22em', color: '#6fd5e0', textTransform: 'uppercase' }}>Archived copy</span>
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, font: '700 14px var(--rw-sans)', color: '#fffaee', marginTop: 2 }}>
-        Visit qard.dev
+        Open the site
         <span style={{ font: '13px var(--rw-serif)', color: '#94e2c0' }}>↗</span>
       </span>
     </a>

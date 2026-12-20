@@ -1,0 +1,4441 @@
+{
+ "league": {
+  "name": "Demo League",
+  "players": 653,
+  "scored": 597,
+  "teams": 31
+ },
+ "indexNames": [
+  "Shooting Score",
+  "Creative Index",
+  "Defensive Index",
+  "Progression Index",
+  "Duel Dominance",
+  "Ball Security",
+  "Work Rate"
+ ],
+ "roles": [
+  "Centre-Back",
+  "Full-Back",
+  "Midfield",
+  "Winger",
+  "Striker"
+ ],
+ "featured": "gen_82f64c66eba7e822",
+ "progression": {
+  "rows": [
+   {
+    "metric": "Progressive passes per 90",
+    "value": 7.13,
+    "percentile": 82.4,
+    "weight": 0.3,
+    "score": 87.3
+   },
+   {
+    "metric": "Progressive runs per 90",
+    "value": 1.81,
+    "percentile": 86.3,
+    "weight": 0.25,
+    "score": 90.2
+   },
+   {
+    "metric": "Through passes per 90",
+    "value": 0.98,
+    "percentile": 97.7,
+    "weight": 0.15,
+    "score": 98.4
+   },
+   {
+    "metric": "Deep completions per 90",
+    "value": 1.59,
+    "percentile": 98.8,
+    "weight": 0.15,
+    "score": 99.0
+   },
+   {
+    "metric": "Dribbles per 90",
+    "value": 1.9,
+    "percentile": 80.6,
+    "weight": 0.15,
+    "score": 86.0
+   }
+  ],
+  "index": 91.3
+ },
+ "players": [
+  {
+   "key": "gen_82f64c66eba7e822",
+   "name": "F. Ueda",
+   "team": "Lakeshore SC",
+   "position": "AMF, LCMF, CF",
+   "role": "Midfield",
+   "age": 23,
+   "minutes": 2479,
+   "overall": 99.0,
+   "indices": {
+    "Shooting Score": 89.9,
+    "Creative Index": 95.9,
+    "Defensive Index": 70.6,
+    "Progression Index": 91.3,
+    "Duel Dominance": 80.1,
+    "Ball Security": 86.2,
+    "Work Rate": 80.5
+   },
+   "archetype": {
+    "creator": 0.392,
+    "destroyer": 0.246,
+    "finisher": 0.362
+   },
+   "similar": [
+    {
+     "key": "gen_28796ea2c059e0fa",
+     "name": "L. Yeboah",
+     "team": "Cedar Valley FC",
+     "similarity": 0.781
+    },
+    {
+     "key": "gen_3ee1f0676191c629",
+     "name": "Emil Baptiste",
+     "team": "Riverbend United",
+     "similarity": 0.731
+    },
+    {
+     "key": "gen_2aa15d111d89ff12",
+     "name": "K. Abara",
+     "team": "Fairwater United",
+     "similarity": 0.712
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_417a73828690abfa",
+   "name": "Niko Kovalenko",
+   "team": "Northgate United",
+   "position": "CF, LWF, AMF",
+   "role": "Striker",
+   "age": 28,
+   "minutes": 2115,
+   "overall": 99.0,
+   "indices": {
+    "Shooting Score": 95.1,
+    "Creative Index": 91.8,
+    "Defensive Index": 59.0,
+    "Progression Index": 78.1,
+    "Duel Dominance": 65.3,
+    "Ball Security": 72.8,
+    "Work Rate": 69.6
+   },
+   "archetype": {
+    "creator": 0.39,
+    "destroyer": 0.194,
+    "finisher": 0.416
+   },
+   "similar": [
+    {
+     "key": "gen_d9fc80690512cc80",
+     "name": "J. Laurent",
+     "team": "Lakeshore SC",
+     "similarity": 0.723
+    },
+    {
+     "key": "gen_df63dde9e11262c6",
+     "name": "M. Moreno",
+     "team": "Northgate United",
+     "similarity": 0.701
+    },
+    {
+     "key": "gen_6b92276581b9d539",
+     "name": "L. Tavares",
+     "team": "Silverlake FC",
+     "similarity": 0.667
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_af2530f6e7a43e46",
+   "name": "N. Okafor",
+   "team": "Northgate United",
+   "position": "AMF, RCMF, LCMF",
+   "role": "Midfield",
+   "age": 37,
+   "minutes": 1523,
+   "overall": 98.5,
+   "indices": {
+    "Shooting Score": 90.5,
+    "Creative Index": 95.2,
+    "Defensive Index": 79.5,
+    "Progression Index": 93.4,
+    "Duel Dominance": 80.4,
+    "Ball Security": 86.2,
+    "Work Rate": 72.2
+   },
+   "archetype": {
+    "creator": 0.382,
+    "destroyer": 0.272,
+    "finisher": 0.346
+   },
+   "similar": [
+    {
+     "key": "gen_1076877163a0cc52",
+     "name": "Z. Nakamura",
+     "team": "Mesa Verde FC",
+     "similarity": 0.827
+    },
+    {
+     "key": "gen_6402df336ef7e44b",
+     "name": "P. Abara",
+     "team": "Canyon Athletic",
+     "similarity": 0.778
+    },
+    {
+     "key": "gen_44af32c1c5b04938",
+     "name": "N. Zubiri",
+     "team": "Kingsport SC",
+     "similarity": 0.751
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_1f9728d789d1540a",
+   "name": "G. Ellery",
+   "team": "Redwood United",
+   "position": "LB",
+   "role": "Full-Back",
+   "age": 29,
+   "minutes": 1158,
+   "overall": 98.0,
+   "indices": {
+    "Shooting Score": 62.3,
+    "Creative Index": 84.9,
+    "Defensive Index": 94.4,
+    "Progression Index": 92.4,
+    "Duel Dominance": 87.7,
+    "Ball Security": 85.5,
+    "Work Rate": 80.9
+   },
+   "archetype": {
+    "creator": 0.365,
+    "destroyer": 0.4,
+    "finisher": 0.235
+   },
+   "similar": [
+    {
+     "key": "gen_57c1cc94e2de906e",
+     "name": "B. Ibarra",
+     "team": "Copper Coast SC",
+     "similarity": 0.705
+    },
+    {
+     "key": "gen_5d2d3004240cdbe0",
+     "name": "S. Jankowski",
+     "team": "Lakeshore SC",
+     "similarity": 0.664
+    },
+    {
+     "key": "gen_bc7768955c2513cd",
+     "name": "Kofi Thackeray",
+     "team": "Northgate United",
+     "similarity": 0.662
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_23dde5f54488d5ab",
+   "name": "K. Jankowski",
+   "team": "Redwood United",
+   "position": "CF, RCMF, AMF",
+   "role": "Striker",
+   "age": 26,
+   "minutes": 1566,
+   "overall": 97.6,
+   "indices": {
+    "Shooting Score": 95.1,
+    "Creative Index": 91.9,
+    "Defensive Index": 51.4,
+    "Progression Index": 66.7,
+    "Duel Dominance": 80.7,
+    "Ball Security": 76.6,
+    "Work Rate": 59.3
+   },
+   "archetype": {
+    "creator": 0.386,
+    "destroyer": 0.166,
+    "finisher": 0.447
+   },
+   "similar": [
+    {
+     "key": "gen_f062aa4d5ac70a90",
+     "name": "O. Ilunga",
+     "team": "Elmhurst Athletic",
+     "similarity": 0.657
+    },
+    {
+     "key": "gen_3a5131ba0bc9cbb3",
+     "name": "Isaac Rahimi",
+     "team": "Copper Coast SC",
+     "similarity": 0.65
+    },
+    {
+     "key": "gen_83ee0efb5eaacfeb",
+     "name": "Y. Halvorsen",
+     "team": "Lakeshore SC",
+     "similarity": 0.649
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_3a5131ba0bc9cbb3",
+   "name": "Isaac Rahimi",
+   "team": "Copper Coast SC",
+   "position": "AMF, LW",
+   "role": "Midfield",
+   "age": 23,
+   "minutes": 2460,
+   "overall": 97.4,
+   "indices": {
+    "Shooting Score": 95.5,
+    "Creative Index": 97.4,
+    "Defensive Index": 60.2,
+    "Progression Index": 88.4,
+    "Duel Dominance": 66.1,
+    "Ball Security": 80.8,
+    "Work Rate": 73.0
+   },
+   "archetype": {
+    "creator": 0.391,
+    "destroyer": 0.214,
+    "finisher": 0.396
+   },
+   "similar": [
+    {
+     "key": "gen_83ee0efb5eaacfeb",
+     "name": "Y. Halvorsen",
+     "team": "Lakeshore SC",
+     "similarity": 0.846
+    },
+    {
+     "key": "gen_28a7b145886e46e8",
+     "name": "Kai Oyelaran",
+     "team": "Cedar Valley FC",
+     "similarity": 0.788
+    },
+    {
+     "key": "gen_a5ae672d6c7d5ab2",
+     "name": "Karim Tavares",
+     "team": "Oakhaven United",
+     "similarity": 0.778
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_fff538cc7018f581",
+   "name": "F. Castellan",
+   "team": "Foxhollow FC",
+   "position": "CF",
+   "role": "Striker",
+   "age": 29,
+   "minutes": 1203,
+   "overall": 97.2,
+   "indices": {
+    "Shooting Score": 96.9,
+    "Creative Index": 79.6,
+    "Defensive Index": 52.4,
+    "Progression Index": 55.7,
+    "Duel Dominance": 62.0,
+    "Ball Security": 47.0,
+    "Work Rate": 68.5
+   },
+   "archetype": {
+    "creator": 0.337,
+    "destroyer": 0.18,
+    "finisher": 0.484
+   },
+   "similar": [
+    {
+     "key": "gen_8257fe35e5d95ad7",
+     "name": "X. Ellery",
+     "team": "Oakhaven United",
+     "similarity": 0.861
+    },
+    {
+     "key": "gen_ab2dbecfb873ef51",
+     "name": "Finn Novak",
+     "team": "Cedar Valley FC",
+     "similarity": 0.85
+    },
+    {
+     "key": "gen_459740f8c7028292",
+     "name": "T. Novak",
+     "team": "Ashford Rovers",
+     "similarity": 0.839
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_8aea921945fc90ee",
+   "name": "Z. Rahimi",
+   "team": "Summit Rovers",
+   "position": "LCMF, LDMF, DMF",
+   "role": "Midfield",
+   "age": 26,
+   "minutes": 1201,
+   "overall": 97.1,
+   "indices": {
+    "Shooting Score": 55.4,
+    "Creative Index": 91.3,
+    "Defensive Index": 84.1,
+    "Progression Index": 95.4,
+    "Duel Dominance": 90.2,
+    "Ball Security": 97.6,
+    "Work Rate": 74.4
+   },
+   "archetype": {
+    "creator": 0.423,
+    "destroyer": 0.356,
+    "finisher": 0.221
+   },
+   "similar": [
+    {
+     "key": "gen_44af32c1c5b04938",
+     "name": "N. Zubiri",
+     "team": "Kingsport SC",
+     "similarity": 0.705
+    },
+    {
+     "key": "gen_6402df336ef7e44b",
+     "name": "P. Abara",
+     "team": "Canyon Athletic",
+     "similarity": 0.702
+    },
+    {
+     "key": "gen_82f64c66eba7e822",
+     "name": "F. Ueda",
+     "team": "Lakeshore SC",
+     "similarity": 0.674
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_8d8ea94584abf828",
+   "name": "Nico Castellan",
+   "team": "Tidewater SC",
+   "position": "RB, RW, CF",
+   "role": "Striker",
+   "age": 23,
+   "minutes": 1180,
+   "overall": 96.4,
+   "indices": {
+    "Shooting Score": 92.8,
+    "Creative Index": 89.6,
+    "Defensive Index": 62.2,
+    "Progression Index": 78.4,
+    "Duel Dominance": 66.6,
+    "Ball Security": 70.0,
+    "Work Rate": 79.1
+   },
+   "archetype": {
+    "creator": 0.376,
+    "destroyer": 0.217,
+    "finisher": 0.407
+   },
+   "similar": [
+    {
+     "key": "gen_67f8a85ec72191de",
+     "name": "I. Thackeray",
+     "team": "Summit Rovers",
+     "similarity": 0.754
+    },
+    {
+     "key": "gen_960c6ec0c48a2fc2",
+     "name": "I. Petrov",
+     "team": "Silverlake FC",
+     "similarity": 0.754
+    },
+    {
+     "key": "gen_84d7d182edc39a3e",
+     "name": "S. Calloway",
+     "team": "Marlow Town",
+     "similarity": 0.744
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_7a12775091d51c18",
+   "name": "E. Ibarra",
+   "team": "Cedar Valley FC",
+   "position": "AMF, RAMF, CF",
+   "role": "Striker",
+   "age": 27,
+   "minutes": 914,
+   "overall": 96.3,
+   "indices": {
+    "Shooting Score": 95.3,
+    "Creative Index": 93.9,
+    "Defensive Index": 42.0,
+    "Progression Index": 64.3,
+    "Duel Dominance": 45.9,
+    "Ball Security": 80.9,
+    "Work Rate": 61.4
+   },
+   "archetype": {
+    "creator": 0.397,
+    "destroyer": 0.157,
+    "finisher": 0.446
+   },
+   "similar": [
+    {
+     "key": "gen_22307fc415c7f659",
+     "name": "Z. Tavares",
+     "team": "Copper Coast SC",
+     "similarity": 0.721
+    },
+    {
+     "key": "gen_341b69a15a64dba8",
+     "name": "P. Guerrero",
+     "team": "Kingsport SC",
+     "similarity": 0.686
+    },
+    {
+     "key": "gen_d9fc80690512cc80",
+     "name": "J. Laurent",
+     "team": "Lakeshore SC",
+     "similarity": 0.684
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_57c1cc94e2de906e",
+   "name": "B. Ibarra",
+   "team": "Copper Coast SC",
+   "position": "LB",
+   "role": "Full-Back",
+   "age": 33,
+   "minutes": 1722,
+   "overall": 96.1,
+   "indices": {
+    "Shooting Score": 74.6,
+    "Creative Index": 92.9,
+    "Defensive Index": 89.4,
+    "Progression Index": 91.9,
+    "Duel Dominance": 84.1,
+    "Ball Security": 85.0,
+    "Work Rate": 76.4
+   },
+   "archetype": {
+    "creator": 0.37,
+    "destroyer": 0.344,
+    "finisher": 0.287
+   },
+   "similar": [
+    {
+     "key": "gen_e618eee948b9a3d4",
+     "name": "D. Eastman",
+     "team": "Marlow Town",
+     "similarity": 0.748
+    },
+    {
+     "key": "gen_6402df336ef7e44b",
+     "name": "P. Abara",
+     "team": "Canyon Athletic",
+     "similarity": 0.715
+    },
+    {
+     "key": "gen_1f9728d789d1540a",
+     "name": "G. Ellery",
+     "team": "Redwood United",
+     "similarity": 0.705
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_28796ea2c059e0fa",
+   "name": "L. Yeboah",
+   "team": "Cedar Valley FC",
+   "position": "RAMF",
+   "role": "Winger",
+   "age": 26,
+   "minutes": 2014,
+   "overall": 96.0,
+   "indices": {
+    "Shooting Score": 87.3,
+    "Creative Index": 98.0,
+    "Defensive Index": 54.3,
+    "Progression Index": 97.8,
+    "Duel Dominance": 55.9,
+    "Ball Security": 67.0,
+    "Work Rate": 70.6
+   },
+   "archetype": {
+    "creator": 0.443,
+    "destroyer": 0.191,
+    "finisher": 0.366
+   },
+   "similar": [
+    {
+     "key": "gen_0adb323d23d00a94",
+     "name": "Tariq Petrov",
+     "team": "Stonegate FC",
+     "similarity": 0.806
+    },
+    {
+     "key": "gen_d88b9a388a0d586c",
+     "name": "A. Delacroix",
+     "team": "Summit Rovers",
+     "similarity": 0.791
+    },
+    {
+     "key": "gen_82f64c66eba7e822",
+     "name": "F. Ueda",
+     "team": "Lakeshore SC",
+     "similarity": 0.781
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_86d5db04c16aa0a3",
+   "name": "K. Ibarra",
+   "team": "Cedar Valley FC",
+   "position": "RB, AMF",
+   "role": "Full-Back",
+   "age": 27,
+   "minutes": 937,
+   "overall": 95.4,
+   "indices": {
+    "Shooting Score": 55.0,
+    "Creative Index": 89.0,
+    "Defensive Index": 89.7,
+    "Progression Index": 91.1,
+    "Duel Dominance": 82.0,
+    "Ball Security": 88.4,
+    "Work Rate": 84.3
+   },
+   "archetype": {
+    "creator": 0.409,
+    "destroyer": 0.384,
+    "finisher": 0.207
+   },
+   "similar": [
+    {
+     "key": "gen_c3ac2c9fa012c963",
+     "name": "Hamza Soto",
+     "team": "Cedar Valley FC",
+     "similarity": 0.748
+    },
+    {
+     "key": "gen_4c48750263a1c3a9",
+     "name": "W. Brandt",
+     "team": "Oakhaven United",
+     "similarity": 0.743
+    },
+    {
+     "key": "gen_481ca20c0c2afbaf",
+     "name": "P. Tavares",
+     "team": "Canyon Athletic",
+     "similarity": 0.734
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_83ee0efb5eaacfeb",
+   "name": "Y. Halvorsen",
+   "team": "Lakeshore SC",
+   "position": "RWF, RW, RAMF",
+   "role": "Winger",
+   "age": 31,
+   "minutes": 1426,
+   "overall": 95.4,
+   "indices": {
+    "Shooting Score": 96.8,
+    "Creative Index": 89.9,
+    "Defensive Index": 71.9,
+    "Progression Index": 81.1,
+    "Duel Dominance": 76.7,
+    "Ball Security": 75.4,
+    "Work Rate": 78.6
+   },
+   "archetype": {
+    "creator": 0.35,
+    "destroyer": 0.253,
+    "finisher": 0.396
+   },
+   "similar": [
+    {
+     "key": "gen_3a5131ba0bc9cbb3",
+     "name": "Isaac Rahimi",
+     "team": "Copper Coast SC",
+     "similarity": 0.846
+    },
+    {
+     "key": "gen_6b92276581b9d539",
+     "name": "L. Tavares",
+     "team": "Silverlake FC",
+     "similarity": 0.787
+    },
+    {
+     "key": "gen_a5ae672d6c7d5ab2",
+     "name": "Karim Tavares",
+     "team": "Oakhaven United",
+     "similarity": 0.757
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_44af32c1c5b04938",
+   "name": "N. Zubiri",
+   "team": "Kingsport SC",
+   "position": "RCMF, LCMF",
+   "role": "Midfield",
+   "age": 26,
+   "minutes": 3063,
+   "overall": 95.3,
+   "indices": {
+    "Shooting Score": 84.3,
+    "Creative Index": 96.0,
+    "Defensive Index": 80.6,
+    "Progression Index": 92.3,
+    "Duel Dominance": 79.6,
+    "Ball Security": 83.8,
+    "Work Rate": 74.0
+   },
+   "archetype": {
+    "creator": 0.386,
+    "destroyer": 0.294,
+    "finisher": 0.32
+   },
+   "similar": [
+    {
+     "key": "gen_1076877163a0cc52",
+     "name": "Z. Nakamura",
+     "team": "Mesa Verde FC",
+     "similarity": 0.789
+    },
+    {
+     "key": "gen_e72af4e8f87e2f84",
+     "name": "C. Oyelaran",
+     "team": "Copper Coast SC",
+     "similarity": 0.776
+    },
+    {
+     "key": "gen_b00763ac9b2060ca",
+     "name": "Q. Nakamura",
+     "team": "Foxhollow FC",
+     "similarity": 0.763
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_8257fe35e5d95ad7",
+   "name": "X. Ellery",
+   "team": "Oakhaven United",
+   "position": "CF",
+   "role": "Striker",
+   "age": 21,
+   "minutes": 2567,
+   "overall": 95.0,
+   "indices": {
+    "Shooting Score": 95.3,
+    "Creative Index": 83.2,
+    "Defensive Index": 60.3,
+    "Progression Index": 60.8,
+    "Duel Dominance": 61.9,
+    "Ball Security": 58.5,
+    "Work Rate": 69.7
+   },
+   "archetype": {
+    "creator": 0.348,
+    "destroyer": 0.209,
+    "finisher": 0.443
+   },
+   "similar": [
+    {
+     "key": "gen_fff538cc7018f581",
+     "name": "F. Castellan",
+     "team": "Foxhollow FC",
+     "similarity": 0.861
+    },
+    {
+     "key": "gen_53dd7ae82a539955",
+     "name": "B. Oyelaran",
+     "team": "Fairwater United",
+     "similarity": 0.846
+    },
+    {
+     "key": "gen_386a3c8e95e8c860",
+     "name": "Cyrus Ellery",
+     "team": "Ashford Rovers",
+     "similarity": 0.805
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_bd90fe2ca456de9c",
+   "name": "D. Brandt",
+   "team": "Canyon Athletic",
+   "position": "RCB",
+   "role": "Centre-Back",
+   "age": 22,
+   "minutes": 2729,
+   "overall": 94.8,
+   "indices": {
+    "Shooting Score": 62.9,
+    "Creative Index": 79.7,
+    "Defensive Index": 90.6,
+    "Progression Index": 83.9,
+    "Duel Dominance": 91.3,
+    "Ball Security": 83.6,
+    "Work Rate": 78.8
+   },
+   "archetype": {
+    "creator": 0.36,
+    "destroyer": 0.39,
+    "finisher": 0.25
+   },
+   "similar": [
+    {
+     "key": "gen_ab5e5220a4c11179",
+     "name": "T. Vasquez",
+     "team": "Stonegate FC",
+     "similarity": 0.748
+    },
+    {
+     "key": "gen_151b89548f2c5b08",
+     "name": "Xavier Baptiste",
+     "team": "Elmhurst Athletic",
+     "similarity": 0.739
+    },
+    {
+     "key": "gen_e49248a0a663d3b3",
+     "name": "Joel Halvorsen",
+     "team": "Canyon Athletic",
+     "similarity": 0.739
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_6b92276581b9d539",
+   "name": "L. Tavares",
+   "team": "Silverlake FC",
+   "position": "LW, LAMF",
+   "role": "Winger",
+   "age": 22,
+   "minutes": 2184,
+   "overall": 94.8,
+   "indices": {
+    "Shooting Score": 95.8,
+    "Creative Index": 88.9,
+    "Defensive Index": 62.3,
+    "Progression Index": 86.1,
+    "Duel Dominance": 56.5,
+    "Ball Security": 69.7,
+    "Work Rate": 71.4
+   },
+   "archetype": {
+    "creator": 0.371,
+    "destroyer": 0.224,
+    "finisher": 0.404
+   },
+   "similar": [
+    {
+     "key": "gen_83ee0efb5eaacfeb",
+     "name": "Y. Halvorsen",
+     "team": "Lakeshore SC",
+     "similarity": 0.787
+    },
+    {
+     "key": "gen_3a5131ba0bc9cbb3",
+     "name": "Isaac Rahimi",
+     "team": "Copper Coast SC",
+     "similarity": 0.77
+    },
+    {
+     "key": "gen_947da07803899064",
+     "name": "Z. Jankowski",
+     "team": "Summit Rovers",
+     "similarity": 0.696
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_ab2dbecfb873ef51",
+   "name": "Finn Novak",
+   "team": "Cedar Valley FC",
+   "position": "CF",
+   "role": "Striker",
+   "age": 27,
+   "minutes": 2242,
+   "overall": 94.5,
+   "indices": {
+    "Shooting Score": 97.2,
+    "Creative Index": 82.7,
+    "Defensive Index": 58.4,
+    "Progression Index": 58.2,
+    "Duel Dominance": 52.8,
+    "Ball Security": 36.9,
+    "Work Rate": 68.0
+   },
+   "archetype": {
+    "creator": 0.335,
+    "destroyer": 0.224,
+    "finisher": 0.441
+   },
+   "similar": [
+    {
+     "key": "gen_fff538cc7018f581",
+     "name": "F. Castellan",
+     "team": "Foxhollow FC",
+     "similarity": 0.85
+    },
+    {
+     "key": "gen_341b69a15a64dba8",
+     "name": "P. Guerrero",
+     "team": "Kingsport SC",
+     "similarity": 0.818
+    },
+    {
+     "key": "gen_8257fe35e5d95ad7",
+     "name": "X. Ellery",
+     "team": "Oakhaven United",
+     "similarity": 0.803
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_9518deedd6ee2b8b",
+   "name": "J. Soto",
+   "team": "Copper Coast SC",
+   "position": "RB, RWB",
+   "role": "Full-Back",
+   "age": 31,
+   "minutes": 1625,
+   "overall": 94.3,
+   "indices": {
+    "Shooting Score": 85.2,
+    "Creative Index": 83.3,
+    "Defensive Index": 89.5,
+    "Progression Index": 91.6,
+    "Duel Dominance": 89.9,
+    "Ball Security": 77.2,
+    "Work Rate": 82.7
+   },
+   "archetype": {
+    "creator": 0.34,
+    "destroyer": 0.324,
+    "finisher": 0.336
+   },
+   "similar": [
+    {
+     "key": "gen_bfd293ba1a5779bb",
+     "name": "T. Soto",
+     "team": "Mesa Verde FC",
+     "similarity": 0.775
+    },
+    {
+     "key": "gen_a0bcf088ae31e4be",
+     "name": "M. Quintero",
+     "team": "Summit Rovers",
+     "similarity": 0.77
+    },
+    {
+     "key": "gen_a8b21ec2384a31bf",
+     "name": "M. Oyelaran",
+     "team": "Lakeshore SC",
+     "similarity": 0.712
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_e618eee948b9a3d4",
+   "name": "D. Eastman",
+   "team": "Marlow Town",
+   "position": "LB, LWB",
+   "role": "Full-Back",
+   "age": 27,
+   "minutes": 2793,
+   "overall": 94.0,
+   "indices": {
+    "Shooting Score": 56.7,
+    "Creative Index": 94.6,
+    "Defensive Index": 91.0,
+    "Progression Index": 86.0,
+    "Duel Dominance": 85.4,
+    "Ball Security": 79.4,
+    "Work Rate": 80.8
+   },
+   "archetype": {
+    "creator": 0.398,
+    "destroyer": 0.387,
+    "finisher": 0.216
+   },
+   "similar": [
+    {
+     "key": "gen_33d2e91fce52e833",
+     "name": "V. Okafor",
+     "team": "Summit Rovers",
+     "similarity": 0.789
+    },
+    {
+     "key": "gen_57c1cc94e2de906e",
+     "name": "B. Ibarra",
+     "team": "Copper Coast SC",
+     "similarity": 0.748
+    },
+    {
+     "key": "gen_bc7768955c2513cd",
+     "name": "Kofi Thackeray",
+     "team": "Northgate United",
+     "similarity": 0.708
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_52a8adfbfbc612e2",
+   "name": "X. Duarte",
+   "team": "Tidewater SC",
+   "position": "RCB, CB",
+   "role": "Centre-Back",
+   "age": 30,
+   "minutes": 1958,
+   "overall": 93.9,
+   "indices": {
+    "Shooting Score": 80.0,
+    "Creative Index": 67.8,
+    "Defensive Index": 93.8,
+    "Progression Index": 75.8,
+    "Duel Dominance": 91.1,
+    "Ball Security": 92.4,
+    "Work Rate": 71.1
+   },
+   "archetype": {
+    "creator": 0.295,
+    "destroyer": 0.386,
+    "finisher": 0.319
+   },
+   "similar": [
+    {
+     "key": "gen_72d4c3cc54708821",
+     "name": "C. Halvorsen",
+     "team": "Marlow Town",
+     "similarity": 0.68
+    },
+    {
+     "key": "gen_100bbab59cec4002",
+     "name": "T. Halvorsen",
+     "team": "Silverlake FC",
+     "similarity": 0.678
+    },
+    {
+     "key": "gen_5324573bb4775e0a",
+     "name": "X. Varga",
+     "team": "Foxhollow FC",
+     "similarity": 0.672
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_960c6ec0c48a2fc2",
+   "name": "I. Petrov",
+   "team": "Silverlake FC",
+   "position": "RW, RB",
+   "role": "Winger",
+   "age": 26,
+   "minutes": 1097,
+   "overall": 93.6,
+   "indices": {
+    "Shooting Score": 93.8,
+    "Creative Index": 88.5,
+    "Defensive Index": 68.5,
+    "Progression Index": 78.2,
+    "Duel Dominance": 77.0,
+    "Ball Security": 69.4,
+    "Work Rate": 80.9
+   },
+   "archetype": {
+    "creator": 0.349,
+    "destroyer": 0.25,
+    "finisher": 0.401
+   },
+   "similar": [
+    {
+     "key": "gen_8d8ea94584abf828",
+     "name": "Nico Castellan",
+     "team": "Tidewater SC",
+     "similarity": 0.754
+    },
+    {
+     "key": "gen_67f8a85ec72191de",
+     "name": "I. Thackeray",
+     "team": "Summit Rovers",
+     "similarity": 0.722
+    },
+    {
+     "key": "gen_290b008fcfb1de4c",
+     "name": "D. Quintero",
+     "team": "Cedar Valley FC",
+     "similarity": 0.691
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_97cd5a533416bcc0",
+   "name": "R. Rahimi",
+   "team": "Canyon Athletic",
+   "position": "LW, AMF, LWF",
+   "role": "Winger",
+   "age": 26,
+   "minutes": 2562,
+   "overall": 93.0,
+   "indices": {
+    "Shooting Score": 87.8,
+    "Creative Index": 94.4,
+    "Defensive Index": 60.6,
+    "Progression Index": 89.8,
+    "Duel Dominance": 61.3,
+    "Ball Security": 73.0,
+    "Work Rate": 77.5
+   },
+   "archetype": {
+    "creator": 0.408,
+    "destroyer": 0.227,
+    "finisher": 0.365
+   },
+   "similar": [
+    {
+     "key": "gen_7132c2fb82b531a0",
+     "name": "Rory Kovalenko",
+     "team": "Tidewater SC",
+     "similarity": 0.766
+    },
+    {
+     "key": "gen_3a5131ba0bc9cbb3",
+     "name": "Isaac Rahimi",
+     "team": "Copper Coast SC",
+     "similarity": 0.747
+    },
+    {
+     "key": "gen_2aa15d111d89ff12",
+     "name": "K. Abara",
+     "team": "Fairwater United",
+     "similarity": 0.745
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_3ffd3ccede16479c",
+   "name": "I. Rosales",
+   "team": "Northgate United",
+   "position": "LB, CF, LAMF",
+   "role": "Striker",
+   "age": 25,
+   "minutes": 1033,
+   "overall": 93.0,
+   "indices": {
+    "Shooting Score": 93.3,
+    "Creative Index": 84.5,
+    "Defensive Index": 71.7,
+    "Progression Index": 74.9,
+    "Duel Dominance": 60.5,
+    "Ball Security": 70.4,
+    "Work Rate": 75.2
+   },
+   "archetype": {
+    "creator": 0.331,
+    "destroyer": 0.269,
+    "finisher": 0.399
+   },
+   "similar": [
+    {
+     "key": "gen_104416b3ffc7c92d",
+     "name": "Emil Weller",
+     "team": "Ashford Rovers",
+     "similarity": 0.763
+    },
+    {
+     "key": "gen_711c32f73a6df10d",
+     "name": "M. Mbeki",
+     "team": "Bayfront Athletic",
+     "similarity": 0.754
+    },
+    {
+     "key": "gen_84d7d182edc39a3e",
+     "name": "S. Calloway",
+     "team": "Marlow Town",
+     "similarity": 0.75
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_201545274e7de0a3",
+   "name": "K. Achterberg",
+   "team": "Canyon Athletic",
+   "position": "LWF, CF, LW",
+   "role": "Striker",
+   "age": 31,
+   "minutes": 2899,
+   "overall": 92.8,
+   "indices": {
+    "Shooting Score": 93.8,
+    "Creative Index": 84.6,
+    "Defensive Index": 36.6,
+    "Progression Index": 77.7,
+    "Duel Dominance": 50.6,
+    "Ball Security": 76.9,
+    "Work Rate": 69.5
+   },
+   "archetype": {
+    "creator": 0.409,
+    "destroyer": 0.123,
+    "finisher": 0.468
+   },
+   "similar": [
+    {
+     "key": "gen_7443fa3a807120ec",
+     "name": "V. Abara",
+     "team": "Ashford Rovers",
+     "similarity": 0.759
+    },
+    {
+     "key": "gen_089d486a2e1a5db2",
+     "name": "T. Moreno",
+     "team": "Marlow Town",
+     "similarity": 0.74
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_bd74ee85d228e218",
+   "name": "U. Laurent",
+   "team": "Kingsport SC",
+   "position": "RCB",
+   "role": "Centre-Back",
+   "age": 32,
+   "minutes": 2593,
+   "overall": 92.7,
+   "indices": {
+    "Shooting Score": 84.3,
+    "Creative Index": 81.0,
+    "Defensive Index": 91.5,
+    "Progression Index": 77.3,
+    "Duel Dominance": 91.8,
+    "Ball Security": 83.6,
+    "Work Rate": 70.1
+   },
+   "archetype": {
+    "creator": 0.301,
+    "destroyer": 0.363,
+    "finisher": 0.337
+   },
+   "similar": [
+    {
+     "key": "gen_a52308f8bafec84d",
+     "name": "E. Yilmaz",
+     "team": "Foxhollow FC",
+     "similarity": 0.834
+    },
+    {
+     "key": "gen_e49248a0a663d3b3",
+     "name": "Joel Halvorsen",
+     "team": "Canyon Athletic",
+     "similarity": 0.738
+    },
+    {
+     "key": "gen_bd90fe2ca456de9c",
+     "name": "D. Brandt",
+     "team": "Canyon Athletic",
+     "similarity": 0.717
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_04d4a0da00034340",
+   "name": "Gael Laurent",
+   "team": "Oakhaven United",
+   "position": "RCB",
+   "role": "Centre-Back",
+   "age": 31,
+   "minutes": 1635,
+   "overall": 92.7,
+   "indices": {
+    "Shooting Score": 88.7,
+    "Creative Index": 92.7,
+    "Defensive Index": 86.1,
+    "Progression Index": 85.3,
+    "Duel Dominance": 89.9,
+    "Ball Security": 77.3,
+    "Work Rate": 76.5
+   },
+   "archetype": {
+    "creator": 0.346,
+    "destroyer": 0.325,
+    "finisher": 0.329
+   },
+   "similar": [
+    {
+     "key": "gen_3298da8011cc2101",
+     "name": "N. Brandt",
+     "team": "Elmhurst Athletic",
+     "similarity": 0.705
+    },
+    {
+     "key": "gen_b4a9e4a2155e1661",
+     "name": "C. Ortega",
+     "team": "Tidewater SC",
+     "similarity": 0.678
+    },
+    {
+     "key": "gen_9d48180c30d584c7",
+     "name": "A. Novak",
+     "team": "Elmhurst Athletic",
+     "similarity": 0.659
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_947da07803899064",
+   "name": "Z. Jankowski",
+   "team": "Summit Rovers",
+   "position": "AMF, CF, LW",
+   "role": "Striker",
+   "age": 33,
+   "minutes": 2520,
+   "overall": 92.5,
+   "indices": {
+    "Shooting Score": 92.5,
+    "Creative Index": 83.5,
+    "Defensive Index": 73.5,
+    "Progression Index": 76.5,
+    "Duel Dominance": 67.5,
+    "Ball Security": 59.9,
+    "Work Rate": 75.1
+   },
+   "archetype": {
+    "creator": 0.347,
+    "destroyer": 0.275,
+    "finisher": 0.379
+   },
+   "similar": [
+    {
+     "key": "gen_83ee0efb5eaacfeb",
+     "name": "Y. Halvorsen",
+     "team": "Lakeshore SC",
+     "similarity": 0.717
+    },
+    {
+     "key": "gen_6b92276581b9d539",
+     "name": "L. Tavares",
+     "team": "Silverlake FC",
+     "similarity": 0.696
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_bfbd8faef96ec84d",
+   "name": "A. Lindqvist",
+   "team": "Cedar Valley FC",
+   "position": "RDMF, LDMF",
+   "role": "Midfield",
+   "age": 26,
+   "minutes": 2683,
+   "overall": 92.3,
+   "indices": {
+    "Shooting Score": 71.7,
+    "Creative Index": 81.6,
+    "Defensive Index": 86.8,
+    "Progression Index": 83.7,
+    "Duel Dominance": 90.6,
+    "Ball Security": 92.2,
+    "Work Rate": 78.2
+   },
+   "archetype": {
+    "creator": 0.347,
+    "destroyer": 0.369,
+    "finisher": 0.284
+   },
+   "similar": [
+    {
+     "key": "gen_437e5d14ff3c7759",
+     "name": "J. Ellery",
+     "team": "Silverlake FC",
+     "similarity": 0.737
+    },
+    {
+     "key": "gen_6402df336ef7e44b",
+     "name": "P. Abara",
+     "team": "Canyon Athletic",
+     "similarity": 0.721
+    },
+    {
+     "key": "gen_1076877163a0cc52",
+     "name": "Z. Nakamura",
+     "team": "Mesa Verde FC",
+     "similarity": 0.682
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_f062aa4d5ac70a90",
+   "name": "O. Ilunga",
+   "team": "Elmhurst Athletic",
+   "position": "AMF, RWF, RW",
+   "role": "Winger",
+   "age": 32,
+   "minutes": 948,
+   "overall": 91.6,
+   "indices": {
+    "Shooting Score": 91.0,
+    "Creative Index": 93.8,
+    "Defensive Index": 58.9,
+    "Progression Index": 81.6,
+    "Duel Dominance": 58.2,
+    "Ball Security": 75.3,
+    "Work Rate": 63.0
+   },
+   "archetype": {
+    "creator": 0.389,
+    "destroyer": 0.207,
+    "finisher": 0.404
+   },
+   "similar": [
+    {
+     "key": "gen_a9e714b6b49f9c73",
+     "name": "Cyrus Guerrero",
+     "team": "Foxhollow FC",
+     "similarity": 0.736
+    },
+    {
+     "key": "gen_82f64c66eba7e822",
+     "name": "F. Ueda",
+     "team": "Lakeshore SC",
+     "similarity": 0.675
+    },
+    {
+     "key": "gen_a5ae672d6c7d5ab2",
+     "name": "Karim Tavares",
+     "team": "Oakhaven United",
+     "similarity": 0.664
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_104416b3ffc7c92d",
+   "name": "Emil Weller",
+   "team": "Ashford Rovers",
+   "position": "LWB, CF, LAMF",
+   "role": "Striker",
+   "age": 23,
+   "minutes": 2135,
+   "overall": 91.6,
+   "indices": {
+    "Shooting Score": 91.4,
+    "Creative Index": 82.4,
+    "Defensive Index": 67.1,
+    "Progression Index": 76.4,
+    "Duel Dominance": 67.6,
+    "Ball Security": 56.4,
+    "Work Rate": 78.2
+   },
+   "archetype": {
+    "creator": 0.346,
+    "destroyer": 0.255,
+    "finisher": 0.399
+   },
+   "similar": [
+    {
+     "key": "gen_84d7d182edc39a3e",
+     "name": "S. Calloway",
+     "team": "Marlow Town",
+     "similarity": 0.793
+    },
+    {
+     "key": "gen_3ffd3ccede16479c",
+     "name": "I. Rosales",
+     "team": "Northgate United",
+     "similarity": 0.763
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_bc69ce4f6dfc762d",
+   "name": "Idris Thackeray",
+   "team": "Oakhaven United",
+   "position": "LCB",
+   "role": "Centre-Back",
+   "age": 29,
+   "minutes": 2644,
+   "overall": 91.5,
+   "indices": {
+    "Shooting Score": 75.2,
+    "Creative Index": 54.9,
+    "Defensive Index": 92.4,
+    "Progression Index": 73.8,
+    "Duel Dominance": 92.7,
+    "Ball Security": 82.3,
+    "Work Rate": 79.2
+   },
+   "archetype": {
+    "creator": 0.251,
+    "destroyer": 0.413,
+    "finisher": 0.336
+   },
+   "similar": [
+    {
+     "key": "gen_72d4c3cc54708821",
+     "name": "C. Halvorsen",
+     "team": "Marlow Town",
+     "similarity": 0.748
+    },
+    {
+     "key": "gen_4714236c8f9c6563",
+     "name": "A. Ortega",
+     "team": "Redwood United",
+     "similarity": 0.709
+    },
+    {
+     "key": "gen_d404994132bebd93",
+     "name": "S. Guerrero",
+     "team": "Copper Coast SC",
+     "similarity": 0.699
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_8a099820d4017a5e",
+   "name": "D. Baptiste",
+   "team": "Copper Coast SC",
+   "position": "LCB",
+   "role": "Centre-Back",
+   "age": 31,
+   "minutes": 2339,
+   "overall": 91.3,
+   "indices": {
+    "Shooting Score": 76.6,
+    "Creative Index": 64.6,
+    "Defensive Index": 87.9,
+    "Progression Index": 73.0,
+    "Duel Dominance": 91.3,
+    "Ball Security": 95.3,
+    "Work Rate": 62.8
+   },
+   "archetype": {
+    "creator": 0.281,
+    "destroyer": 0.383,
+    "finisher": 0.336
+   },
+   "similar": [
+    {
+     "key": "gen_b25d262902642c13",
+     "name": "Ivan Novak",
+     "team": "Riverbend United",
+     "similarity": 0.761
+    },
+    {
+     "key": "gen_bca866e9ba4ce3eb",
+     "name": "C. Farrow",
+     "team": "Ashford Rovers",
+     "similarity": 0.747
+    },
+    {
+     "key": "gen_e49248a0a663d3b3",
+     "name": "Joel Halvorsen",
+     "team": "Canyon Athletic",
+     "similarity": 0.735
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_4c48750263a1c3a9",
+   "name": "W. Brandt",
+   "team": "Oakhaven United",
+   "position": "RWB, RB",
+   "role": "Full-Back",
+   "age": 29,
+   "minutes": 1946,
+   "overall": 91.3,
+   "indices": {
+    "Shooting Score": 68.1,
+    "Creative Index": 93.4,
+    "Defensive Index": 90.9,
+    "Progression Index": 88.2,
+    "Duel Dominance": 82.7,
+    "Ball Security": 61.8,
+    "Work Rate": 83.3
+   },
+   "archetype": {
+    "creator": 0.375,
+    "destroyer": 0.368,
+    "finisher": 0.257
+   },
+   "similar": [
+    {
+     "key": "gen_86d5db04c16aa0a3",
+     "name": "K. Ibarra",
+     "team": "Cedar Valley FC",
+     "similarity": 0.743
+    },
+    {
+     "key": "gen_bfd293ba1a5779bb",
+     "name": "T. Soto",
+     "team": "Mesa Verde FC",
+     "similarity": 0.728
+    },
+    {
+     "key": "gen_077570fed766d1f2",
+     "name": "L. Vasquez",
+     "team": "Northgate United",
+     "similarity": 0.714
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_459740f8c7028292",
+   "name": "T. Novak",
+   "team": "Ashford Rovers",
+   "position": "CF",
+   "role": "Striker",
+   "age": 31,
+   "minutes": 2411,
+   "overall": 90.9,
+   "indices": {
+    "Shooting Score": 97.5,
+    "Creative Index": 70.4,
+    "Defensive Index": 40.3,
+    "Progression Index": 46.5,
+    "Duel Dominance": 43.4,
+    "Ball Security": 60.2,
+    "Work Rate": 66.9
+   },
+   "archetype": {
+    "creator": 0.322,
+    "destroyer": 0.146,
+    "finisher": 0.532
+   },
+   "similar": [
+    {
+     "key": "gen_fff538cc7018f581",
+     "name": "F. Castellan",
+     "team": "Foxhollow FC",
+     "similarity": 0.839
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_b25d262902642c13",
+   "name": "Ivan Novak",
+   "team": "Riverbend United",
+   "position": "LCB, RCB, RB",
+   "role": "Centre-Back",
+   "age": 27,
+   "minutes": 2908,
+   "overall": 90.8,
+   "indices": {
+    "Shooting Score": 91.7,
+    "Creative Index": 58.0,
+    "Defensive Index": 91.1,
+    "Progression Index": 81.8,
+    "Duel Dominance": 81.1,
+    "Ball Security": 90.7,
+    "Work Rate": 67.0
+   },
+   "archetype": {
+    "creator": 0.253,
+    "destroyer": 0.4,
+    "finisher": 0.346
+   },
+   "similar": [
+    {
+     "key": "gen_8a099820d4017a5e",
+     "name": "D. Baptiste",
+     "team": "Copper Coast SC",
+     "similarity": 0.761
+    },
+    {
+     "key": "gen_39fe4765643108d7",
+     "name": "Z. Oyelaran",
+     "team": "Cedar Valley FC",
+     "similarity": 0.688
+    },
+    {
+     "key": "gen_151b89548f2c5b08",
+     "name": "Xavier Baptiste",
+     "team": "Elmhurst Athletic",
+     "similarity": 0.682
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_7d9f7f8536733841",
+   "name": "Leon Sandoval",
+   "team": "Granite City FC",
+   "position": "LCMF, LDMF",
+   "role": "Midfield",
+   "age": 26,
+   "minutes": 1043,
+   "overall": 90.8,
+   "indices": {
+    "Shooting Score": 75.9,
+    "Creative Index": 65.8,
+    "Defensive Index": 85.1,
+    "Progression Index": 89.4,
+    "Duel Dominance": 88.8,
+    "Ball Security": 92.7,
+    "Work Rate": 78.8
+   },
+   "archetype": {
+    "creator": 0.318,
+    "destroyer": 0.366,
+    "finisher": 0.316
+   },
+   "similar": [
+    {
+     "key": "gen_cb462782738f900a",
+     "name": "Jalen Abara",
+     "team": "Riverbend United",
+     "similarity": 0.787
+    },
+    {
+     "key": "gen_8ccbc81ca59d639a",
+     "name": "D. Oyelaran",
+     "team": "Tidewater SC",
+     "similarity": 0.697
+    },
+    {
+     "key": "gen_42fa22d5885c5368",
+     "name": "R. Corrigan",
+     "team": "Mesa Verde FC",
+     "similarity": 0.655
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_11eacce3b3a2855c",
+   "name": "Y. Achterberg",
+   "team": "Lakeshore SC",
+   "position": "RCB",
+   "role": "Centre-Back",
+   "age": 21,
+   "minutes": 1515,
+   "overall": 90.6,
+   "indices": {
+    "Shooting Score": 52.5,
+    "Creative Index": 53.4,
+    "Defensive Index": 91.9,
+    "Progression Index": 67.8,
+    "Duel Dominance": 92.6,
+    "Ball Security": 94.8,
+    "Work Rate": 66.6
+   },
+   "archetype": {
+    "creator": 0.282,
+    "destroyer": 0.466,
+    "finisher": 0.252
+   },
+   "similar": [
+    {
+     "key": "gen_7ffd30d11274bd14",
+     "name": "M. Bellweather",
+     "team": "Pinecrest SC",
+     "similarity": 0.806
+    },
+    {
+     "key": "gen_60d372a8498ba295",
+     "name": "E. Kovalenko",
+     "team": "Riverbend United",
+     "similarity": 0.78
+    },
+    {
+     "key": "gen_b229669e16310c30",
+     "name": "B. Mbeki",
+     "team": "Ashford Rovers",
+     "similarity": 0.773
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_58b015c45897d7ca",
+   "name": "R. Vasquez",
+   "team": "Summit Rovers",
+   "position": "LAMF, LW, LWF",
+   "role": "Winger",
+   "age": 24,
+   "minutes": 1513,
+   "overall": 90.6,
+   "indices": {
+    "Shooting Score": 83.9,
+    "Creative Index": 89.6,
+    "Defensive Index": 49.7,
+    "Progression Index": 91.9,
+    "Duel Dominance": 74.2,
+    "Ball Security": 81.5,
+    "Work Rate": 73.2
+   },
+   "archetype": {
+    "creator": 0.426,
+    "destroyer": 0.16,
+    "finisher": 0.414
+   },
+   "similar": [
+    {
+     "key": "gen_3834a1ba25fb396e",
+     "name": "Idris Varga",
+     "team": "Pinecrest SC",
+     "similarity": 0.79
+    },
+    {
+     "key": "gen_a0bcf088ae31e4be",
+     "name": "M. Quintero",
+     "team": "Summit Rovers",
+     "similarity": 0.778
+    },
+    {
+     "key": "gen_34989e0c46375ec5",
+     "name": "S. Zubiri",
+     "team": "Kingsport SC",
+     "similarity": 0.775
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_84d7d182edc39a3e",
+   "name": "S. Calloway",
+   "team": "Marlow Town",
+   "position": "LAMF, RAMF, CF",
+   "role": "Striker",
+   "age": 27,
+   "minutes": 921,
+   "overall": 90.5,
+   "indices": {
+    "Shooting Score": 90.8,
+    "Creative Index": 84.0,
+    "Defensive Index": 58.1,
+    "Progression Index": 71.5,
+    "Duel Dominance": 60.6,
+    "Ball Security": 71.7,
+    "Work Rate": 70.5
+   },
+   "archetype": {
+    "creator": 0.358,
+    "destroyer": 0.225,
+    "finisher": 0.417
+   },
+   "similar": [
+    {
+     "key": "gen_104416b3ffc7c92d",
+     "name": "Emil Weller",
+     "team": "Ashford Rovers",
+     "similarity": 0.793
+    },
+    {
+     "key": "gen_df9b8fbb5d55c1e6",
+     "name": "Hamza Holloway",
+     "team": "Redwood United",
+     "similarity": 0.79
+    },
+    {
+     "key": "gen_67f8a85ec72191de",
+     "name": "I. Thackeray",
+     "team": "Summit Rovers",
+     "similarity": 0.784
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_a5ae672d6c7d5ab2",
+   "name": "Karim Tavares",
+   "team": "Oakhaven United",
+   "position": "AMF, RCMF, LWF",
+   "role": "Midfield",
+   "age": 27,
+   "minutes": 1678,
+   "overall": 90.3,
+   "indices": {
+    "Shooting Score": 79.7,
+    "Creative Index": 95.0,
+    "Defensive Index": 72.3,
+    "Progression Index": 76.4,
+    "Duel Dominance": 86.0,
+    "Ball Security": 88.4,
+    "Work Rate": 74.8
+   },
+   "archetype": {
+    "creator": 0.381,
+    "destroyer": 0.276,
+    "finisher": 0.343
+   },
+   "similar": [
+    {
+     "key": "gen_3a5131ba0bc9cbb3",
+     "name": "Isaac Rahimi",
+     "team": "Copper Coast SC",
+     "similarity": 0.778
+    },
+    {
+     "key": "gen_efea964ee655ccd8",
+     "name": "X. Zubiri",
+     "team": "Oakhaven United",
+     "similarity": 0.771
+    },
+    {
+     "key": "gen_83ee0efb5eaacfeb",
+     "name": "Y. Halvorsen",
+     "team": "Lakeshore SC",
+     "similarity": 0.757
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_481ca20c0c2afbaf",
+   "name": "P. Tavares",
+   "team": "Canyon Athletic",
+   "position": "RB",
+   "role": "Full-Back",
+   "age": 30,
+   "minutes": 1952,
+   "overall": 89.7,
+   "indices": {
+    "Shooting Score": 82.3,
+    "Creative Index": 84.2,
+    "Defensive Index": 82.1,
+    "Progression Index": 89.3,
+    "Duel Dominance": 77.1,
+    "Ball Security": 81.9,
+    "Work Rate": 73.3
+   },
+   "archetype": {
+    "creator": 0.356,
+    "destroyer": 0.334,
+    "finisher": 0.309
+   },
+   "similar": [
+    {
+     "key": "gen_86d5db04c16aa0a3",
+     "name": "K. Ibarra",
+     "team": "Cedar Valley FC",
+     "similarity": 0.734
+    },
+    {
+     "key": "gen_077570fed766d1f2",
+     "name": "L. Vasquez",
+     "team": "Northgate United",
+     "similarity": 0.722
+    },
+    {
+     "key": "gen_b0963e2392e8cd1a",
+     "name": "Y. Okafor",
+     "team": "Free Agent",
+     "similarity": 0.71
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_bca866e9ba4ce3eb",
+   "name": "C. Farrow",
+   "team": "Ashford Rovers",
+   "position": "LCB, CB",
+   "role": "Centre-Back",
+   "age": 31,
+   "minutes": 2796,
+   "overall": 89.7,
+   "indices": {
+    "Shooting Score": 58.2,
+    "Creative Index": 65.2,
+    "Defensive Index": 85.4,
+    "Progression Index": 81.1,
+    "Duel Dominance": 86.3,
+    "Ball Security": 86.1,
+    "Work Rate": 75.4
+   },
+   "archetype": {
+    "creator": 0.331,
+    "destroyer": 0.398,
+    "finisher": 0.271
+   },
+   "similar": [],
+   "listed": false
+  },
+  {
+   "key": "gen_df63dde9e11262c6",
+   "name": "M. Moreno",
+   "team": "Northgate United",
+   "position": "CF, LWF, RAMF",
+   "role": "Striker",
+   "age": 21,
+   "minutes": 940,
+   "overall": 89.6,
+   "indices": {
+    "Shooting Score": 93.7,
+    "Creative Index": 80.2,
+    "Defensive Index": 54.1,
+    "Progression Index": 69.9,
+    "Duel Dominance": 54.5,
+    "Ball Security": 72.3,
+    "Work Rate": 57.5
+   },
+   "archetype": {
+    "creator": 0.375,
+    "destroyer": 0.182,
+    "finisher": 0.443
+   },
+   "similar": [
+    {
+     "key": "gen_417a73828690abfa",
+     "name": "Niko Kovalenko",
+     "team": "Northgate United",
+     "similarity": 0.701
+    },
+    {
+     "key": "gen_24550d3b4b6989ef",
+     "name": "Niko Delacroix",
+     "team": "Riverbend United",
+     "similarity": 0.673
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_1a90568197586cc8",
+   "name": "D. Bellweather",
+   "team": "Canyon Athletic",
+   "position": "LWB, LB",
+   "role": "Full-Back",
+   "age": 32,
+   "minutes": 1796,
+   "overall": 89.0,
+   "indices": {
+    "Shooting Score": 58.7,
+    "Creative Index": 81.1,
+    "Defensive Index": 86.5,
+    "Progression Index": 86.3,
+    "Duel Dominance": 90.5,
+    "Ball Security": 73.8,
+    "Work Rate": 80.6
+   },
+   "archetype": {
+    "creator": 0.374,
+    "destroyer": 0.382,
+    "finisher": 0.244
+   },
+   "similar": [
+    {
+     "key": "gen_1707c3372b6d7b9e",
+     "name": "H. Draper",
+     "team": "Elmhurst Athletic",
+     "similarity": 0.776
+    },
+    {
+     "key": "gen_244837ffb71ba1cb",
+     "name": "J. Weller",
+     "team": "Northgate United",
+     "similarity": 0.771
+    },
+    {
+     "key": "gen_0133008bcb5cde09",
+     "name": "K. Castellan",
+     "team": "Foxhollow FC",
+     "similarity": 0.753
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_53dd7ae82a539955",
+   "name": "B. Oyelaran",
+   "team": "Fairwater United",
+   "position": "CF",
+   "role": "Striker",
+   "age": 29,
+   "minutes": 2468,
+   "overall": 89.0,
+   "indices": {
+    "Shooting Score": 95.7,
+    "Creative Index": 68.8,
+    "Defensive Index": 57.8,
+    "Progression Index": 46.2,
+    "Duel Dominance": 64.0,
+    "Ball Security": 66.5,
+    "Work Rate": 60.3
+   },
+   "archetype": {
+    "creator": 0.301,
+    "destroyer": 0.215,
+    "finisher": 0.484
+   },
+   "similar": [
+    {
+     "key": "gen_8257fe35e5d95ad7",
+     "name": "X. Ellery",
+     "team": "Oakhaven United",
+     "similarity": 0.846
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_089d486a2e1a5db2",
+   "name": "T. Moreno",
+   "team": "Marlow Town",
+   "position": "LAMF, LW",
+   "role": "Winger",
+   "age": 26,
+   "minutes": 1125,
+   "overall": 88.7,
+   "indices": {
+    "Shooting Score": 93.7,
+    "Creative Index": 90.4,
+    "Defensive Index": 57.8,
+    "Progression Index": 81.4,
+    "Duel Dominance": 51.8,
+    "Ball Security": 77.5,
+    "Work Rate": 73.8
+   },
+   "archetype": {
+    "creator": 0.372,
+    "destroyer": 0.222,
+    "finisher": 0.406
+   },
+   "similar": [
+    {
+     "key": "gen_df9b8fbb5d55c1e6",
+     "name": "Hamza Holloway",
+     "team": "Redwood United",
+     "similarity": 0.777
+    },
+    {
+     "key": "gen_201545274e7de0a3",
+     "name": "K. Achterberg",
+     "team": "Canyon Athletic",
+     "similarity": 0.74
+    },
+    {
+     "key": "gen_7443fa3a807120ec",
+     "name": "V. Abara",
+     "team": "Ashford Rovers",
+     "similarity": 0.69
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_54c0e72f9f4e6f39",
+   "name": "T. Ueda",
+   "team": "Riverbend United",
+   "position": "LAMF, RAMF, RW",
+   "role": "Winger",
+   "age": 29,
+   "minutes": 1075,
+   "overall": 88.7,
+   "indices": {
+    "Shooting Score": 82.9,
+    "Creative Index": 94.3,
+    "Defensive Index": 59.2,
+    "Progression Index": 84.5,
+    "Duel Dominance": 63.2,
+    "Ball Security": 64.7,
+    "Work Rate": 75.2
+   },
+   "archetype": {
+    "creator": 0.414,
+    "destroyer": 0.219,
+    "finisher": 0.367
+   },
+   "similar": [
+    {
+     "key": "gen_a0bcf088ae31e4be",
+     "name": "M. Quintero",
+     "team": "Summit Rovers",
+     "similarity": 0.833
+    },
+    {
+     "key": "gen_58b015c45897d7ca",
+     "name": "R. Vasquez",
+     "team": "Summit Rovers",
+     "similarity": 0.771
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_a52308f8bafec84d",
+   "name": "E. Yilmaz",
+   "team": "Foxhollow FC",
+   "position": "RCB",
+   "role": "Centre-Back",
+   "age": 31,
+   "minutes": 1526,
+   "overall": 88.3,
+   "indices": {
+    "Shooting Score": 72.7,
+    "Creative Index": 65.1,
+    "Defensive Index": 89.1,
+    "Progression Index": 78.6,
+    "Duel Dominance": 88.8,
+    "Ball Security": 73.8,
+    "Work Rate": 74.1
+   },
+   "archetype": {
+    "creator": 0.29,
+    "destroyer": 0.395,
+    "finisher": 0.315
+   },
+   "similar": [
+    {
+     "key": "gen_bd74ee85d228e218",
+     "name": "U. Laurent",
+     "team": "Kingsport SC",
+     "similarity": 0.834
+    },
+    {
+     "key": "gen_e49248a0a663d3b3",
+     "name": "Joel Halvorsen",
+     "team": "Canyon Athletic",
+     "similarity": 0.7
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_100bbab59cec4002",
+   "name": "T. Halvorsen",
+   "team": "Silverlake FC",
+   "position": "LCB, RCB",
+   "role": "Centre-Back",
+   "age": 23,
+   "minutes": 1211,
+   "overall": 88.0,
+   "indices": {
+    "Shooting Score": 53.4,
+    "Creative Index": 45.0,
+    "Defensive Index": 88.9,
+    "Progression Index": 83.2,
+    "Duel Dominance": 83.2,
+    "Ball Security": 90.7,
+    "Work Rate": 74.3
+   },
+   "archetype": {
+    "creator": 0.293,
+    "destroyer": 0.462,
+    "finisher": 0.246
+   },
+   "similar": [
+    {
+     "key": "gen_60d372a8498ba295",
+     "name": "E. Kovalenko",
+     "team": "Riverbend United",
+     "similarity": 0.807
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_a8b21ec2384a31bf",
+   "name": "M. Oyelaran",
+   "team": "Lakeshore SC",
+   "position": "RB",
+   "role": "Full-Back",
+   "age": 21,
+   "minutes": 2158,
+   "overall": 87.9,
+   "indices": {
+    "Shooting Score": 80.4,
+    "Creative Index": 83.8,
+    "Defensive Index": 82.2,
+    "Progression Index": 85.1,
+    "Duel Dominance": 89.5,
+    "Ball Security": 68.1,
+    "Work Rate": 80.3
+   },
+   "archetype": {
+    "creator": 0.349,
+    "destroyer": 0.323,
+    "finisher": 0.328
+   },
+   "similar": [
+    {
+     "key": "gen_9518deedd6ee2b8b",
+     "name": "J. Soto",
+     "team": "Copper Coast SC",
+     "similarity": 0.712
+    },
+    {
+     "key": "gen_bfd293ba1a5779bb",
+     "name": "T. Soto",
+     "team": "Mesa Verde FC",
+     "similarity": 0.664
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_67f8a85ec72191de",
+   "name": "I. Thackeray",
+   "team": "Summit Rovers",
+   "position": "CF, RW",
+   "role": "Striker",
+   "age": 31,
+   "minutes": 1513,
+   "overall": 87.7,
+   "indices": {
+    "Shooting Score": 84.6,
+    "Creative Index": 83.1,
+    "Defensive Index": 50.7,
+    "Progression Index": 81.1,
+    "Duel Dominance": 70.4,
+    "Ball Security": 79.0,
+    "Work Rate": 72.4
+   },
+   "archetype": {
+    "creator": 0.413,
+    "destroyer": 0.167,
+    "finisher": 0.421
+   },
+   "similar": [
+    {
+     "key": "gen_84d7d182edc39a3e",
+     "name": "S. Calloway",
+     "team": "Marlow Town",
+     "similarity": 0.784
+    },
+    {
+     "key": "gen_290b008fcfb1de4c",
+     "name": "D. Quintero",
+     "team": "Cedar Valley FC",
+     "similarity": 0.768
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_b4a9e4a2155e1661",
+   "name": "C. Ortega",
+   "team": "Tidewater SC",
+   "position": "LCB",
+   "role": "Centre-Back",
+   "age": 29,
+   "minutes": 1788,
+   "overall": 87.6,
+   "indices": {
+    "Shooting Score": 82.2,
+    "Creative Index": 73.2,
+    "Defensive Index": 90.2,
+    "Progression Index": 65.4,
+    "Duel Dominance": 88.5,
+    "Ball Security": 83.0,
+    "Work Rate": 57.7
+   },
+   "archetype": {
+    "creator": 0.275,
+    "destroyer": 0.378,
+    "finisher": 0.347
+   },
+   "similar": [
+    {
+     "key": "gen_04d4a0da00034340",
+     "name": "Gael Laurent",
+     "team": "Oakhaven United",
+     "similarity": 0.678
+    },
+    {
+     "key": "gen_b25d262902642c13",
+     "name": "Ivan Novak",
+     "team": "Riverbend United",
+     "similarity": 0.67
+    },
+    {
+     "key": "gen_e49248a0a663d3b3",
+     "name": "Joel Halvorsen",
+     "team": "Canyon Athletic",
+     "similarity": 0.669
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_386a3c8e95e8c860",
+   "name": "Cyrus Ellery",
+   "team": "Ashford Rovers",
+   "position": "CF",
+   "role": "Striker",
+   "age": 22,
+   "minutes": 1514,
+   "overall": 87.4,
+   "indices": {
+    "Shooting Score": 95.7,
+    "Creative Index": 70.2,
+    "Defensive Index": 48.2,
+    "Progression Index": 51.2,
+    "Duel Dominance": 54.6,
+    "Ball Security": 48.2,
+    "Work Rate": 68.4
+   },
+   "archetype": {
+    "creator": 0.315,
+    "destroyer": 0.174,
+    "finisher": 0.511
+   },
+   "similar": [
+    {
+     "key": "gen_fff538cc7018f581",
+     "name": "F. Castellan",
+     "team": "Foxhollow FC",
+     "similarity": 0.82
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_d404994132bebd93",
+   "name": "S. Guerrero",
+   "team": "Copper Coast SC",
+   "position": "RCB, LCB",
+   "role": "Centre-Back",
+   "age": 17,
+   "minutes": 2784,
+   "overall": 87.1,
+   "indices": {
+    "Shooting Score": 63.2,
+    "Creative Index": 59.7,
+    "Defensive Index": 93.3,
+    "Progression Index": 67.5,
+    "Duel Dominance": 83.7,
+    "Ball Security": 87.8,
+    "Work Rate": 69.0
+   },
+   "archetype": {
+    "creator": 0.268,
+    "destroyer": 0.461,
+    "finisher": 0.272
+   },
+   "similar": [
+    {
+     "key": "gen_5324573bb4775e0a",
+     "name": "X. Varga",
+     "team": "Foxhollow FC",
+     "similarity": 0.794
+    },
+    {
+     "key": "gen_72d4c3cc54708821",
+     "name": "C. Halvorsen",
+     "team": "Marlow Town",
+     "similarity": 0.787
+    },
+    {
+     "key": "gen_4714236c8f9c6563",
+     "name": "A. Ortega",
+     "team": "Redwood United",
+     "similarity": 0.784
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_b00763ac9b2060ca",
+   "name": "Q. Nakamura",
+   "team": "Foxhollow FC",
+   "position": "RB, RWB",
+   "role": "Full-Back",
+   "age": 24,
+   "minutes": 2489,
+   "overall": 87.1,
+   "indices": {
+    "Shooting Score": 68.8,
+    "Creative Index": 93.2,
+    "Defensive Index": 82.1,
+    "Progression Index": 78.5,
+    "Duel Dominance": 77.8,
+    "Ball Security": 71.3,
+    "Work Rate": 77.9
+   },
+   "archetype": {
+    "creator": 0.383,
+    "destroyer": 0.333,
+    "finisher": 0.284
+   },
+   "similar": [
+    {
+     "key": "gen_e72af4e8f87e2f84",
+     "name": "C. Oyelaran",
+     "team": "Copper Coast SC",
+     "similarity": 0.774
+    },
+    {
+     "key": "gen_44af32c1c5b04938",
+     "name": "N. Zubiri",
+     "team": "Kingsport SC",
+     "similarity": 0.763
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_6402df336ef7e44b",
+   "name": "P. Abara",
+   "team": "Canyon Athletic",
+   "position": "DMF, AMF, RCMF",
+   "role": "Midfield",
+   "age": 27,
+   "minutes": 2536,
+   "overall": 87.0,
+   "indices": {
+    "Shooting Score": 82.5,
+    "Creative Index": 89.9,
+    "Defensive Index": 70.5,
+    "Progression Index": 77.5,
+    "Duel Dominance": 77.5,
+    "Ball Security": 94.8,
+    "Work Rate": 62.6
+   },
+   "archetype": {
+    "creator": 0.376,
+    "destroyer": 0.275,
+    "finisher": 0.348
+   },
+   "similar": [
+    {
+     "key": "gen_1076877163a0cc52",
+     "name": "Z. Nakamura",
+     "team": "Mesa Verde FC",
+     "similarity": 0.805
+    },
+    {
+     "key": "gen_af2530f6e7a43e46",
+     "name": "N. Okafor",
+     "team": "Northgate United",
+     "similarity": 0.778
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_3298da8011cc2101",
+   "name": "N. Brandt",
+   "team": "Elmhurst Athletic",
+   "position": "RCMF, DMF, LCMF",
+   "role": "Midfield",
+   "age": 30,
+   "minutes": 968,
+   "overall": 86.6,
+   "indices": {
+    "Shooting Score": 88.7,
+    "Creative Index": 93.7,
+    "Defensive Index": 65.4,
+    "Progression Index": 76.1,
+    "Duel Dominance": 67.8,
+    "Ball Security": 86.5,
+    "Work Rate": 57.8
+   },
+   "archetype": {
+    "creator": 0.382,
+    "destroyer": 0.239,
+    "finisher": 0.379
+   },
+   "similar": [
+    {
+     "key": "gen_04d4a0da00034340",
+     "name": "Gael Laurent",
+     "team": "Oakhaven United",
+     "similarity": 0.705
+    },
+    {
+     "key": "gen_e72af4e8f87e2f84",
+     "name": "C. Oyelaran",
+     "team": "Copper Coast SC",
+     "similarity": 0.676
+    },
+    {
+     "key": "gen_6402df336ef7e44b",
+     "name": "P. Abara",
+     "team": "Canyon Athletic",
+     "similarity": 0.659
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_5d2d3004240cdbe0",
+   "name": "S. Jankowski",
+   "team": "Lakeshore SC",
+   "position": "LB",
+   "role": "Full-Back",
+   "age": 28,
+   "minutes": 716,
+   "overall": 86.2,
+   "indices": {
+    "Shooting Score": 73.3,
+    "Creative Index": 74.1,
+    "Defensive Index": 91.0,
+    "Progression Index": 89.3,
+    "Duel Dominance": 91.4,
+    "Ball Security": 87.3,
+    "Work Rate": 85.0
+   },
+   "archetype": {
+    "creator": 0.31,
+    "destroyer": 0.386,
+    "finisher": 0.304
+   },
+   "similar": [
+    {
+     "key": "gen_1f9728d789d1540a",
+     "name": "G. Ellery",
+     "team": "Redwood United",
+     "similarity": 0.664
+    },
+    {
+     "key": "gen_bc7768955c2513cd",
+     "name": "Kofi Thackeray",
+     "team": "Northgate United",
+     "similarity": 0.632
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_0adb323d23d00a94",
+   "name": "Tariq Petrov",
+   "team": "Stonegate FC",
+   "position": "CF, AMF, LCMF",
+   "role": "Midfield",
+   "age": 36,
+   "minutes": 1626,
+   "overall": 86.1,
+   "indices": {
+    "Shooting Score": 74.7,
+    "Creative Index": 97.6,
+    "Defensive Index": 41.7,
+    "Progression Index": 97.4,
+    "Duel Dominance": 53.4,
+    "Ball Security": 61.2,
+    "Work Rate": 57.3
+   },
+   "archetype": {
+    "creator": 0.498,
+    "destroyer": 0.154,
+    "finisher": 0.348
+   },
+   "similar": [
+    {
+     "key": "gen_28796ea2c059e0fa",
+     "name": "L. Yeboah",
+     "team": "Cedar Valley FC",
+     "similarity": 0.806
+    },
+    {
+     "key": "gen_24550d3b4b6989ef",
+     "name": "Niko Delacroix",
+     "team": "Riverbend United",
+     "similarity": 0.687
+    },
+    {
+     "key": "gen_e618eee948b9a3d4",
+     "name": "D. Eastman",
+     "team": "Marlow Town",
+     "similarity": 0.653
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_bfd293ba1a5779bb",
+   "name": "T. Soto",
+   "team": "Mesa Verde FC",
+   "position": "RWB, RB",
+   "role": "Full-Back",
+   "age": 28,
+   "minutes": 1298,
+   "overall": 86.0,
+   "indices": {
+    "Shooting Score": 80.0,
+    "Creative Index": 92.2,
+    "Defensive Index": 74.3,
+    "Progression Index": 87.7,
+    "Duel Dominance": 66.3,
+    "Ball Security": 69.5,
+    "Work Rate": 85.7
+   },
+   "archetype": {
+    "creator": 0.373,
+    "destroyer": 0.298,
+    "finisher": 0.329
+   },
+   "similar": [
+    {
+     "key": "gen_077570fed766d1f2",
+     "name": "L. Vasquez",
+     "team": "Northgate United",
+     "similarity": 0.809
+    },
+    {
+     "key": "gen_9518deedd6ee2b8b",
+     "name": "J. Soto",
+     "team": "Copper Coast SC",
+     "similarity": 0.775
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_4714236c8f9c6563",
+   "name": "A. Ortega",
+   "team": "Redwood United",
+   "position": "RCB, LCB",
+   "role": "Centre-Back",
+   "age": 24,
+   "minutes": 2578,
+   "overall": 85.7,
+   "indices": {
+    "Shooting Score": 45.7,
+    "Creative Index": 42.5,
+    "Defensive Index": 93.3,
+    "Progression Index": 60.1,
+    "Duel Dominance": 93.1,
+    "Ball Security": 81.8,
+    "Work Rate": 72.9
+   },
+   "archetype": {
+    "creator": 0.242,
+    "destroyer": 0.523,
+    "finisher": 0.236
+   },
+   "similar": [],
+   "listed": false
+  },
+  {
+   "key": "gen_d9fc80690512cc80",
+   "name": "J. Laurent",
+   "team": "Lakeshore SC",
+   "position": "CF, RW, LAMF",
+   "role": "Striker",
+   "age": 28,
+   "minutes": 2430,
+   "overall": 85.5,
+   "indices": {
+    "Shooting Score": 88.9,
+    "Creative Index": 86.4,
+    "Defensive Index": 47.6,
+    "Progression Index": 67.6,
+    "Duel Dominance": 47.2,
+    "Ball Security": 59.5,
+    "Work Rate": 64.9
+   },
+   "archetype": {
+    "creator": 0.391,
+    "destroyer": 0.182,
+    "finisher": 0.427
+   },
+   "similar": [
+    {
+     "key": "gen_417a73828690abfa",
+     "name": "Niko Kovalenko",
+     "team": "Northgate United",
+     "similarity": 0.723
+    },
+    {
+     "key": "gen_7443fa3a807120ec",
+     "name": "V. Abara",
+     "team": "Ashford Rovers",
+     "similarity": 0.691
+    },
+    {
+     "key": "gen_201545274e7de0a3",
+     "name": "K. Achterberg",
+     "team": "Canyon Athletic",
+     "similarity": 0.69
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_b229669e16310c30",
+   "name": "B. Mbeki",
+   "team": "Ashford Rovers",
+   "position": "CB, RCB",
+   "role": "Centre-Back",
+   "age": 31,
+   "minutes": 1883,
+   "overall": 85.4,
+   "indices": {
+    "Shooting Score": 69.5,
+    "Creative Index": 37.7,
+    "Defensive Index": 94.8,
+    "Progression Index": 52.6,
+    "Duel Dominance": 88.4,
+    "Ball Security": 92.2,
+    "Work Rate": 69.1
+   },
+   "archetype": {
+    "creator": 0.177,
+    "destroyer": 0.48,
+    "finisher": 0.343
+   },
+   "similar": [],
+   "listed": false
+  },
+  {
+   "key": "gen_151b89548f2c5b08",
+   "name": "Xavier Baptiste",
+   "team": "Elmhurst Athletic",
+   "position": "RCB, CB",
+   "role": "Centre-Back",
+   "age": 29,
+   "minutes": 2275,
+   "overall": 84.9,
+   "indices": {
+    "Shooting Score": 65.5,
+    "Creative Index": 75.4,
+    "Defensive Index": 80.4,
+    "Progression Index": 81.4,
+    "Duel Dominance": 76.4,
+    "Ball Security": 90.4,
+    "Work Rate": 70.4
+   },
+   "archetype": {
+    "creator": 0.345,
+    "destroyer": 0.365,
+    "finisher": 0.29
+   },
+   "similar": [
+    {
+     "key": "gen_bd90fe2ca456de9c",
+     "name": "D. Brandt",
+     "team": "Canyon Athletic",
+     "similarity": 0.739
+    },
+    {
+     "key": "gen_8a099820d4017a5e",
+     "name": "D. Baptiste",
+     "team": "Copper Coast SC",
+     "similarity": 0.714
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_7ffd30d11274bd14",
+   "name": "M. Bellweather",
+   "team": "Pinecrest SC",
+   "position": "RB, RCB",
+   "role": "Centre-Back",
+   "age": 26,
+   "minutes": 2238,
+   "overall": 84.9,
+   "indices": {
+    "Shooting Score": 59.8,
+    "Creative Index": 56.4,
+    "Defensive Index": 88.4,
+    "Progression Index": 70.8,
+    "Duel Dominance": 84.7,
+    "Ball Security": 85.0,
+    "Work Rate": 74.3
+   },
+   "archetype": {
+    "creator": 0.273,
+    "destroyer": 0.445,
+    "finisher": 0.282
+   },
+   "similar": [
+    {
+     "key": "gen_11eacce3b3a2855c",
+     "name": "Y. Achterberg",
+     "team": "Lakeshore SC",
+     "similarity": 0.806
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_e72af4e8f87e2f84",
+   "name": "C. Oyelaran",
+   "team": "Copper Coast SC",
+   "position": "LCMF, RCMF, DMF",
+   "role": "Midfield",
+   "age": 28,
+   "minutes": 2870,
+   "overall": 84.8,
+   "indices": {
+    "Shooting Score": 65.5,
+    "Creative Index": 94.0,
+    "Defensive Index": 76.2,
+    "Progression Index": 76.9,
+    "Duel Dominance": 78.8,
+    "Ball Security": 89.0,
+    "Work Rate": 52.1
+   },
+   "archetype": {
+    "creator": 0.409,
+    "destroyer": 0.314,
+    "finisher": 0.278
+   },
+   "similar": [
+    {
+     "key": "gen_1076877163a0cc52",
+     "name": "Z. Nakamura",
+     "team": "Mesa Verde FC",
+     "similarity": 0.859
+    },
+    {
+     "key": "gen_44af32c1c5b04938",
+     "name": "N. Zubiri",
+     "team": "Kingsport SC",
+     "similarity": 0.776
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_bc7768955c2513cd",
+   "name": "Kofi Thackeray",
+   "team": "Northgate United",
+   "position": "LWB, LB",
+   "role": "Full-Back",
+   "age": 27,
+   "minutes": 2564,
+   "overall": 84.5,
+   "indices": {
+    "Shooting Score": 70.9,
+    "Creative Index": 75.4,
+    "Defensive Index": 83.9,
+    "Progression Index": 76.0,
+    "Duel Dominance": 79.4,
+    "Ball Security": 82.1,
+    "Work Rate": 75.1
+   },
+   "archetype": {
+    "creator": 0.337,
+    "destroyer": 0.363,
+    "finisher": 0.3
+   },
+   "similar": [
+    {
+     "key": "gen_e618eee948b9a3d4",
+     "name": "D. Eastman",
+     "team": "Marlow Town",
+     "similarity": 0.708
+    },
+    {
+     "key": "gen_1f9728d789d1540a",
+     "name": "G. Ellery",
+     "team": "Redwood United",
+     "similarity": 0.662
+    },
+    {
+     "key": "gen_57c1cc94e2de906e",
+     "name": "B. Ibarra",
+     "team": "Copper Coast SC",
+     "similarity": 0.646
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_d88b9a388a0d586c",
+   "name": "A. Delacroix",
+   "team": "Summit Rovers",
+   "position": "RAMF, RW",
+   "role": "Winger",
+   "age": 24,
+   "minutes": 893,
+   "overall": 84.5,
+   "indices": {
+    "Shooting Score": 79.9,
+    "Creative Index": 85.3,
+    "Defensive Index": 55.7,
+    "Progression Index": 94.0,
+    "Duel Dominance": 50.4,
+    "Ball Security": 73.1,
+    "Work Rate": 78.8
+   },
+   "archetype": {
+    "creator": 0.415,
+    "destroyer": 0.228,
+    "finisher": 0.358
+   },
+   "similar": [
+    {
+     "key": "gen_28796ea2c059e0fa",
+     "name": "L. Yeboah",
+     "team": "Cedar Valley FC",
+     "similarity": 0.791
+    },
+    {
+     "key": "gen_3ee1f0676191c629",
+     "name": "Emil Baptiste",
+     "team": "Riverbend United",
+     "similarity": 0.677
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_7132c2fb82b531a0",
+   "name": "Rory Kovalenko",
+   "team": "Tidewater SC",
+   "position": "RW, CF, RCMF",
+   "role": "Winger",
+   "age": 32,
+   "minutes": 1436,
+   "overall": 84.4,
+   "indices": {
+    "Shooting Score": 77.5,
+    "Creative Index": 92.1,
+    "Defensive Index": 52.4,
+    "Progression Index": 88.8,
+    "Duel Dominance": 51.5,
+    "Ball Security": 66.9,
+    "Work Rate": 63.3
+   },
+   "archetype": {
+    "creator": 0.44,
+    "destroyer": 0.198,
+    "finisher": 0.362
+   },
+   "similar": [
+    {
+     "key": "gen_97cd5a533416bcc0",
+     "name": "R. Rahimi",
+     "team": "Canyon Athletic",
+     "similarity": 0.766
+    },
+    {
+     "key": "gen_54c0e72f9f4e6f39",
+     "name": "T. Ueda",
+     "team": "Riverbend United",
+     "similarity": 0.755
+    },
+    {
+     "key": "gen_2aa15d111d89ff12",
+     "name": "K. Abara",
+     "team": "Fairwater United",
+     "similarity": 0.696
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_341b69a15a64dba8",
+   "name": "P. Guerrero",
+   "team": "Kingsport SC",
+   "position": "CF",
+   "role": "Striker",
+   "age": 26,
+   "minutes": 2100,
+   "overall": 84.1,
+   "indices": {
+    "Shooting Score": 93.9,
+    "Creative Index": 72.8,
+    "Defensive Index": 46.9,
+    "Progression Index": 57.0,
+    "Duel Dominance": 42.1,
+    "Ball Security": 31.4,
+    "Work Rate": 64.5
+   },
+   "archetype": {
+    "creator": 0.333,
+    "destroyer": 0.184,
+    "finisher": 0.484
+   },
+   "similar": [
+    {
+     "key": "gen_fff538cc7018f581",
+     "name": "F. Castellan",
+     "team": "Foxhollow FC",
+     "similarity": 0.831
+    },
+    {
+     "key": "gen_ab2dbecfb873ef51",
+     "name": "Finn Novak",
+     "team": "Cedar Valley FC",
+     "similarity": 0.818
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_1076877163a0cc52",
+   "name": "Z. Nakamura",
+   "team": "Mesa Verde FC",
+   "position": "RCMF, LCMF",
+   "role": "Midfield",
+   "age": 24,
+   "minutes": 2431,
+   "overall": 84.0,
+   "indices": {
+    "Shooting Score": 74.0,
+    "Creative Index": 93.2,
+    "Defensive Index": 67.8,
+    "Progression Index": 85.5,
+    "Duel Dominance": 70.5,
+    "Ball Security": 83.5,
+    "Work Rate": 52.6
+   },
+   "archetype": {
+    "creator": 0.411,
+    "destroyer": 0.274,
+    "finisher": 0.315
+   },
+   "similar": [
+    {
+     "key": "gen_e72af4e8f87e2f84",
+     "name": "C. Oyelaran",
+     "team": "Copper Coast SC",
+     "similarity": 0.859
+    },
+    {
+     "key": "gen_af2530f6e7a43e46",
+     "name": "N. Okafor",
+     "team": "Northgate United",
+     "similarity": 0.827
+    },
+    {
+     "key": "gen_6402df336ef7e44b",
+     "name": "P. Abara",
+     "team": "Canyon Athletic",
+     "similarity": 0.805
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_2aa15d111d89ff12",
+   "name": "K. Abara",
+   "team": "Fairwater United",
+   "position": "LW, LAMF, AMF",
+   "role": "Winger",
+   "age": 21,
+   "minutes": 2343,
+   "overall": 83.2,
+   "indices": {
+    "Shooting Score": 77.8,
+    "Creative Index": 96.6,
+    "Defensive Index": 54.3,
+    "Progression Index": 79.5,
+    "Duel Dominance": 60.1,
+    "Ball Security": 61.6,
+    "Work Rate": 69.8
+   },
+   "archetype": {
+    "creator": 0.431,
+    "destroyer": 0.219,
+    "finisher": 0.349
+   },
+   "similar": [
+    {
+     "key": "gen_13566fd95bbff7ed",
+     "name": "Elias Baptiste",
+     "team": "Stonegate FC",
+     "similarity": 0.811
+    },
+    {
+     "key": "gen_97cd5a533416bcc0",
+     "name": "R. Rahimi",
+     "team": "Canyon Athletic",
+     "similarity": 0.745
+    },
+    {
+     "key": "gen_54c0e72f9f4e6f39",
+     "name": "T. Ueda",
+     "team": "Riverbend United",
+     "similarity": 0.729
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_8ccbc81ca59d639a",
+   "name": "D. Oyelaran",
+   "team": "Tidewater SC",
+   "position": "LCMF, RCMF",
+   "role": "Midfield",
+   "age": 33,
+   "minutes": 2447,
+   "overall": 83.2,
+   "indices": {
+    "Shooting Score": 82.6,
+    "Creative Index": 79.7,
+    "Defensive Index": 85.5,
+    "Progression Index": 77.1,
+    "Duel Dominance": 79.1,
+    "Ball Security": 74.1,
+    "Work Rate": 78.9
+   },
+   "archetype": {
+    "creator": 0.334,
+    "destroyer": 0.33,
+    "finisher": 0.336
+   },
+   "similar": [
+    {
+     "key": "gen_7d9f7f8536733841",
+     "name": "Leon Sandoval",
+     "team": "Granite City FC",
+     "similarity": 0.697
+    },
+    {
+     "key": "gen_57c1cc94e2de906e",
+     "name": "B. Ibarra",
+     "team": "Copper Coast SC",
+     "similarity": 0.671
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_13566fd95bbff7ed",
+   "name": "Elias Baptiste",
+   "team": "Stonegate FC",
+   "position": "LAMF, RAMF, LW",
+   "role": "Winger",
+   "age": 26,
+   "minutes": 1796,
+   "overall": 83.2,
+   "indices": {
+    "Shooting Score": 63.4,
+    "Creative Index": 94.8,
+    "Defensive Index": 64.2,
+    "Progression Index": 80.4,
+    "Duel Dominance": 60.3,
+    "Ball Security": 77.3,
+    "Work Rate": 74.1
+   },
+   "archetype": {
+    "creator": 0.447,
+    "destroyer": 0.283,
+    "finisher": 0.27
+   },
+   "similar": [
+    {
+     "key": "gen_2aa15d111d89ff12",
+     "name": "K. Abara",
+     "team": "Fairwater United",
+     "similarity": 0.811
+    },
+    {
+     "key": "gen_54c0e72f9f4e6f39",
+     "name": "T. Ueda",
+     "team": "Riverbend United",
+     "similarity": 0.689
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_a0bcf088ae31e4be",
+   "name": "M. Quintero",
+   "team": "Summit Rovers",
+   "position": "RAMF, LWB, AMF",
+   "role": "Winger",
+   "age": 32,
+   "minutes": 2327,
+   "overall": 83.1,
+   "indices": {
+    "Shooting Score": 84.0,
+    "Creative Index": 89.4,
+    "Defensive Index": 62.7,
+    "Progression Index": 83.6,
+    "Duel Dominance": 74.9,
+    "Ball Security": 64.2,
+    "Work Rate": 65.4
+   },
+   "archetype": {
+    "creator": 0.401,
+    "destroyer": 0.222,
+    "finisher": 0.376
+   },
+   "similar": [
+    {
+     "key": "gen_54c0e72f9f4e6f39",
+     "name": "T. Ueda",
+     "team": "Riverbend United",
+     "similarity": 0.833
+    },
+    {
+     "key": "gen_58b015c45897d7ca",
+     "name": "R. Vasquez",
+     "team": "Summit Rovers",
+     "similarity": 0.778
+    },
+    {
+     "key": "gen_9518deedd6ee2b8b",
+     "name": "J. Soto",
+     "team": "Copper Coast SC",
+     "similarity": 0.77
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_3ee1f0676191c629",
+   "name": "Emil Baptiste",
+   "team": "Riverbend United",
+   "position": "RAMF, RW",
+   "role": "Winger",
+   "age": 28,
+   "minutes": 2576,
+   "overall": 82.6,
+   "indices": {
+    "Shooting Score": 85.2,
+    "Creative Index": 90.6,
+    "Defensive Index": 44.4,
+    "Progression Index": 81.9,
+    "Duel Dominance": 39.2,
+    "Ball Security": 53.2,
+    "Work Rate": 68.2
+   },
+   "archetype": {
+    "creator": 0.429,
+    "destroyer": 0.182,
+    "finisher": 0.389
+   },
+   "similar": [
+    {
+     "key": "gen_24550d3b4b6989ef",
+     "name": "Niko Delacroix",
+     "team": "Riverbend United",
+     "similarity": 0.757
+    },
+    {
+     "key": "gen_28796ea2c059e0fa",
+     "name": "L. Yeboah",
+     "team": "Cedar Valley FC",
+     "similarity": 0.736
+    },
+    {
+     "key": "gen_82f64c66eba7e822",
+     "name": "F. Ueda",
+     "team": "Lakeshore SC",
+     "similarity": 0.731
+    }
+   ],
+   "listed": true
+  },
+  {
+   "key": "gen_24550d3b4b6989ef",
+   "name": "Niko Delacroix",
+   "team": "Riverbend United",
+   "position": "AMF, CF",
+   "role": "Striker",
+   "age": 23,
+   "minutes": 1540,
+   "overall": 81.9,
+   "indices": {
+    "Shooting Score": 84.0,
+    "Creative Index": 93.1,
+    "Defensive Index": 46.1,
+    "Progression Index": 82.0,
+    "Duel Dominance": 45.6,
+    "Ball Security": 52.2,
+    "Work Rate": 55.4
+   },
+   "archetype": {
+    "creator": 0.426,
+    "destroyer": 0.18,
+    "finisher": 0.393
+   },
+   "similar": [
+    {
+     "key": "gen_28796ea2c059e0fa",
+     "name": "L. Yeboah",
+     "team": "Cedar Valley FC",
+     "similarity": 0.776
+    },
+    {
+     "key": "gen_3ee1f0676191c629",
+     "name": "Emil Baptiste",
+     "team": "Riverbend United",
+     "similarity": 0.757
+    },
+    {
+     "key": "gen_0adb323d23d00a94",
+     "name": "Tariq Petrov",
+     "team": "Stonegate FC",
+     "similarity": 0.687
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_ab5e5220a4c11179",
+   "name": "T. Vasquez",
+   "team": "Stonegate FC",
+   "position": "LCB, RCB, CB",
+   "role": "Centre-Back",
+   "age": 32,
+   "minutes": 820,
+   "overall": 81.3,
+   "indices": {
+    "Shooting Score": 54.0,
+    "Creative Index": 40.3,
+    "Defensive Index": 95.4,
+    "Progression Index": 73.7,
+    "Duel Dominance": 78.6,
+    "Ball Security": 76.1,
+    "Work Rate": 64.4
+   },
+   "archetype": {
+    "creator": 0.261,
+    "destroyer": 0.496,
+    "finisher": 0.243
+   },
+   "similar": [],
+   "listed": false
+  },
+  {
+   "key": "gen_72d4c3cc54708821",
+   "name": "C. Halvorsen",
+   "team": "Marlow Town",
+   "position": "RCB",
+   "role": "Centre-Back",
+   "age": 29,
+   "minutes": 1159,
+   "overall": 81.3,
+   "indices": {
+    "Shooting Score": 78.5,
+    "Creative Index": 41.6,
+    "Defensive Index": 91.9,
+    "Progression Index": 59.1,
+    "Duel Dominance": 82.4,
+    "Ball Security": 77.7,
+    "Work Rate": 59.0
+   },
+   "archetype": {
+    "creator": 0.198,
+    "destroyer": 0.439,
+    "finisher": 0.363
+   },
+   "similar": [],
+   "listed": false
+  },
+  {
+   "key": "gen_5324573bb4775e0a",
+   "name": "X. Varga",
+   "team": "Foxhollow FC",
+   "position": "LCB, CB",
+   "role": "Centre-Back",
+   "age": 29,
+   "minutes": 2824,
+   "overall": 81.3,
+   "indices": {
+    "Shooting Score": 77.8,
+    "Creative Index": 56.9,
+    "Defensive Index": 89.4,
+    "Progression Index": 71.3,
+    "Duel Dominance": 82.0,
+    "Ball Security": 71.9,
+    "Work Rate": 60.8
+   },
+   "archetype": {
+    "creator": 0.245,
+    "destroyer": 0.412,
+    "finisher": 0.343
+   },
+   "similar": [
+    {
+     "key": "gen_d404994132bebd93",
+     "name": "S. Guerrero",
+     "team": "Copper Coast SC",
+     "similarity": 0.794
+    },
+    {
+     "key": "gen_72d4c3cc54708821",
+     "name": "C. Halvorsen",
+     "team": "Marlow Town",
+     "similarity": 0.785
+    },
+    {
+     "key": "gen_39fe4765643108d7",
+     "name": "Z. Oyelaran",
+     "team": "Cedar Valley FC",
+     "similarity": 0.766
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_711c32f73a6df10d",
+   "name": "M. Mbeki",
+   "team": "Bayfront Athletic",
+   "position": "RW, LAMF, RAMF",
+   "role": "Winger",
+   "age": 23,
+   "minutes": 753,
+   "overall": 81.3,
+   "indices": {
+    "Shooting Score": 92.4,
+    "Creative Index": 86.5,
+    "Defensive Index": 63.2,
+    "Progression Index": 75.2,
+    "Duel Dominance": 86.6,
+    "Ball Security": 66.6,
+    "Work Rate": 73.1
+   },
+   "archetype": {
+    "creator": 0.369,
+    "destroyer": 0.21,
+    "finisher": 0.421
+   },
+   "similar": [
+    {
+     "key": "gen_3ffd3ccede16479c",
+     "name": "I. Rosales",
+     "team": "Northgate United",
+     "similarity": 0.754
+    },
+    {
+     "key": "gen_84d7d182edc39a3e",
+     "name": "S. Calloway",
+     "team": "Marlow Town",
+     "similarity": 0.742
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_077570fed766d1f2",
+   "name": "L. Vasquez",
+   "team": "Northgate United",
+   "position": "RWB, RB",
+   "role": "Full-Back",
+   "age": 29,
+   "minutes": 2702,
+   "overall": 81.0,
+   "indices": {
+    "Shooting Score": 77.2,
+    "Creative Index": 92.8,
+    "Defensive Index": 74.9,
+    "Progression Index": 85.0,
+    "Duel Dominance": 83.2,
+    "Ball Security": 51.3,
+    "Work Rate": 70.1
+   },
+   "archetype": {
+    "creator": 0.388,
+    "destroyer": 0.274,
+    "finisher": 0.337
+   },
+   "similar": [
+    {
+     "key": "gen_b0963e2392e8cd1a",
+     "name": "Y. Okafor",
+     "team": "Free Agent",
+     "similarity": 0.81
+    },
+    {
+     "key": "gen_bfd293ba1a5779bb",
+     "name": "T. Soto",
+     "team": "Mesa Verde FC",
+     "similarity": 0.809
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_cb462782738f900a",
+   "name": "Jalen Abara",
+   "team": "Riverbend United",
+   "position": "RDMF, RCMF, RCB",
+   "role": "Midfield",
+   "age": 24,
+   "minutes": 2084,
+   "overall": 81.0,
+   "indices": {
+    "Shooting Score": 70.9,
+    "Creative Index": 79.3,
+    "Defensive Index": 85.6,
+    "Progression Index": 80.8,
+    "Duel Dominance": 73.9,
+    "Ball Security": 73.2,
+    "Work Rate": 74.1
+   },
+   "archetype": {
+    "creator": 0.333,
+    "destroyer": 0.372,
+    "finisher": 0.295
+   },
+   "similar": [
+    {
+     "key": "gen_7d9f7f8536733841",
+     "name": "Leon Sandoval",
+     "team": "Granite City FC",
+     "similarity": 0.787
+    },
+    {
+     "key": "gen_42fa22d5885c5368",
+     "name": "R. Corrigan",
+     "team": "Mesa Verde FC",
+     "similarity": 0.667
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_e49248a0a663d3b3",
+   "name": "Joel Halvorsen",
+   "team": "Canyon Athletic",
+   "position": "CB, LCB",
+   "role": "Centre-Back",
+   "age": 25,
+   "minutes": 3369,
+   "overall": 80.8,
+   "indices": {
+    "Shooting Score": 73.8,
+    "Creative Index": 69.0,
+    "Defensive Index": 80.5,
+    "Progression Index": 71.2,
+    "Duel Dominance": 83.2,
+    "Ball Security": 74.8,
+    "Work Rate": 53.7
+   },
+   "archetype": {
+    "creator": 0.301,
+    "destroyer": 0.354,
+    "finisher": 0.346
+   },
+   "similar": [],
+   "listed": false
+  },
+  {
+   "key": "gen_c3ac2c9fa012c963",
+   "name": "Hamza Soto",
+   "team": "Cedar Valley FC",
+   "position": "RB, LB",
+   "role": "Full-Back",
+   "age": 27,
+   "minutes": 2070,
+   "overall": 80.7,
+   "indices": {
+    "Shooting Score": 51.4,
+    "Creative Index": 78.1,
+    "Defensive Index": 71.1,
+    "Progression Index": 85.0,
+    "Duel Dominance": 79.5,
+    "Ball Security": 83.8,
+    "Work Rate": 65.8
+   },
+   "archetype": {
+    "creator": 0.425,
+    "destroyer": 0.335,
+    "finisher": 0.24
+   },
+   "similar": [
+    {
+     "key": "gen_86d5db04c16aa0a3",
+     "name": "K. Ibarra",
+     "team": "Cedar Valley FC",
+     "similarity": 0.748
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_3834a1ba25fb396e",
+   "name": "Idris Varga",
+   "team": "Pinecrest SC",
+   "position": "LWB, LW, LB",
+   "role": "Winger",
+   "age": 28,
+   "minutes": 2027,
+   "overall": 80.3,
+   "indices": {
+    "Shooting Score": 73.9,
+    "Creative Index": 87.6,
+    "Defensive Index": 50.4,
+    "Progression Index": 90.5,
+    "Duel Dominance": 55.9,
+    "Ball Security": 56.7,
+    "Work Rate": 75.1
+   },
+   "archetype": {
+    "creator": 0.457,
+    "destroyer": 0.202,
+    "finisher": 0.341
+   },
+   "similar": [
+    {
+     "key": "gen_58b015c45897d7ca",
+     "name": "R. Vasquez",
+     "team": "Summit Rovers",
+     "similarity": 0.79
+    },
+    {
+     "key": "gen_0133008bcb5cde09",
+     "name": "K. Castellan",
+     "team": "Foxhollow FC",
+     "similarity": 0.754
+    },
+    {
+     "key": "gen_bfd293ba1a5779bb",
+     "name": "T. Soto",
+     "team": "Mesa Verde FC",
+     "similarity": 0.695
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_0133008bcb5cde09",
+   "name": "K. Castellan",
+   "team": "Foxhollow FC",
+   "position": "LB, LWB",
+   "role": "Full-Back",
+   "age": 22,
+   "minutes": 2191,
+   "overall": 80.2,
+   "indices": {
+    "Shooting Score": 41.0,
+    "Creative Index": 92.8,
+    "Defensive Index": 76.7,
+    "Progression Index": 93.9,
+    "Duel Dominance": 64.2,
+    "Ball Security": 53.6,
+    "Work Rate": 78.4
+   },
+   "archetype": {
+    "creator": 0.471,
+    "destroyer": 0.356,
+    "finisher": 0.172
+   },
+   "similar": [
+    {
+     "key": "gen_3834a1ba25fb396e",
+     "name": "Idris Varga",
+     "team": "Pinecrest SC",
+     "similarity": 0.754
+    },
+    {
+     "key": "gen_1a90568197586cc8",
+     "name": "D. Bellweather",
+     "team": "Canyon Athletic",
+     "similarity": 0.753
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_60d372a8498ba295",
+   "name": "E. Kovalenko",
+   "team": "Riverbend United",
+   "position": "LCB",
+   "role": "Centre-Back",
+   "age": 33,
+   "minutes": 1818,
+   "overall": 80.1,
+   "indices": {
+    "Shooting Score": 50.9,
+    "Creative Index": 42.4,
+    "Defensive Index": 88.4,
+    "Progression Index": 63.4,
+    "Duel Dominance": 79.3,
+    "Ball Security": 80.7,
+    "Work Rate": 62.2
+   },
+   "archetype": {
+    "creator": 0.248,
+    "destroyer": 0.5,
+    "finisher": 0.252
+   },
+   "similar": [],
+   "listed": false
+  },
+  {
+   "key": "gen_22307fc415c7f659",
+   "name": "Z. Tavares",
+   "team": "Copper Coast SC",
+   "position": "RW, CF, AMF",
+   "role": "Striker",
+   "age": 28,
+   "minutes": 2468,
+   "overall": 80.1,
+   "indices": {
+    "Shooting Score": 88.7,
+    "Creative Index": 76.5,
+    "Defensive Index": 48.5,
+    "Progression Index": 68.8,
+    "Duel Dominance": 51.1,
+    "Ball Security": 39.7,
+    "Work Rate": 68.5
+   },
+   "archetype": {
+    "creator": 0.364,
+    "destroyer": 0.183,
+    "finisher": 0.452
+   },
+   "similar": [
+    {
+     "key": "gen_341b69a15a64dba8",
+     "name": "P. Guerrero",
+     "team": "Kingsport SC",
+     "similarity": 0.746
+    },
+    {
+     "key": "gen_7a12775091d51c18",
+     "name": "E. Ibarra",
+     "team": "Cedar Valley FC",
+     "similarity": 0.721
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_7443fa3a807120ec",
+   "name": "V. Abara",
+   "team": "Ashford Rovers",
+   "position": "LW, CF, LAMF",
+   "role": "Striker",
+   "age": 26,
+   "minutes": 1502,
+   "overall": 79.9,
+   "indices": {
+    "Shooting Score": 89.5,
+    "Creative Index": 80.8,
+    "Defensive Index": 36.7,
+    "Progression Index": 72.6,
+    "Duel Dominance": 34.3,
+    "Ball Security": 37.3,
+    "Work Rate": 59.8
+   },
+   "archetype": {
+    "creator": 0.423,
+    "destroyer": 0.127,
+    "finisher": 0.45
+   },
+   "similar": [
+    {
+     "key": "gen_201545274e7de0a3",
+     "name": "K. Achterberg",
+     "team": "Canyon Athletic",
+     "similarity": 0.759
+    },
+    {
+     "key": "gen_a9e714b6b49f9c73",
+     "name": "Cyrus Guerrero",
+     "team": "Foxhollow FC",
+     "similarity": 0.698
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_df9b8fbb5d55c1e6",
+   "name": "Hamza Holloway",
+   "team": "Redwood United",
+   "position": "LW",
+   "role": "Winger",
+   "age": 26,
+   "minutes": 1516,
+   "overall": 79.0,
+   "indices": {
+    "Shooting Score": 88.1,
+    "Creative Index": 89.4,
+    "Defensive Index": 50.8,
+    "Progression Index": 72.8,
+    "Duel Dominance": 41.3,
+    "Ball Security": 35.8,
+    "Work Rate": 71.9
+   },
+   "archetype": {
+    "creator": 0.381,
+    "destroyer": 0.204,
+    "finisher": 0.415
+   },
+   "similar": [
+    {
+     "key": "gen_84d7d182edc39a3e",
+     "name": "S. Calloway",
+     "team": "Marlow Town",
+     "similarity": 0.79
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_33d2e91fce52e833",
+   "name": "V. Okafor",
+   "team": "Summit Rovers",
+   "position": "LCMF, LWB",
+   "role": "Midfield",
+   "age": 33,
+   "minutes": 2850,
+   "overall": 78.9,
+   "indices": {
+    "Shooting Score": 75.0,
+    "Creative Index": 92.2,
+    "Defensive Index": 73.6,
+    "Progression Index": 79.0,
+    "Duel Dominance": 75.4,
+    "Ball Security": 56.7,
+    "Work Rate": 56.8
+   },
+   "archetype": {
+    "creator": 0.405,
+    "destroyer": 0.285,
+    "finisher": 0.31
+   },
+   "similar": [
+    {
+     "key": "gen_e618eee948b9a3d4",
+     "name": "D. Eastman",
+     "team": "Marlow Town",
+     "similarity": 0.789
+    },
+    {
+     "key": "gen_af2530f6e7a43e46",
+     "name": "N. Okafor",
+     "team": "Northgate United",
+     "similarity": 0.711
+    },
+    {
+     "key": "gen_1076877163a0cc52",
+     "name": "Z. Nakamura",
+     "team": "Mesa Verde FC",
+     "similarity": 0.691
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_efea964ee655ccd8",
+   "name": "X. Zubiri",
+   "team": "Oakhaven United",
+   "position": "LWF, RW, AMF",
+   "role": "Winger",
+   "age": 24,
+   "minutes": 1035,
+   "overall": 78.1,
+   "indices": {
+    "Shooting Score": 85.2,
+    "Creative Index": 86.0,
+    "Defensive Index": 62.1,
+    "Progression Index": 68.2,
+    "Duel Dominance": 53.9,
+    "Ball Security": 40.2,
+    "Work Rate": 76.9
+   },
+   "archetype": {
+    "creator": 0.36,
+    "destroyer": 0.26,
+    "finisher": 0.38
+   },
+   "similar": [
+    {
+     "key": "gen_a5ae672d6c7d5ab2",
+     "name": "Karim Tavares",
+     "team": "Oakhaven United",
+     "similarity": 0.771
+    },
+    {
+     "key": "gen_83ee0efb5eaacfeb",
+     "name": "Y. Halvorsen",
+     "team": "Lakeshore SC",
+     "similarity": 0.649
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_28a7b145886e46e8",
+   "name": "Kai Oyelaran",
+   "team": "Cedar Valley FC",
+   "position": "AMF, LDMF, RCMF",
+   "role": "Midfield",
+   "age": 30,
+   "minutes": 1909,
+   "overall": 77.1,
+   "indices": {
+    "Shooting Score": 86.3,
+    "Creative Index": 88.7,
+    "Defensive Index": 56.9,
+    "Progression Index": 77.3,
+    "Duel Dominance": 49.1,
+    "Ball Security": 46.4,
+    "Work Rate": 63.9
+   },
+   "archetype": {
+    "creator": 0.396,
+    "destroyer": 0.221,
+    "finisher": 0.383
+   },
+   "similar": [
+    {
+     "key": "gen_3a5131ba0bc9cbb3",
+     "name": "Isaac Rahimi",
+     "team": "Copper Coast SC",
+     "similarity": 0.788
+    },
+    {
+     "key": "gen_83ee0efb5eaacfeb",
+     "name": "Y. Halvorsen",
+     "team": "Lakeshore SC",
+     "similarity": 0.687
+    },
+    {
+     "key": "gen_6b92276581b9d539",
+     "name": "L. Tavares",
+     "team": "Silverlake FC",
+     "similarity": 0.674
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_437e5d14ff3c7759",
+   "name": "J. Ellery",
+   "team": "Silverlake FC",
+   "position": "LCMF, RCMF, DMF",
+   "role": "Midfield",
+   "age": 27,
+   "minutes": 2777,
+   "overall": 75.4,
+   "indices": {
+    "Shooting Score": 53.6,
+    "Creative Index": 67.1,
+    "Defensive Index": 76.0,
+    "Progression Index": 72.9,
+    "Duel Dominance": 77.9,
+    "Ball Security": 88.1,
+    "Work Rate": 49.4
+   },
+   "archetype": {
+    "creator": 0.362,
+    "destroyer": 0.378,
+    "finisher": 0.26
+   },
+   "similar": [
+    {
+     "key": "gen_bfbd8faef96ec84d",
+     "name": "A. Lindqvist",
+     "team": "Cedar Valley FC",
+     "similarity": 0.737
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_244837ffb71ba1cb",
+   "name": "J. Weller",
+   "team": "Northgate United",
+   "position": "LWB, LB",
+   "role": "Full-Back",
+   "age": 26,
+   "minutes": 1007,
+   "overall": 73.4,
+   "indices": {
+    "Shooting Score": 50.7,
+    "Creative Index": 70.3,
+    "Defensive Index": 72.9,
+    "Progression Index": 75.1,
+    "Duel Dominance": 81.4,
+    "Ball Security": 50.9,
+    "Work Rate": 79.6
+   },
+   "archetype": {
+    "creator": 0.375,
+    "destroyer": 0.359,
+    "finisher": 0.266
+   },
+   "similar": [
+    {
+     "key": "gen_1a90568197586cc8",
+     "name": "D. Bellweather",
+     "team": "Canyon Athletic",
+     "similarity": 0.771
+    },
+    {
+     "key": "gen_1707c3372b6d7b9e",
+     "name": "H. Draper",
+     "team": "Elmhurst Athletic",
+     "similarity": 0.697
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_9d48180c30d584c7",
+   "name": "A. Novak",
+   "team": "Elmhurst Athletic",
+   "position": "RB, RW, LW",
+   "role": "Winger",
+   "age": 34,
+   "minutes": 598,
+   "overall": 72.2,
+   "indices": {
+    "Shooting Score": 85.6,
+    "Creative Index": 90.5,
+    "Defensive Index": 75.8,
+    "Progression Index": 88.2,
+    "Duel Dominance": 50.1,
+    "Ball Security": 45.6,
+    "Work Rate": 80.4
+   },
+   "archetype": {
+    "creator": 0.391,
+    "destroyer": 0.296,
+    "finisher": 0.313
+   },
+   "similar": [
+    {
+     "key": "gen_83ee0efb5eaacfeb",
+     "name": "Y. Halvorsen",
+     "team": "Lakeshore SC",
+     "similarity": 0.674
+    },
+    {
+     "key": "gen_3a5131ba0bc9cbb3",
+     "name": "Isaac Rahimi",
+     "team": "Copper Coast SC",
+     "similarity": 0.669
+    },
+    {
+     "key": "gen_04d4a0da00034340",
+     "name": "Gael Laurent",
+     "team": "Oakhaven United",
+     "similarity": 0.659
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_1707c3372b6d7b9e",
+   "name": "H. Draper",
+   "team": "Elmhurst Athletic",
+   "position": "LWB, LB",
+   "role": "Full-Back",
+   "age": 28,
+   "minutes": 2044,
+   "overall": 69.9,
+   "indices": {
+    "Shooting Score": 68.5,
+    "Creative Index": 76.9,
+    "Defensive Index": 70.8,
+    "Progression Index": 70.6,
+    "Duel Dominance": 66.1,
+    "Ball Security": 57.7,
+    "Work Rate": 63.8
+   },
+   "archetype": {
+    "creator": 0.36,
+    "destroyer": 0.319,
+    "finisher": 0.321
+   },
+   "similar": [
+    {
+     "key": "gen_1a90568197586cc8",
+     "name": "D. Bellweather",
+     "team": "Canyon Athletic",
+     "similarity": 0.776
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_290b008fcfb1de4c",
+   "name": "D. Quintero",
+   "team": "Cedar Valley FC",
+   "position": "RAMF, LAMF, CF",
+   "role": "Winger",
+   "age": 27,
+   "minutes": 1038,
+   "overall": 69.8,
+   "indices": {
+    "Shooting Score": 59.8,
+    "Creative Index": 83.3,
+    "Defensive Index": 56.2,
+    "Progression Index": 67.6,
+    "Duel Dominance": 50.4,
+    "Ball Security": 62.7,
+    "Work Rate": 76.8
+   },
+   "archetype": {
+    "creator": 0.413,
+    "destroyer": 0.268,
+    "finisher": 0.32
+   },
+   "similar": [
+    {
+     "key": "gen_67f8a85ec72191de",
+     "name": "I. Thackeray",
+     "team": "Summit Rovers",
+     "similarity": 0.768
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_39fe4765643108d7",
+   "name": "Z. Oyelaran",
+   "team": "Cedar Valley FC",
+   "position": "RCB, LCB, RB",
+   "role": "Centre-Back",
+   "age": 29,
+   "minutes": 3192,
+   "overall": 69.4,
+   "indices": {
+    "Shooting Score": 79.2,
+    "Creative Index": 60.5,
+    "Defensive Index": 80.5,
+    "Progression Index": 70.1,
+    "Duel Dominance": 63.5,
+    "Ball Security": 53.9,
+    "Work Rate": 55.9
+   },
+   "archetype": {
+    "creator": 0.275,
+    "destroyer": 0.362,
+    "finisher": 0.363
+   },
+   "similar": [],
+   "listed": false
+  },
+  {
+   "key": "gen_a9e714b6b49f9c73",
+   "name": "Cyrus Guerrero",
+   "team": "Foxhollow FC",
+   "position": "RW, AMF, RCMF",
+   "role": "Winger",
+   "age": 20,
+   "minutes": 614,
+   "overall": 69.2,
+   "indices": {
+    "Shooting Score": 93.5,
+    "Creative Index": 89.4,
+    "Defensive Index": 53.4,
+    "Progression Index": 73.9,
+    "Duel Dominance": 33.2,
+    "Ball Security": 27.1,
+    "Work Rate": 61.6
+   },
+   "archetype": {
+    "creator": 0.394,
+    "destroyer": 0.198,
+    "finisher": 0.407
+   },
+   "similar": [
+    {
+     "key": "gen_f062aa4d5ac70a90",
+     "name": "O. Ilunga",
+     "team": "Elmhurst Athletic",
+     "similarity": 0.736
+    },
+    {
+     "key": "gen_7443fa3a807120ec",
+     "name": "V. Abara",
+     "team": "Ashford Rovers",
+     "similarity": 0.698
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_34989e0c46375ec5",
+   "name": "S. Zubiri",
+   "team": "Kingsport SC",
+   "position": "LWB, LB, LCMF",
+   "role": "Full-Back",
+   "age": 25,
+   "minutes": 469,
+   "overall": 67.9,
+   "indices": {
+    "Shooting Score": 56.8,
+    "Creative Index": 92.3,
+    "Defensive Index": 82.0,
+    "Progression Index": 92.8,
+    "Duel Dominance": 79.8,
+    "Ball Security": 78.8,
+    "Work Rate": 82.2
+   },
+   "archetype": {
+    "creator": 0.398,
+    "destroyer": 0.351,
+    "finisher": 0.252
+   },
+   "similar": [
+    {
+     "key": "gen_58b015c45897d7ca",
+     "name": "R. Vasquez",
+     "team": "Summit Rovers",
+     "similarity": 0.775
+    },
+    {
+     "key": "gen_0133008bcb5cde09",
+     "name": "K. Castellan",
+     "team": "Foxhollow FC",
+     "similarity": 0.734
+    },
+    {
+     "key": "gen_54c0e72f9f4e6f39",
+     "name": "T. Ueda",
+     "team": "Riverbend United",
+     "similarity": 0.7
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_b0963e2392e8cd1a",
+   "name": "Y. Okafor",
+   "team": "Free Agent",
+   "position": "RB",
+   "role": "Full-Back",
+   "age": 26,
+   "minutes": 537,
+   "overall": 64.3,
+   "indices": {
+    "Shooting Score": 41.5,
+    "Creative Index": 85.5,
+    "Defensive Index": 71.3,
+    "Progression Index": 90.0,
+    "Duel Dominance": 73.1,
+    "Ball Security": 72.3,
+    "Work Rate": 54.0
+   },
+   "archetype": {
+    "creator": 0.441,
+    "destroyer": 0.359,
+    "finisher": 0.2
+   },
+   "similar": [
+    {
+     "key": "gen_077570fed766d1f2",
+     "name": "L. Vasquez",
+     "team": "Northgate United",
+     "similarity": 0.81
+    },
+    {
+     "key": "gen_481ca20c0c2afbaf",
+     "name": "P. Tavares",
+     "team": "Canyon Athletic",
+     "similarity": 0.71
+    },
+    {
+     "key": "gen_4c48750263a1c3a9",
+     "name": "W. Brandt",
+     "team": "Oakhaven United",
+     "similarity": 0.707
+    }
+   ],
+   "listed": false
+  },
+  {
+   "key": "gen_42fa22d5885c5368",
+   "name": "R. Corrigan",
+   "team": "Mesa Verde FC",
+   "position": "LCMF, RCMF, DMF",
+   "role": "Midfield",
+   "age": 27,
+   "minutes": 418,
+   "overall": 58.3,
+   "indices": {
+    "Shooting Score": 36.8,
+    "Creative Index": 48.9,
+    "Defensive Index": 79.2,
+    "Progression Index": 81.9,
+    "Duel Dominance": 77.9,
+    "Ball Security": 90.3,
+    "Work Rate": 80.6
+   },
+   "archetype": {
+    "creator": 0.334,
+    "destroyer": 0.482,
+    "finisher": 0.184
+   },
+   "similar": [
+    {
+     "key": "gen_cb462782738f900a",
+     "name": "Jalen Abara",
+     "team": "Riverbend United",
+     "similarity": 0.667
+    }
+   ],
+   "listed": false
+  }
+ ],
+ "opponent": {
+  "name": "Kingsport SC",
+  "players": 18,
+  "average": {
+   "Shooting Score": 70.4,
+   "Creative Index": 75.2,
+   "Defensive Index": 58.1,
+   "Progression Index": 61.4,
+   "Duel Dominance": 57.1,
+   "Ball Security": 49.4,
+   "Work Rate": 63.5
+  },
+  "strengths": [
+   "Creative Index",
+   "Shooting Score"
+  ],
+  "weaknesses": [
+   "Duel Dominance",
+   "Ball Security"
+  ],
+  "danger": [
+   {
+    "key": "gen_44af32c1c5b04938",
+    "name": "N. Zubiri",
+    "position": "RCMF, LCMF",
+    "role": "Midfield",
+    "overall": 95.3,
+    "best": "Creative Index",
+    "bestValue": 96.0
+   },
+   {
+    "key": "gen_bd74ee85d228e218",
+    "name": "U. Laurent",
+    "position": "RCB",
+    "role": "Centre-Back",
+    "overall": 92.7,
+    "best": "Duel Dominance",
+    "bestValue": 91.8
+   },
+   {
+    "key": "gen_dd29c12272cde6bd",
+    "name": "M. Novak",
+    "position": "CB, RCB",
+    "role": "Centre-Back",
+    "overall": 87.0,
+    "best": "Defensive Index",
+    "bestValue": 92.1
+   }
+  ]
+ }
+}

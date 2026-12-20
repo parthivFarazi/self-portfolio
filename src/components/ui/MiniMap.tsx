@@ -25,7 +25,7 @@ const HIT_RADIUS = 16;
 const ONE_WORD: Record<BuildingId, string> = {
   updt:       'UPDT',
   rmaict:     'RMAICT',
-  du:         'DU',
+  du:         'Pong',
   tech:       'Tech',
   petronas:   'Towers',
   forge:      'Forge',
@@ -37,6 +37,7 @@ const ONE_WORD: Record<BuildingId, string> = {
   heatmap:    'Heatmap',
   workshop:   'Workshop',
   gba:        'GBA',
+  callbox:    'Callbox',
 };
 
 function mapPoint(x: number, z: number): { x: number; y: number } {
@@ -209,7 +210,7 @@ export function MiniMap({ onOpenQuick }: { onOpenQuick?: () => void }) {
               onClick={onOpenQuick}
               className="mx-auto mt-1 block rounded-full bg-rw-paper/75 px-3 py-1 text-center font-mono text-[9.5px] tracking-[0.12em] text-rw-ink-soft shadow-sm backdrop-blur focus-visible:outline focus-visible:outline-2 focus-visible:outline-rw-amber"
             >
-              quick view →
+              portfolio home →
             </button>
           )}
         </div>

@@ -41,6 +41,10 @@ const BUILDING_ZONES: Record<BuildingId, ZoneConfig> = {
   // The Cartridge — gentle 8-bit electronic shimmer. Reuses the existing
   // data-pulse synth at a quieter gain since the GBA is small.
   gba: { kind: 'data-pulse', gain: 0.22 },
+  // The Callbox — an open dial tone with a bell ringing every few seconds.
+  // Kept low: the point is that you notice a phone is ringing out here, not
+  // that you're standing next to an alarm.
+  callbox: { kind: 'phone-ring', gain: 0.3 },
 };
 
 interface ZoneConfig {
@@ -58,7 +62,8 @@ interface ZoneConfig {
     | 'glass-wind'
     | 'data-pulse'
     | 'heatmap-tones'
-    | 'robot-workshop';
+    | 'robot-workshop'
+    | 'phone-ring';
   gain: number;
 }
 
@@ -721,6 +726,68 @@ class AudioManagerImpl {
           cleanup: () => {
             window.clearTimeout(initial);
             window.clearInterval(timer);
+          },
+        };
+      }
+      case 'phone-ring': {
+        // Near-subliminal dial tone — the real 350 + 440 Hz pair — so the line
+        // reads as open even between rings.
+        const bed = this.ctx.createGain();
+        bed.gain.value = 0.03;
+        bed.connect(out);
+        const dialTone = [350, 440].map((f) => {
+          const o = this.ctx!.createOscillator();
+          o.type = 'sine';
+          o.frequency.value = f;
+          o.connect(bed);
+          o.start();
+          return o;
+        });
+
+        // Double-burst bell on a 20 Hz warble — the warble is what makes it
+        // read as a struck bell rather than a beep.
+        const ring = () => {
+          if (!this.ctx) return;
+          const t0 = this.ctx.currentTime;
+          [0, 1.15].forEach((offset) => {
+            const t = t0 + offset;
+            const env = this.ctx!.createGain();
+            env.gain.setValueAtTime(0, t);
+            env.gain.linearRampToValueAtTime(0.1, t + 0.04);
+            env.gain.setValueAtTime(0.1, t + 0.76);
+            env.gain.exponentialRampToValueAtTime(0.001, t + 0.92);
+            env.connect(out);
+
+            const trem = this.ctx!.createGain();
+            trem.gain.value = 1;
+            trem.connect(env);
+            const lfo = this.ctx!.createOscillator();
+            lfo.type = 'sine';
+            lfo.frequency.value = 20;
+            const depth = this.ctx!.createGain();
+            depth.gain.value = 0.45;
+            lfo.connect(depth).connect(trem.gain);
+            lfo.start(t);
+            lfo.stop(t + 1);
+
+            [1000, 1250].forEach((f) => {
+              const o = this.ctx!.createOscillator();
+              o.type = 'sine';
+              o.frequency.value = f;
+              o.connect(trem);
+              o.start(t);
+              o.stop(t + 1);
+            });
+          });
+        };
+        const initial = window.setTimeout(ring, 900);
+        const timer = window.setInterval(ring, 9000);
+        return {
+          gain: out,
+          cleanup: () => {
+            window.clearTimeout(initial);
+            window.clearInterval(timer);
+            stopSources(...dialTone);
           },
         };
       }

@@ -40,13 +40,12 @@ export function LighthousePanel({ width = 760, height = 780 }: PanelProps) {
 
         <div style={{ marginTop: 18, font: '32px/1 "Caveat", cursive', color: '#2a1a0e' }}>— Parthiv</div>
         <div style={{ marginTop: 6, font: '10.5px "JetBrains Mono", monospace', letterSpacing: '.16em', textTransform: 'uppercase', color: '#7a5a30' }}>
-          parthiv farazi · cto · updt.pro
+          parthiv farazi · atlanta, ga
         </div>
 
         <div style={{ marginTop: 18, padding: '14px 16px', background: 'rgba(255,255,255,.45)', border: '1px dashed #c8b585', display: 'flex', flexDirection: 'column', gap: 8 }}>
           <ContactLine icon="✉" label="Write to" value="parthivfarazi@icloud.com" href="mailto:parthivfarazi@icloud.com"/>
           <ContactLine icon="☎" label="Call" value="(+1) 404 · 203 · 5379" href="tel:+14042035379"/>
-          <ContactLine icon="◐" label="Find on the web" value="updt.pro" href="https://updt.pro" external/>
           <ContactLine icon="✦" label="GitHub" value="github.com/parthivFarazi" href="https://github.com/parthivFarazi" external/>
           <ContactLine icon="❖" label="LinkedIn" value="Parthiv Farazi" href="https://www.linkedin.com/in/parthiv-farazi-1aba8b223/" external/>
         </div>
@@ -77,7 +76,6 @@ export function LighthousePanel({ width = 760, height = 780 }: PanelProps) {
           <div style={{ color: 'rgba(124,209,122,.65)', marginTop: 6 }}>{'>'} resolving handles…</div>
           <div style={{ marginTop: 8 }}><span style={{ color: '#f5d97a' }}>email</span>  parthivfarazi@icloud.com</div>
           <div><span style={{ color: '#f5d97a' }}>phone</span>  +1 404 203 5379</div>
-          <div><span style={{ color: '#f5d97a' }}>web  </span>  updt.pro</div>
           <div><span style={{ color: '#f5d97a' }}>gh   </span>  parthivFarazi</div>
           <div><span style={{ color: '#f5d97a' }}>in   </span>  Parthiv Farazi</div>
           <div style={{ marginTop: 10, color: 'rgba(124,209,122,.65)' }}>{'>'} status: <span style={{ color: '#7cd17a' }}>online</span></div>

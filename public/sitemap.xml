@@ -1,12 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://parthivfarazi.vercel.app/</loc>
+    <loc>https://parthivportfolio.com/</loc>
   </url>
   <url>
-    <loc>https://parthivfarazi.vercel.app/quick</loc>
+    <loc>https://parthivportfolio.com/demo/scoutpro</loc>
   </url>
   <url>
-    <loc>https://parthivfarazi.vercel.app/explore</loc>
+    <loc>https://parthivportfolio.com/demo/vision</loc>
+  </url>
+  <url>
+    <loc>https://parthivportfolio.com/demo/valuations</loc>
+  </url>
+  <url>
+    <loc>https://parthivportfolio.com/explore</loc>
+  </url>
+  <url>
+    <loc>https://parthivportfolio.com/work/pong-baseball</loc>
+  </url>
+  <url>
+    <loc>https://parthivportfolio.com/work/qard</loc>
+  </url>
+  <url>
+    <loc>https://parthivportfolio.com/work/quote-search</loc>
+  </url>
+  <url>
+    <loc>https://parthivportfolio.com/work/vini-run</loc>
+  </url>
+  <url>
+    <loc>https://parthivportfolio.com/work/soothe</loc>
+  </url>
+  <url>
+    <loc>https://parthivportfolio.com/work/receipt-reader</loc>
+  </url>
+  <url>
+    <loc>https://parthivportfolio.com/work/xgenius</loc>
+  </url>
+  <url>
+    <loc>https://parthivportfolio.com/work/voice-tutor</loc>
+  </url>
+  <url>
+    <loc>https://parthivportfolio.com/work/robot</loc>
   </url>
 </urlset>

@@ -12,7 +12,8 @@ export type ThumbKind =
   | 'edu'
   | 'forge'
   | 'lighthouse'
-  | 'gba';
+  | 'gba'
+  | 'callbox';
 
 interface ThumbProps {
   kind: ThumbKind;
@@ -401,6 +402,52 @@ function thumbBody(kind: ThumbKind) {
           </g>
           {/* Soft glow above screen */}
           <ellipse cx="100" cy="84" rx="32" ry="6" fill="rgba(148,226,192,0.18)" />
+        </>
+      );
+    case 'callbox':
+      return (
+        <>
+          {/* Grass shadow */}
+          <ellipse cx="100" cy="132" rx="40" ry="6" fill="rgba(0,0,0,0.18)" />
+          {/* Warm spill from the glazing onto the grass */}
+          <ellipse cx="100" cy="128" rx="48" ry="10" fill="rgba(255,217,160,0.22)" />
+          {/* Stone plinth */}
+          <rect x="58" y="122" width="84" height="8" rx="1.5" fill="#9a9086" />
+          {/* Booth body */}
+          <rect x="62" y="44" width="76" height="78" fill="#b8443c" />
+          {/* Glazing — lit interior showing through */}
+          <rect x="70" y="52" width="60" height="62" fill="#f7e6c4" opacity=".92" />
+          {/* Glazing bars: 3 columns x 5 rows */}
+          <g stroke="#8e3029" strokeWidth="2.2">
+            <line x1="90" y1="52" x2="90" y2="114" />
+            <line x1="110" y1="52" x2="110" y2="114" />
+            <line x1="70" y1="64" x2="130" y2="64" />
+            <line x1="70" y1="77" x2="130" y2="77" />
+            <line x1="70" y1="90" x2="130" y2="90" />
+            <line x1="70" y1="103" x2="130" y2="103" />
+          </g>
+          {/* Handset silhouette inside, off the hook */}
+          <g transform="rotate(20 118 92)" fill="#2b2426">
+            <rect x="115" y="84" width="5" height="17" rx="2.5" />
+            <circle cx="117.5" cy="83" r="3.4" />
+            <circle cx="117.5" cy="102" r="3.4" />
+          </g>
+          {/* Crown + TELEPHONE sign */}
+          <rect x="58" y="30" width="84" height="15" fill="#b8443c" />
+          <rect x="64" y="34" width="72" height="8" fill="#fff6e2" />
+          <text x="100" y="40.5" textAnchor="middle" fontFamily="var(--rw-mono)" fontSize="5.6" letterSpacing="1.1" fill="#8e3029">
+            TELEPHONE
+          </text>
+          {/* Roof cap + brass finial */}
+          <rect x="60" y="24" width="80" height="7" rx="1.5" fill="#8e3029" />
+          <circle cx="100" cy="20" r="3.4" fill="#c9a24a" />
+          {/* Ring waves */}
+          <g stroke="#f5d97a" fill="none" strokeLinecap="round" opacity=".65">
+            <path d="M150 62 Q158 74 150 86" strokeWidth="2" />
+            <path d="M158 54 Q170 74 158 94" strokeWidth="1.6" opacity=".6" />
+            <path d="M50 62 Q42 74 50 86" strokeWidth="2" />
+            <path d="M42 54 Q30 74 42 94" strokeWidth="1.6" opacity=".6" />
+          </g>
         </>
       );
     default:

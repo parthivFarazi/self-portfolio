@@ -14,7 +14,7 @@ const GOLD = '#f5d97a';
 const TEXT_DIM = 'rgba(205,243,226,.78)';
 const TEXT_MED = 'rgba(205,243,226,.65)';
 
-export function UPDTPanel({ width = 1280, height = 1300 }: PanelProps) {
+export function UPDTPanel({ width = 1280, height = 1380 }: PanelProps) {
   return (
     <div style={{
       width, height, position: 'relative', overflow: 'hidden',
@@ -31,16 +31,16 @@ export function UPDTPanel({ width = 1280, height = 1300 }: PanelProps) {
           <div style={{ font: '12px "JetBrains Mono", monospace', letterSpacing: '.18em', textTransform: 'uppercase', color: TEXT_DIM }}>
             UPDT · Soccer Analytics Platform
           </div>
-          {/* Poetic line — italic serif, the same family every other panel
+          {/* Poetic line: italic serif, the same family every other panel
               uses for its title, just held in a more compact size. */}
           <div style={{ font: 'italic 31px/1.15 var(--rw-serif)', color: '#fffaee', margin: '10px 0 6px' }}>
             Soccer analytics, enhanced.
           </div>
           <div style={{ font: '18px/1.5 var(--rw-sans)', color: TEXT_DIM, margin: '0 0 10px', maxWidth: '66ch' }}>
-            An AI platform that turns wide-angle match footage into scouting data.
+            A complete analytics package for football teams. ScoutPro prepares staff for a match or a signing. Vision analyses the match afterwards from ordinary video.
           </div>
           <div style={{ font: '13px "JetBrains Mono", monospace', color: TEXT_DIM, letterSpacing: '.04em' }}>
-            Co-founder &amp; CTO · Jan 2026 — June 2026 · Atlanta, GA
+            Co-founder and CTO · January to June 2026 · Atlanta, GA
           </div>
         </div>
         <CreateXBadge />
@@ -62,14 +62,14 @@ export function UPDTPanel({ width = 1280, height = 1300 }: PanelProps) {
             <Slot id="updt-scoutpro" w={700} h={410} placeholder="ScoutPro dashboard · screenshot" shape="rounded" radius={4} fit="contain" src={panelImages.updt.playerSearch}/>
           </HoloFrame>
           <div style={{ font: '16px/1.5 var(--rw-sans)', color: TEXT_DIM }}>
-            Search any player, filter by metric, and build a scouting shortlist from match-derived stats.
+            Search players, filter by metric and build a scouting shortlist. The names shown here are invented.
           </div>
           <HoloFrame>
             <div style={{ font: '13px "JetBrains Mono", monospace', letterSpacing: '.14em', color: CYAN, textTransform: 'uppercase' }}>game prep + team analysis</div>
             <Slot id="updt-tactics" w={700} h={435} placeholder="tactics · screenshot" shape="rounded" radius={4} fit="contain" src={panelImages.updt.tacticalPattern}/>
           </HoloFrame>
           <div style={{ font: '16px/1.5 var(--rw-sans)', color: TEXT_DIM }}>
-            Auto-built team reports — radar profiles, position coverage, and role-fit summaries for match prep.
+            Team reports for match prep: radar profiles, position coverage and role-fit summaries.
           </div>
         </div>
 
@@ -83,21 +83,21 @@ export function UPDTPanel({ width = 1280, height = 1300 }: PanelProps) {
             label="01 · CO-FOUNDER CONTEXT"
             accent={MINT}
             body={<>
-              Co-founded with a <b>UEFA B-licensed analyst</b>. I own CV/ML, infra, and product end-to-end — building directly with the analyst as the <b>first user</b>.
+              Co-founded with a <b>UEFA B-licensed analyst</b>, who designed the scoring model. I rebuilt <b>ScoutPro</b> as a web app and built <b>Vision</b>.
             </>}
           />
           <Quadrant
             label="02 · COMPUTER VISION"
             accent={MAGENTA}
             body={<>
-              <b>YOLOv8</b> player + ball detection from raw <b>wide-angle match video (Veo camera)</b>. One combined model couldn&apos;t reliably detect the ball — so I split it into a <b>two-model design</b> that fixed it (24 clips · 480 frames · ball mAP50 0.42).
+              <b>YOLOv8</b> player and ball detection from <b>wide-angle match video</b>. One combined model found the players but not the ball, so I split it into a <b>two-model design</b>: one for players, and one trained only on the ball at a higher resolution (24 clips, 480 labelled frames, ball mAP50 0.42).
             </>}
           />
           <Quadrant
             label="03 · GEOMETRY + QC"
             accent={CYAN}
             body={<>
-              <b>Keypoint detection + homography</b> map the pitch to tactical coordinates. A <b>quality-check layer</b> grades every output GOOD / MEDIUM / BAD / FAILED on three signals, catching errors the overall accuracy score hides (3,097 frames · 1.4-px mean reprojection).
+              <b>Keypoint detection and homography</b> map each frame onto the pitch. A <b>checking layer</b> grades every frame GOOD, MEDIUM, BAD or FAILED on three signals, so a person only reviews the doubtful ones. Of 3,096 frames, 683 graded GOOD and 1,991 MEDIUM, with a mean error of 1.4 m on the pitch.
             </>}
           />
           <Quadrant
@@ -117,13 +117,13 @@ export function UPDTPanel({ width = 1280, height = 1300 }: PanelProps) {
             <span style={{ font: '20px var(--rw-serif)', color: GOLD, flexShrink: 0 }}>🏆</span>
             <div style={{ font: '16px/1.5 var(--rw-sans)', color: '#fffaee' }}>
               <b style={{ color: CYAN, letterSpacing: '.08em', textTransform: 'uppercase', font: '700 12px "JetBrains Mono", monospace', display: 'block', marginBottom: 6 }}>In the field</b>
-              Earlier scouting workflow supported real-world player evaluation — including analysis related to <b style={{ color: GOLD }}>Miguel Berry during Charlotte Battery scouting</b>.
+              An early version of the scoring helped a <b style={{ color: GOLD }}>USL Championship club</b> identify a striker it went on to sign.
             </div>
           </div>
         </div>
       </div>
 
-      {/* ── Footer: stat strip + Visit updt.pro CTA ─────────────────── */}
+      {/* ── Footer: stat strip + walkthrough link ─────────────────── */}
       <div style={{
         position: 'relative',
         marginTop: 'auto',
@@ -146,9 +146,7 @@ export function UPDTPanel({ width = 1280, height = 1300 }: PanelProps) {
           <Pill>UEFA B-licensed co-founder</Pill>
         </div>
         <a
-          href="https://updt.pro"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/demo/scoutpro"
           style={{
             display: 'inline-flex', alignItems: 'center', gap: 10,
             minHeight: 44, padding: '0 18px',
@@ -172,8 +170,8 @@ export function UPDTPanel({ width = 1280, height = 1300 }: PanelProps) {
             e.currentTarget.style.boxShadow = `0 0 20px ${CYAN}66, 0 3px 0 #2a8a8a, inset 0 0 0 1px rgba(255,255,255,.4)`;
           }}
         >
-          <span>Visit updt.pro</span>
-          <span style={{ font: '15px var(--rw-serif)' }}>↗</span>
+          <span>Try the walkthrough</span>
+          <span style={{ font: '15px var(--rw-serif)' }}>→</span>
         </a>
       </div>
     </div>

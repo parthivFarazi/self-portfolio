@@ -120,7 +120,7 @@ export function DeltaUpsilon({ def }: { def: BuildingDef }) {
           castShadow
           position={[-1.05, -0.35, 0]}
         >
-          DU
+          PB
           <primitive object={greekLetterMat} attach="material" />
         </Text3D>
       </group>

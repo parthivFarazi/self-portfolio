@@ -1,0 +1,709 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "segments": [
+  {
+   "id": "s1",
+   "source": "1-Sample_Clips_f003120",
+   "label": "Clip 1, frame 3120",
+   "img": "/demos/vision/s1.jpg",
+   "queue": "flagged",
+   "status": "BAD",
+   "pointsUsed": 6,
+   "pointsVisible": 28,
+   "error": 1.377,
+   "spread": 0.116,
+   "failureReason": null,
+   "H": [
+    [
+     0.6699070872715105,
+     -3.635808700523902,
+     265.78727932605574
+    ],
+    [
+     0.26264825981709694,
+     -1.2974833565242283,
+     149.53231578660348
+    ],
+    [
+     0.0001949095168065354,
+     -0.003268240566881755,
+     0.2945837738520902
+    ]
+   ],
+   "keypoints": [
+    {
+     "name": "TL_CORNER",
+     "x": 902.1,
+     "y": 507.5
+    },
+    {
+     "name": "L_PEN_SPOT",
+     "x": 797.2,
+     "y": 591.5
+    },
+    {
+     "name": "L_18YD_6YD_BOTTOM",
+     "x": 784.1,
+     "y": 618.1
+    },
+    {
+     "name": "R_PEN_SPOT",
+     "x": 1050.5,
+     "y": 657.4
+    },
+    {
+     "name": "R_18YD_TOP_TOUCH",
+     "x": 1084.4,
+     "y": 598.5
+    },
+    {
+     "name": "CC_LEFT",
+     "x": 900.6,
+     "y": 628.6
+    }
+   ],
+   "redo": [
+    {
+     "name": "HALF_TOP",
+     "label": "Halfway line at the far touchline",
+     "x": 1062.7,
+     "y": 433.3,
+     "X": 60,
+     "Y": 0
+    },
+    {
+     "name": "CC_TOP",
+     "label": "Centre circle, far edge",
+     "x": 1062.7,
+     "y": 469.3,
+     "X": 60,
+     "Y": 25.85
+    },
+    {
+     "name": "CC_BOTTOM",
+     "label": "Centre circle, near edge",
+     "x": 1060.7,
+     "y": 525,
+     "X": 60,
+     "Y": 44.15
+    },
+    {
+     "name": "CC_LEFT",
+     "label": "Centre circle, left edge",
+     "x": 933.3,
+     "y": 490.7,
+     "X": 50.85,
+     "Y": 35
+    },
+    {
+     "name": "CC_RIGHT",
+     "label": "Centre circle, right edge",
+     "x": 1198.3,
+     "y": 500,
+     "X": 69.15,
+     "Y": 35
+    },
+    {
+     "name": "HALF_BOTTOM",
+     "label": "Halfway line at the near touchline",
+     "x": 1053.3,
+     "y": 823.3,
+     "X": 60,
+     "Y": 70
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "source": "1-Sample_Clips_f003420",
+   "label": "Clip 1, frame 3420",
+   "img": "/demos/vision/s2.jpg",
+   "queue": "flagged",
+   "status": "MEDIUM",
+   "pointsUsed": 10,
+   "pointsVisible": 20,
+   "error": 1.816,
+   "spread": 0.815,
+   "failureReason": null,
+   "H": [
+    [
+     2.2948158166830486,
+     -2.271363640114626,
+     161.49534637392588
+    ],
+    [
+     -0.11885822950842195,
+     0.4115949730156827,
+     78.30870170019345
+    ],
+    [
+     -0.001164108249676279,
+     -0.0011018181450863905,
+     0.25346376572646373
+    ]
+   ],
+   "keypoints": [
+    {
+     "name": "L_18YD_TOP_TOUCH",
+     "x": 595.5,
+     "y": 362.1
+    },
+    {
+     "name": "L_6YD_TOP_TOUCH",
+     "x": 460.9,
+     "y": 395.4
+    },
+    {
+     "name": "L_6YD_TOP_OUTER",
+     "x": 498.8,
+     "y": 400.2
+    },
+    {
+     "name": "L_6YD_BOTTOM_OUTER",
+     "x": 382.1,
+     "y": 487.0
+    },
+    {
+     "name": "L_PEN_SPOT",
+     "x": 495.0,
+     "y": 445.9
+    },
+    {
+     "name": "L_18YD_TOP_OUTER",
+     "x": 792.8,
+     "y": 376.5
+    },
+    {
+     "name": "L_18YD_BOTTOM_OUTER",
+     "x": 489.2,
+     "y": 589.2
+    },
+    {
+     "name": "CC_BOTTOM",
+     "x": 1448.3,
+     "y": 677.7
+    },
+    {
+     "name": "HALF_BOTTOM",
+     "x": 1343.5,
+     "y": 924.5
+    },
+    {
+     "name": "CC_LEFT",
+     "x": 1293.3,
+     "y": 553.6
+    }
+   ],
+   "redo": [
+    {
+     "name": "TL_CORNER",
+     "label": "Far-left corner of the pitch",
+     "x": 816.0,
+     "y": 355.0,
+     "X": 0.0,
+     "Y": 0.0
+    },
+    {
+     "name": "L_18YD_BOTTOM_OUTER",
+     "label": "Left penalty box, near outer corner",
+     "x": 399.0,
+     "y": 492.0,
+     "X": 20.15,
+     "Y": 55.5
+    },
+    {
+     "name": "HALF_TOP",
+     "label": "Halfway line at the far touchline",
+     "x": 1436.0,
+     "y": 393.0,
+     "X": 60.0,
+     "Y": 0.0
+    },
+    {
+     "name": "HALF_BOTTOM",
+     "label": "Halfway line at the near touchline",
+     "x": 1359.0,
+     "y": 1049.0,
+     "X": 60.0,
+     "Y": 70.0
+    },
+    {
+     "name": "CC_LEFT",
+     "label": "Centre circle, left edge",
+     "x": 1203.0,
+     "y": 470.0,
+     "X": 50.85,
+     "Y": 35.0
+    },
+    {
+     "name": "CC_RIGHT",
+     "label": "Centre circle, right edge",
+     "x": 1695.0,
+     "y": 518.0,
+     "X": 69.15,
+     "Y": 35.0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "source": "1-Sample_Clips_f000630",
+   "label": "Clip 1, frame 630",
+   "img": "/demos/vision/s3.jpg",
+   "queue": "flagged",
+   "status": "MEDIUM",
+   "pointsUsed": 5,
+   "pointsVisible": 5,
+   "error": 0.357,
+   "spread": 0.284,
+   "failureReason": null,
+   "H": [
+    [
+     -29.36061968895156,
+     17.48504076470205,
+     414.86508406301175
+    ],
+    [
+     -0.27740939262835124,
+     4.701650848720064,
+     -590.3521102185963
+    ],
+    [
+     -0.0008754582731635715,
+     0.018963854006170785,
+     -1.4035863261607004
+    ]
+   ],
+   "keypoints": [
+    {
+     "name": "HALF_TOP",
+     "x": 925.0,
+     "y": 417.0
+    },
+    {
+     "name": "CC_TOP",
+     "x": 926.0,
+     "y": 500.0
+    },
+    {
+     "name": "CC_BOTTOM",
+     "x": 929.0,
+     "y": 641.0
+    },
+    {
+     "name": "CC_LEFT",
+     "x": 591.0,
+     "y": 564.0
+    },
+    {
+     "name": "CC_RIGHT",
+     "x": 1257.0,
+     "y": 559.0
+    }
+   ],
+   "redo": [
+    {
+     "name": "HALF_TOP",
+     "label": "Halfway line at the far touchline",
+     "x": 925.0,
+     "y": 417.0,
+     "X": 60.0,
+     "Y": 0.0
+    },
+    {
+     "name": "CC_TOP",
+     "label": "Centre circle, far edge",
+     "x": 926.0,
+     "y": 500.0,
+     "X": 60.0,
+     "Y": 25.85
+    },
+    {
+     "name": "CC_BOTTOM",
+     "label": "Centre circle, near edge",
+     "x": 929.0,
+     "y": 641.0,
+     "X": 60.0,
+     "Y": 44.15
+    },
+    {
+     "name": "CC_LEFT",
+     "label": "Centre circle, left edge",
+     "x": 591.0,
+     "y": 564.0,
+     "X": 50.85,
+     "Y": 35.0
+    },
+    {
+     "name": "CC_RIGHT",
+     "label": "Centre circle, right edge",
+     "x": 1257.0,
+     "y": 559.0,
+     "X": 69.15,
+     "Y": 35.0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "source": "2-Sample_Clips_f000600",
+   "label": "Clip 2, frame 600",
+   "img": "/demos/vision/s4.jpg",
+   "queue": "flagged",
+   "status": "FAILED",
+   "pointsUsed": 0,
+   "pointsVisible": 22,
+   "error": null,
+   "spread": 0.0,
+   "failureReason": "fewer_than_4_ransac_inliers: 3",
+   "H": null,
+   "keypoints": [],
+   "redo": null
+  },
+  {
+   "id": "s5",
+   "source": "1-Sample_Clips_f002160",
+   "label": "Clip 1, frame 2160",
+   "img": "/demos/vision/s5.jpg",
+   "queue": "passed",
+   "status": "GOOD",
+   "pointsUsed": 21,
+   "pointsVisible": 21,
+   "error": 1.243,
+   "spread": 0.878,
+   "failureReason": null,
+   "H": [
+    [
+     -33.97096835335425,
+     32.2064924461781,
+     -595.8281732945571
+    ],
+    [
+     -2.0014583839799043,
+     11.809673073938944,
+     -1147.9953968366158
+    ],
+    [
+     -0.006018921351117323,
+     0.038467503636396345,
+     -2.783839439760434
+    ]
+   ],
+   "keypoints": [
+    {
+     "name": "TL_CORNER",
+     "x": 212.0,
+     "y": 413.0
+    },
+    {
+     "name": "L_18YD_TOP_TOUCH",
+     "x": 88.0,
+     "y": 435.0
+    },
+    {
+     "name": "L_6YD_TOP_OUTER",
+     "x": 7.0,
+     "y": 466.0
+    },
+    {
+     "name": "L_18YD_TOP_OUTER",
+     "x": 330.0,
+     "y": 433.0
+    },
+    {
+     "name": "L_18YD_6YD_TOP",
+     "x": 207.0,
+     "y": 465.0
+    },
+    {
+     "name": "HALF_TOP",
+     "x": 834.0,
+     "y": 405.0
+    },
+    {
+     "name": "CC_TOP",
+     "x": 836.0,
+     "y": 446.0
+    },
+    {
+     "name": "CC_BOTTOM",
+     "x": 841.0,
+     "y": 515.0
+    },
+    {
+     "name": "HALF_BOTTOM",
+     "x": 867.0,
+     "y": 892.0
+    },
+    {
+     "name": "R_18YD_TOP_OUTER",
+     "x": 1258.0,
+     "y": 416.0
+    },
+    {
+     "name": "R_18YD_6YD_TOP",
+     "x": 1342.0,
+     "y": 440.0
+    },
+    {
+     "name": "R_18YD_6YD_BOTTOM",
+     "x": 1505.0,
+     "y": 482.0
+    },
+    {
+     "name": "R_18YD_BOTTOM_OUTER",
+     "x": 1785.0,
+     "y": 554.0
+    },
+    {
+     "name": "R_6YD_TOP_OUTER",
+     "x": 1464.0,
+     "y": 432.0
+    },
+    {
+     "name": "R_6YD_BOTTOM_OUTER",
+     "x": 1718.0,
+     "y": 487.0
+    },
+    {
+     "name": "TR_CORNER",
+     "x": 1334.0,
+     "y": 396.0
+    },
+    {
+     "name": "R_18YD_TOP_TOUCH",
+     "x": 1416.0,
+     "y": 412.0
+    },
+    {
+     "name": "R_6YD_TOP_TOUCH",
+     "x": 1520.0,
+     "y": 428.0
+    },
+    {
+     "name": "R_6YD_BOTTOM_TOUCH",
+     "x": 1791.0,
+     "y": 480.0
+    },
+    {
+     "name": "CC_LEFT",
+     "x": 667.0,
+     "y": 483.0
+    },
+    {
+     "name": "CC_RIGHT",
+     "x": 997.0,
+     "y": 475.0
+    }
+   ],
+   "redo": null
+  },
+  {
+   "id": "s6",
+   "source": "1-Sample_Clips_f001980",
+   "label": "Clip 1, frame 1980",
+   "img": "/demos/vision/s6.jpg",
+   "queue": "passed",
+   "status": "GOOD",
+   "pointsUsed": 13,
+   "pointsVisible": 13,
+   "error": 0.985,
+   "spread": 0.929,
+   "failureReason": null,
+   "H": [
+    [
+     -14.960658803921252,
+     14.663560126012047,
+     -331.4882961063715
+    ],
+    [
+     0.1131039128960667,
+     2.524238394890367,
+     -392.49281529664466
+    ],
+    [
+     0.0010680641917682602,
+     0.01403172124650158,
+     -1.2366013603380446
+    ]
+   ],
+   "keypoints": [
+    {
+     "name": "TL_CORNER",
+     "x": 271.0,
+     "y": 317.0
+    },
+    {
+     "name": "L_18YD_TOP_TOUCH",
+     "x": 136.0,
+     "y": 343.0
+    },
+    {
+     "name": "L_6YD_TOP_OUTER",
+     "x": 62.0,
+     "y": 376.0
+    },
+    {
+     "name": "L_18YD_TOP_OUTER",
+     "x": 400.0,
+     "y": 348.0
+    },
+    {
+     "name": "L_18YD_6YD_TOP",
+     "x": 260.0,
+     "y": 387.0
+    },
+    {
+     "name": "HALF_TOP",
+     "x": 1049.0,
+     "y": 330.0
+    },
+    {
+     "name": "CC_TOP",
+     "x": 1052.0,
+     "y": 392.0
+    },
+    {
+     "name": "CC_BOTTOM",
+     "x": 1053.0,
+     "y": 497.0
+    },
+    {
+     "name": "HALF_BOTTOM",
+     "x": 1049.0,
+     "y": 1057.0
+    },
+    {
+     "name": "R_18YD_TOP_OUTER",
+     "x": 1754.0,
+     "y": 371.0
+    },
+    {
+     "name": "TR_CORNER",
+     "x": 1909.0,
+     "y": 342.0
+    },
+    {
+     "name": "CC_LEFT",
+     "x": 806.0,
+     "y": 437.0
+    },
+    {
+     "name": "CC_RIGHT",
+     "x": 1297.0,
+     "y": 442.0
+    }
+   ],
+   "redo": null
+  },
+  {
+   "id": "s7",
+   "source": "1-Sample_Clips_f002670",
+   "label": "Clip 1, frame 2670",
+   "img": "/demos/vision/s7.jpg",
+   "queue": "passed",
+   "status": "GOOD",
+   "pointsUsed": 15,
+   "pointsVisible": 15,
+   "error": 1.044,
+   "spread": 0.926,
+   "failureReason": null,
+   "H": [
+    [
+     -10.351014808025383,
+     2.0464333170487237,
+     441.5521110377868
+    ],
+    [
+     -0.4134311317287002,
+     0.5648842524729336,
+     -105.83290420245535
+    ],
+    [
+     -0.0033447669112518326,
+     0.0063355828401215186,
+     -0.30739725207719015
+    ]
+   ],
+   "keypoints": [
+    {
+     "name": "HALF_TOP",
+     "x": 343.0,
+     "y": 259.0
+    },
+    {
+     "name": "CC_TOP",
+     "x": 360.0,
+     "y": 337.0
+    },
+    {
+     "name": "CC_BOTTOM",
+     "x": 382.0,
+     "y": 454.0
+    },
+    {
+     "name": "HALF_BOTTOM",
+     "x": 506.0,
+     "y": 1057.0
+    },
+    {
+     "name": "R_18YD_TOP_OUTER",
+     "x": 1030.0,
+     "y": 251.0
+    },
+    {
+     "name": "R_18YD_6YD_TOP",
+     "x": 1149.0,
+     "y": 280.0
+    },
+    {
+     "name": "R_18YD_BOTTOM_OUTER",
+     "x": 1664.0,
+     "y": 399.0
+    },
+    {
+     "name": "R_6YD_TOP_OUTER",
+     "x": 1300.0,
+     "y": 263.0
+    },
+    {
+     "name": "R_6YD_BOTTOM_OUTER",
+     "x": 1587.0,
+     "y": 317.0
+    },
+    {
+     "name": "TR_CORNER",
+     "x": 1134.0,
+     "y": 220.0
+    },
+    {
+     "name": "R_18YD_TOP_TOUCH",
+     "x": 1241.0,
+     "y": 238.0
+    },
+    {
+     "name": "R_6YD_TOP_TOUCH",
+     "x": 1368.0,
+     "y": 256.0
+    },
+    {
+     "name": "R_6YD_BOTTOM_TOUCH",
+     "x": 1661.0,
+     "y": 305.0
+    },
+    {
+     "name": "CC_LEFT",
+     "x": 26.0,
+     "y": 424.0
+    },
+    {
+     "name": "CC_RIGHT",
+     "x": 648.0,
+     "y": 355.0
+    }
+   ],
+   "redo": null
+  }
+ ]
+}

@@ -32,12 +32,12 @@ export function PongPanelV2({ width = 760, height = 880 }: PanelProps) {
           <PanelHeader
             kicker="Pong · baseball logging app"
             title="A cleaner scorebook."
-            subtitle="A baseball stat-tracking app, live on the App Store, used by 70+ people."
-            meta="Nov 2025 — Jan 2026 · React Native · Expo · Supabase · PostgreSQL"
+            subtitle="A scorekeeping app for a house game my friends used to score on paper. More than 70 people used it."
+            meta="Nov 2025 to Jan 2026 · React Native · Expo · Supabase · PostgreSQL"
           />
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, marginTop: 10, marginBottom: 18 }}>
-            <PhoneFrame caption="scheduler">
+            <PhoneFrame caption="table booking">
               <Slot id="pong-screen-1" w={140} h={290} placeholder="app screenshot · game log" shape="rounded" radius={22} src={panelImages.pong.gameLog}/>
             </PhoneFrame>
             <PhoneFrame caption="leaderboard">
@@ -59,11 +59,11 @@ export function PongPanelV2({ width = 760, height = 880 }: PanelProps) {
             backgroundSize: '100% 32px',
           }}>
             <p style={{ margin: 0 }}><span style={{ color: '#c44a3a' }}>★</span> Cross-platform mobile app. <em>70+ users</em>, multiple locations.</p>
-            <p style={{ margin: 0 }}><span style={{ color: '#c44a3a' }}>★</span> Supabase backend — secure auth, real-time, persistent storage.</p>
-            <p style={{ margin: 0 }}><span style={{ color: '#c44a3a' }}>★</span> Replaced paper logging — saved <strong style={{ background: '#f5d97a' }}>2+ hrs</strong> of post-game entry.</p>
+            <p style={{ margin: 0 }}><span style={{ color: '#c44a3a' }}>★</span> Supabase backend: secure auth, real-time, persistent storage.</p>
+            <p style={{ margin: 0 }}><span style={{ color: '#c44a3a' }}>★</span> Replaced paper scorebooks and saved <strong style={{ background: '#f5d97a' }}>2+ hrs</strong> of post-game entry.</p>
           </div>
 
-          <AppStoreSticker/>
+          <OpenAppSticker/>
 
           <div style={{ position: 'absolute', right: 22, bottom: 16, font: '22px "Caveat", cursive', color: '#c44a3a', transform: 'rotate(-4deg)' }}>we won.</div>
         </div>
@@ -72,14 +72,14 @@ export function PongPanelV2({ width = 760, height = 880 }: PanelProps) {
   );
 }
 
-function AppStoreSticker() {
+function OpenAppSticker() {
   return (
     <a
-      href="https://apps.apple.com/us/app/mlbbl/id6759076576"
+      href="/pong-baseball/"
       target="_blank"
       rel="noopener noreferrer"
       style={{
-        // Sticker affixed to the notebook — slight 3° rotation + a torn
+        // Sticker affixed to the notebook: slight 3° rotation + a torn
         // white border to read as "stuck on after the fact". Pinned to the
         // bottom-left corner clear of the handwritten bullets above and the
         // "we won." scribble in the bottom-right.
@@ -112,13 +112,9 @@ function AppStoreSticker() {
         e.currentTarget.style.boxShadow = '0 0 0 3px #fff, 0 0 0 4px rgba(0,0,0,.18), 0 10px 18px rgba(0,0,0,.45), 0 2px 0 rgba(0,0,0,.5)';
       }}
     >
-      {/* Apple logo */}
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-        <path fill="#fff" d="M16.36 1.43c.05 1.36-.47 2.69-1.31 3.66-.83.97-2.21 1.72-3.56 1.62-.06-1.33.5-2.7 1.36-3.62.86-.93 2.32-1.62 3.51-1.66Zm4.04 16.6c-.64 1.41-.94 2.04-1.76 3.29-1.15 1.74-2.77 3.9-4.78 3.92-1.79.02-2.25-1.16-4.68-1.14-2.43.01-2.94 1.17-4.73 1.15-2.01-.02-3.55-1.99-4.7-3.72C-3.7 17.4-3.96 11.2.34 8.36c1.69-1.12 3.84-1.32 5.4-.78 1.5.52 2.59 1.18 4.18 1.18 1.54 0 2.5-.66 4.25-1.27 1.46-.51 2.94-.55 4.32-.07 1.91.67 3.06 2.16 3.51 4.06-3.34 1.86-2.79 6.71 2.4 6.55Z"/>
-      </svg>
       <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
-        <span style={{ font: '8.5px "JetBrains Mono", monospace', letterSpacing: '.06em', color: '#cfd2d8', textTransform: 'uppercase' }}>Download on the</span>
-        <span style={{ font: '700 18px var(--rw-sans)', letterSpacing: '-.01em', marginTop: 3, color: '#fff' }}>App Store</span>
+        <span style={{ font: '8.5px "JetBrains Mono", monospace', letterSpacing: '.06em', color: '#cfd2d8', textTransform: 'uppercase' }}>Try it in your browser</span>
+        <span style={{ font: '700 18px var(--rw-sans)', letterSpacing: '-.01em', marginTop: 3, color: '#fff' }}>Open the app ↗</span>
       </div>
     </a>
   );

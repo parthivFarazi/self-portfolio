@@ -143,6 +143,17 @@ const DASH_BUILDINGS: DashboardTileData[] = [
     panelId: 'gba',
   },
   {
+    id: 'callbox',
+    group: 'projects',
+    title: 'The Callbox',
+    role: 'Design Patterns Voice Tutor',
+    sub: 'Dialogflow CX | voice UI | Google Cloud',
+    tag: 'Project | May 2025',
+    chip: 'call-in',
+    thumb: 'callbox',
+    panelId: 'callbox',
+  },
+  {
     id: 'about',
     group: 'about',
     title: 'Petronas Towers',

@@ -1,0 +1,23 @@
+{
+  "name": "Pong Baseball Scorekeeping",
+  "short_name": "Pong Baseball",
+  "description": "Live scoring, stats and table booking for pong baseball.",
+  "start_url": "/pong-baseball/",
+  "scope": "/pong-baseball/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070D1B",
+  "theme_color": "#070D1B",
+  "icons": [
+    {
+      "src": "/pong-baseball/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/pong-baseball/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

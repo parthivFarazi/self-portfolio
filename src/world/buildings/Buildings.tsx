@@ -29,6 +29,7 @@ const REGISTRY: Partial<Record<BuildingDef['id'], BuildingLoader>> = {
   heatmap: () => import('./HeatmapGarden').then((m) => m.HeatmapGarden),
   workshop: () => import('./RobotWorkshop').then((m) => m.RobotWorkshop),
   gba: () => import('./Cartridge').then((m) => m.Cartridge),
+  callbox: () => import('./Callbox').then((m) => m.Callbox),
 };
 
 const componentCache = new Map<BuildingDef['id'], BuildingComponent>();

@@ -15,7 +15,7 @@ Instead of a landing page followed by a few generic sections, the portfolio is p
 - Georgia Tech becomes a stylized Tech Tower.
 - About Me becomes the Petronas Towers.
 - Contact becomes a lighthouse.
-- Projects become outer-ring structures like a greenhouse, archive, zen garden, workshop, and even a Game Boy cartridge.
+- Projects become outer-ring structures like a greenhouse, archive, zen garden, workshop, a Game Boy cartridge, and a telephone box.
 
 The result is not "a website with some 3D on top." It is a portfolio whose navigation, storytelling, and visual identity are all tied to the same world metaphor.
 
@@ -139,6 +139,7 @@ The outer ring holds the broader project archive:
 | Heatmap Garden | Off-ball soccer analytics |
 | Robot's Workshop | Early robotics origin project |
 | The Cartridge | Game Boy Advance game project |
+| The Callbox | Dialogflow CX voice tutor for design patterns |
 
 This layout is not arbitrary. The closer something is to spawn, the more central it is to the current professional story.
 
@@ -448,13 +449,19 @@ This writes a bundle report to `dist/stats.html`.
 
 To add a new project or story location cleanly:
 
-1. Add the building metadata in [`src/data/buildings.ts`](src/data/buildings.ts).
+1. Add the building metadata in [`src/data/buildings.ts`](src/data/buildings.ts) — this is the only step that adds the new `BuildingId`.
 2. Create the 3D structure in [`src/world/buildings/`](src/world/buildings/).
 3. Register the building loader in [`src/world/buildings/Buildings.tsx`](src/world/buildings/Buildings.tsx).
 4. Create the portfolio panel in [`src/components/panels/`](src/components/panels/).
 5. Register the panel in [`src/components/panels/panelRegistry.ts`](src/components/panels/panelRegistry.ts).
-6. Add a tile in Quick View inside [`src/components/quick-view/QuickView.tsx`](src/components/quick-view/QuickView.tsx) if it should appear there.
-7. Import screenshots or artwork through [`src/components/panels/panelImages.ts`](src/components/panels/panelImages.ts) when needed.
+6. Add the minimap label in [`src/components/ui/MiniMap.tsx`](src/components/ui/MiniMap.tsx) (`ONE_WORD`).
+7. Add the proximity audio zone in [`src/audio/AudioManager.ts`](src/audio/AudioManager.ts) (`BUILDING_ZONES`) — reuse an existing `kind` or add a new synth case.
+8. Add a tile in Quick View inside [`src/components/quick-view/QuickView.tsx`](src/components/quick-view/QuickView.tsx) if it should appear there, plus its SVG in [`src/components/quick-view/Thumb.tsx`](src/components/quick-view/Thumb.tsx).
+9. Import screenshots or artwork through [`src/components/panels/panelImages.ts`](src/components/panels/panelImages.ts) when needed — many panels use none.
+
+Steps 5, 6 and 7 are `Record<BuildingId, …>` maps, so `npm run typecheck` will name each one you forget. Nothing else needs touching: the minimap dots, proximity radii, collision, camera framing and audio falloff are all derived from `BUILDINGS` at import time.
+
+Two derived values have per-building escape hatches when the defaults are wrong for a shape: `colliders` overrides the footprint derived from `shape`, and `visualTop` overrides the camera's look-at bias height (the default adds a tower-sized margin for parapets and finials, which over-reports a short, fully-modelled structure and tilts the frame into empty sky).
 
 That separation keeps the content model, 3D representation, and flat UI representation aligned.
 

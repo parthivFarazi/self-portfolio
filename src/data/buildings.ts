@@ -12,7 +12,8 @@ export type BuildingId =
   | 'zen'
   | 'heatmap'
   | 'workshop'
-  | 'gba';
+  | 'gba'
+  | 'callbox';
 
 export type BuildingShape =
   | { kind: 'cylinder'; radius: number; height: number }
@@ -49,6 +50,12 @@ export interface BuildingDef {
   triggerRadius: number;
   panelSize: { w: number; h: number };
   colliders?: Collider[];
+  /** Visual-top override in world units, for the camera's tall-building
+   *  look-at bias. The default is derived from `shape`, but those margins are
+   *  tuned for towers (parapet + roof + finial). A short, fully-modelled
+   *  structure would clear the bias threshold on margin alone and tilt the
+   *  frame up into empty sky. Set this to the actual mesh top instead. */
+  visualTop?: number;
   /** Primary external call-to-action for this building's panel. Mirrored in
    *  the dialog chrome (unscaled action bar) so the link stays a full-size
    *  tap target even when the panel itself is scaled down on phones. */
@@ -61,15 +68,16 @@ export const BUILDINGS: BuildingDef[] = [
     id: 'updt',
     name: 'UPDT. Soccer Stadium',
     shortLabel: 'UPDT.',
-    subtitle: 'An AI platform that turns wide-angle match footage into scouting data.',
+    subtitle: 'A complete analytics package for football teams: ScoutPro before the match, Vision after it.',
     ring: 'inner',
     position: [0, 0, -30],
     shape: { kind: 'cylinder', radius: 13, height: 8 },
     color: '#b3dfd7',
     triggerRadius: 18,
-    panelSize: { w: 1280, h: 1300 },
+    // Tall enough for the right-hand column plus the footer, with room to spare.
+    panelSize: { w: 1280, h: 1380 },
     colliders: [{ kind: 'ellipse', rx: 15.4, rz: 11.4 }],
-    link: { href: 'https://updt.pro', label: 'Visit updt.pro' },
+    link: { href: '/demo/scoutpro', label: 'Try the walkthrough' },
   },
   {
     id: 'rmaict',
@@ -86,9 +94,9 @@ export const BUILDINGS: BuildingDef[] = [
   },
   {
     id: 'du',
-    name: 'Delta Upsilon',
-    shortLabel: 'Delta Upsilon',
-    subtitle: 'A baseball stat-tracking app, live on the App Store, used by 70+ people.',
+    name: 'Pong Baseball Scorekeeping',
+    shortLabel: 'Pong Baseball',
+    subtitle: 'A scorekeeping app for a house game, used by more than 70 people.',
     ring: 'inner',
     position: [0, 0, 30],
     shape: { kind: 'box', width: 10, depth: 7, height: 6 },
@@ -96,7 +104,7 @@ export const BUILDINGS: BuildingDef[] = [
     triggerRadius: 8.5,
     panelSize: { w: 760, h: 880 },
     colliders: [{ kind: 'box', halfX: 5.3, halfZ: 5.2, offset: [0, 1.35] }],
-    link: { href: 'https://apps.apple.com/us/app/mlbbl/id6759076576', label: 'View on the App Store' },
+    link: { href: '/pong-baseball/', label: 'Open the app' },
   },
 
   // ─── MID RING ────────────────────────────────────────────────────────────
@@ -169,7 +177,7 @@ export const BUILDINGS: BuildingDef[] = [
     triggerRadius: 8,
     panelSize: { w: 760, h: 780 },
     colliders: [{ kind: 'ellipse', rx: 4.25, rz: 4.25 }],
-    link: { href: 'https://qard.dev', label: 'Visit qard.dev' },
+    link: { href: '/qard/', label: 'Open the site' },
   },
   {
     id: 'athletic',
@@ -188,7 +196,7 @@ export const BUILDINGS: BuildingDef[] = [
     id: 'archive',
     name: 'The Whispering Archive',
     shortLabel: 'Archive',
-    subtitle: 'A semantic search engine over 490k+ quotes using AI embeddings.',
+    subtitle: 'A semantic search engine over 493,000 quotes using AI embeddings.',
     ring: 'outer',
     position: [-55, 0, 5],
     shape: { kind: 'box', width: 7, depth: 7, height: 4 },
@@ -245,7 +253,7 @@ export const BUILDINGS: BuildingDef[] = [
     id: 'gba',
     name: 'The Cartridge',
     shortLabel: 'Cartridge',
-    subtitle: 'A Game Boy Advance game built from scratch on the hardware, in C.',
+    subtitle: 'A Game Boy Advance game written in C for the original hardware.',
     ring: 'outer',
     position: [-15, 0, 60],
     shape: { kind: 'box', width: 4, depth: 2.5, height: 0.6 },
@@ -254,6 +262,29 @@ export const BUILDINGS: BuildingDef[] = [
     panelSize: { w: 820, h: 920 },
     colliders: [{ kind: 'box', halfX: 2.2, halfZ: 1.6 }],
     link: { href: 'https://github.com/parthivFarazi/GameBoyCGame', label: 'View on GitHub' },
+  },
+  {
+    // The Callbox — an oversized phone booth standing alone in the empty
+    // northern field. Same "oversized real object" idiom as the Cartridge.
+    // Deliberately isolated: the project was a phone number you called from
+    // wherever you were, so a lone booth in open grass IS the metaphor.
+    // Nearest neighbour is Tech Tower at 32u; nearest decoration 23u.
+    id: 'callbox',
+    name: 'The Callbox',
+    shortLabel: 'Callbox',
+    subtitle: 'A voice tutor that taught software design patterns over a phone call.',
+    ring: 'outer',
+    position: [-25, 0, -62],
+    shape: { kind: 'box', width: 2.1, depth: 2.1, height: 5.3 },
+    color: '#b8443c',
+    triggerRadius: 5,
+    panelSize: { w: 900, h: 1030 },
+    colliders: [{ kind: 'box', halfX: 1.35, halfZ: 1.35 }],
+    // Fully modelled to ~5.3u (finial included), so no tower margin applies.
+    visualTop: 5.3,
+    // No external CTA: the Dialogflow CX agent's phone gateway is no longer
+    // provisioned, so there is nothing honest to link to. The panel carries
+    // the demo itself instead — see CallboxPanel's replayed transcript.
   },
 ];
 
@@ -267,6 +298,7 @@ export function getBuilding(id: BuildingId): BuildingDef {
 // look-at Y so tall structures (Petronas, Tech Tower) stay in frame when the
 // player walks up to them.
 export function getVisualTopY(def: BuildingDef): number {
+  if (def.visualTop != null) return def.visualTop;
   const s = def.shape;
   switch (s.kind) {
     case 'cylinder':

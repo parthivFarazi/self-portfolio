@@ -1,0 +1,909 @@
+/* The tactics-board look. One idea, repeated in different forms:
+   - a thin ink line, the same weight everywhere it appears;
+   - a dashed line for anything that moves (the path on the island, the run in
+     each project's diagram, the arrow on a link, the line between the places
+     I have lived);
+   - a pitch's own markings where the page needs a mark (the centre circle
+     beside my name, the halfway line between parts of the page).
+   Nothing here changes the words, the pictures or the layout of the work. */
+
+.v2.is-board {
+  --bd-line: 1.5px;
+  /* The short dashed arrow used on links and between the boxes of a diagram. */
+  --bd-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 9'%3E%3Cpath d='M1 4.5H21' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='3.4 3.4'/%3E%3Cpath d='M21.5 1L26.5 4.5L21.5 8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ── The mark beside my name ── */
+
+.bd-centre {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-right: 9px;
+  vertical-align: -2px;
+}
+
+/* ── The opening scene ──────────────────────────────────────────────────
+   The first screen is the island at golden hour. Scrolling takes the day
+   towards dusk: --dusk runs from 0 to 1, and the sun, the colours and the
+   lamps all read it. --px is where the pointer is, from -1 to 1. */
+
+.is-board .v2-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+/* The sky at dusk, laid over the golden-hour sky and faded in by scrolling. */
+.bd-sky {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, #b7a5cf 0%, #e2a79d 50%, #f4b26d 100%);
+  opacity: var(--dusk, 0);
+  pointer-events: none;
+}
+
+.v2.is-board .bd-scene {
+  height: max(380px, 36vw);
+  margin-top: auto;
+  overflow: hidden;
+}
+
+/* The scene's own sky tucks under the words above it. */
+.is-board .v2-hero > .v2-shell {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: calc(max(380px, 36vw) * -0.3);
+}
+
+/* A light comes on once dusk has passed its own moment. */
+.bd-scene .bd-lit {
+  opacity: clamp(0, calc((var(--dusk, 0) - var(--at, 0.3)) * 7), 1);
+  transition: opacity 260ms ease-out;
+}
+
+/* The floodlights come on when the ball goes in. */
+.bd-scene.is-goal .bd-flood {
+  opacity: 1;
+}
+
+/* Landmarks, lanterns and the ball can be pointed at. Nothing else can. */
+.bd-scene .bd-spot,
+.bd-scene .bd-lantern,
+.bd-scene .bd-ball {
+  pointer-events: auto;
+}
+
+.bd-scene .bd-ball,
+.bd-scene .bd-spot {
+  cursor: pointer;
+}
+
+.bd-scene .bd-ball {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bd-scene .bd-lantern:hover .bd-lit {
+  opacity: 1;
+}
+
+.bd-scene .bd-tag {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bd-scene .bd-spot:hover .bd-tag {
+  opacity: 1;
+}
+
+.bd-scene .bd-tag text {
+  fill: var(--v2-ink);
+  font-family: var(--v2-head);
+  font-size: 12px;
+  font-weight: 650;
+  text-anchor: middle;
+}
+
+/* The run and the ball's flight are hidden until they are drawn. */
+.bd-kick-reveal {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  /* A landmark's name only shows under a pointer, so on a touch screen the
+     landmarks are just part of the picture. The ball still works. */
+  .bd-scene .bd-spot,
+  .bd-scene .bd-lantern {
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .is-board .v2-hero > .v2-shell {
+    margin-bottom: -56px;
+  }
+}
+
+/* ── A project's diagram and number, beside its name ── */
+
+.bd-title {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 0 20px;
+  align-items: start;
+}
+
+.bd-mark {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+
+.bd-emblem {
+  display: block;
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+  color: var(--v2-ink);
+}
+
+.bd-emblem * {
+  vector-effect: non-scaling-stroke;
+}
+
+.bd-emblem .bd-run {
+  stroke: var(--row-accent);
+  stroke-width: 2;
+  stroke-dasharray: 4 3.5;
+}
+
+.bd-emblem .bd-acc {
+  stroke: var(--row-accent);
+  stroke-width: 2;
+}
+
+.bd-emblem .bd-dot {
+  fill: var(--row-accent);
+  stroke: var(--row-accent);
+}
+
+.bd-emblem .bd-solid {
+  fill: currentColor;
+}
+
+.bd-emblem .bd-hollow {
+  fill: var(--v2-paper);
+}
+
+.bd-emblem .bd-tint {
+  fill: var(--row-accent);
+  stroke: none;
+  opacity: 0.22;
+}
+
+.bd-no {
+  color: var(--v2-muted);
+  font-family: var(--rw-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.is-board .v2-list {
+  border-top: 1px solid var(--v2-line);
+}
+
+.is-board .v2-list li {
+  grid-template-columns: 310px minmax(0, 1fr) 190px;
+}
+
+.v2-list .bd-title {
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 0 16px;
+}
+
+.v2-list .bd-emblem {
+  width: 46px;
+  height: 46px;
+}
+
+.is-board .v2-list li:last-child {
+  border-bottom: 0;
+}
+
+.v2-list .bd-mark {
+  gap: 5px;
+}
+
+.v2-list .bd-no {
+  font-size: 11.5px;
+}
+
+/* On a project's own page the diagram sits to the right of the name. */
+.bd-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.bd-crest {
+  flex: none;
+  margin-top: 4px;
+}
+
+.bd-crest .bd-emblem {
+  width: 92px;
+  height: 92px;
+}
+
+.bd-crest .bd-no {
+  font-size: 13px;
+}
+
+/* ── Pictures on the home page that can be operated ─────────────────── */
+
+/* Drag across the match frame: the video on one side, what Vision found on the other. */
+@property --split {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 34%;
+}
+
+.bd-compare {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.v2 .bd-compare img,
+.v2 .bd-compare svg {
+  transform: none;
+}
+
+.bd-compare svg {
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.bd-compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 2px;
+  background: var(--v2-paper);
+  translate: -1px 0;
+}
+
+/* The handle's grip is the centre circle. */
+.bd-compare-handle::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--v2-paper);
+  border-radius: 50%;
+  background: rgba(31, 26, 23, 0.55);
+  content: '';
+  translate: -50% -50%;
+}
+
+.bd-compare-tag {
+  position: absolute;
+  bottom: 10px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: rgba(31, 26, 23, 0.78);
+  color: var(--v2-paper);
+  font-family: var(--v2-head);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.bd-compare-tag.is-left {
+  left: 10px;
+}
+
+.bd-compare-tag.is-right {
+  right: 10px;
+}
+
+/* For the keyboard and for screen readers: the same control as a slider. */
+.bd-compare-range {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bd-compare:has(.bd-compare-range:focus-visible) {
+  outline: 2px solid var(--v2-accent);
+  outline-offset: 3px;
+}
+
+/* Three screens of an app. The one pointed at, or tapped, steps forward and is named. */
+.bd-phones button {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  cursor: pointer;
+}
+
+.bd-phones button:focus-visible {
+  outline: 2px solid var(--v2-accent);
+  outline-offset: 3px;
+}
+
+.v2 .bd-phones img {
+  transform: none;
+}
+
+.bd-phones .is-front img {
+  border-color: var(--v2-ink);
+  translate: 0 -8px;
+}
+
+.v2 p.bd-phones-note {
+  grid-column: 1 / -1;
+  margin: -2px 0 0;
+  color: var(--v2-muted);
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+
+/* ── A project's page: its key figures, and diagrams in place of paragraphs ── */
+
+.pj-figures {
+  display: grid;
+  grid-template-columns: repeat(var(--count, 3), minmax(0, 1fr));
+  margin: 34px 0 0;
+  border-top: var(--bd-line, 1.5px) solid var(--v2-ink);
+  border-bottom: 1px solid var(--v2-line);
+}
+
+.pj-figures[data-count='1'] {
+  --count: 1;
+}
+
+.pj-figures[data-count='2'] {
+  --count: 2;
+}
+
+.pj-figures[data-count='4'] {
+  --count: 4;
+}
+
+.pj-figures > div {
+  padding: 18px 18px 18px 0;
+}
+
+.pj-figures > div + div {
+  padding-left: 18px;
+  border-left: 1px solid var(--v2-line);
+}
+
+.pj-figures dt {
+  font-family: var(--v2-head);
+  font-size: clamp(32px, 4.4vw, 50px);
+  font-stretch: 78%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.pj-figures dd {
+  margin: 7px 0 0;
+  color: var(--v2-muted);
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+
+.dg {
+  max-width: 760px;
+  margin: 26px 0 0;
+}
+
+.dg-flow {
+  display: flex;
+  gap: 38px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dg-flow li {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 14px 14px;
+  border: var(--bd-line, 1.5px) solid var(--v2-ink);
+  border-radius: 6px;
+  background: var(--v2-print);
+}
+
+.dg-flow strong,
+.dg-compare strong,
+.dg-score strong {
+  font-family: var(--v2-head);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.18;
+}
+
+.dg-flow span {
+  color: var(--v2-muted);
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+
+/* The dashed arrow from one box to the next. */
+.dg-flow li + li::before {
+  position: absolute;
+  top: 50%;
+  left: -34px;
+  width: 30px;
+  height: 10px;
+  background: var(--row-accent);
+  content: '';
+  translate: 0 -50%;
+  -webkit-mask: var(--bd-arrow) center / contain no-repeat;
+  mask: var(--bd-arrow) center / contain no-repeat;
+}
+
+.v2 p.dg-again {
+  max-width: none;
+  margin: 10px 0 0;
+  color: var(--v2-soft);
+  font-size: 15.5px;
+  font-style: italic;
+}
+
+.dg-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dg-compare > div {
+  padding: 15px 16px 16px;
+  border: 1px solid var(--v2-line);
+  border-radius: 6px;
+}
+
+.dg-compare > div.is-chosen {
+  border: var(--bd-line, 1.5px) solid var(--v2-ink);
+  background: var(--v2-print);
+}
+
+.dg-compare > div.is-chosen strong::after {
+  display: block;
+  margin-top: 3px;
+  color: var(--row-accent);
+  content: 'What I chose';
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.dg-compare ul {
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dg-compare li {
+  color: var(--v2-soft);
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+
+.dg-compare li + li {
+  margin-top: 7px;
+}
+
+.dg-drawn {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.dg-drawn svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--v2-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.dg-drawn .dg-base,
+.dg-drawn .dg-runner {
+  fill: var(--v2-paper);
+}
+
+.dg-drawn .dg-run {
+  stroke: var(--row-accent);
+  stroke-width: 2;
+}
+
+.dg-drawn text {
+  fill: var(--v2-ink);
+  stroke: none;
+  font-family: var(--v2-head);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.v2 .dg-drawn-notes p {
+  margin: 0;
+  color: var(--v2-soft);
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.v2 .dg-drawn-notes p + p {
+  margin-top: 10px;
+}
+
+.dg-score {
+  margin: 0;
+  padding: 0;
+  border-top: var(--bd-line, 1.5px) solid var(--v2-ink);
+  list-style: none;
+}
+
+.dg-score li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--v2-line);
+}
+
+.dg-score li > span:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+}
+
+.dg-score em {
+  color: var(--v2-muted);
+  font-size: 14.5px;
+  font-style: normal;
+}
+
+.dg-sign {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: var(--bd-line, 1.5px) solid var(--v2-ink);
+  border-radius: 50%;
+  font-family: var(--rw-mono);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.dg-score .is-minus .dg-sign {
+  border-color: var(--v2-accent);
+  color: var(--v2-accent);
+}
+
+@media (max-width: 700px) {
+  .pj-figures,
+  .pj-figures[data-count] {
+    --count: 2;
+  }
+
+  .pj-figures > div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .pj-figures > div:nth-child(n + 3) {
+    border-top: 1px solid var(--v2-line);
+  }
+
+  .pj-figures[data-count='1'],
+  .pj-figures[data-count='3'] {
+    --count: 1;
+  }
+
+  .pj-figures[data-count='3'] > div {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .pj-figures[data-count='3'] > div + div {
+    border-top: 1px solid var(--v2-line);
+  }
+
+  .dg-flow {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .dg-flow li + li::before {
+    top: -20px;
+    left: 20px;
+    rotate: 90deg;
+  }
+
+  .dg-compare,
+  .dg-drawn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── The halfway line, between parts of the page ── */
+
+.bd-half {
+  position: relative;
+  height: 38px;
+  margin-top: 56px;
+}
+
+.bd-half::before {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  border-top: var(--bd-line, 1.5px) solid var(--v2-ink);
+  content: '';
+}
+
+.bd-half::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: 38px;
+  height: 38px;
+  border: var(--bd-line, 1.5px) solid var(--v2-ink);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--v2-ink) 0 2.4px, transparent 3px);
+  content: '';
+  translate: -50% -50%;
+}
+
+.is-board #v2-more {
+  padding-top: 40px;
+}
+
+.is-board .v2-about {
+  padding-top: 44px;
+}
+
+/* ── The arrow on a project's main link is a short run ── */
+
+.is-board .v2-link-main::after {
+  width: 28px;
+  height: 9px;
+  margin-left: 8px;
+  background: currentColor;
+  content: '';
+  vertical-align: 1px;
+  -webkit-mask: var(--bd-arrow) center / contain no-repeat;
+  mask: var(--bd-arrow) center / contain no-repeat;
+}
+
+/* ── The places I have lived, joined by a run ── */
+
+.is-board .v2-route::before {
+  top: 6px;
+  height: 0;
+  border-top: 2px dashed var(--v2-accent);
+  background: none;
+}
+
+/* ── The end of the page ── */
+
+.is-board .v2-end-light {
+  width: 40px;
+}
+
+/* ── Narrow screens ── */
+
+@media (max-width: 860px) {
+  .is-board .v2-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .bd-title {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 0 14px;
+  }
+
+  .v2-text .bd-emblem {
+    width: 46px;
+    height: 46px;
+  }
+
+  .bd-crest .bd-emblem {
+    width: 58px;
+    height: 58px;
+  }
+
+  .bd-head-row {
+    gap: 16px;
+  }
+
+  .bd-half {
+    margin-top: 40px;
+  }
+
+  .is-board .v2-end-light {
+    width: 28px;
+  }
+}
+
+/* ── Motion: the same rules as the rest of the page ── */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ── The opening scene ── */
+  /* Depth: the nearer a layer is, the further it shifts against the pointer. */
+  .bd-scene .bd-layer {
+    transition: translate 600ms var(--ease-out);
+  }
+
+  .bd-scene .bd-sky-layer {
+    translate: calc(var(--px, 0) * -2px) 0;
+  }
+
+  .bd-scene .bd-far {
+    translate: calc(var(--px, 0) * -4px) 0;
+  }
+
+  .bd-scene .bd-mid {
+    translate: calc(var(--px, 0) * -8px) 0;
+  }
+
+  .bd-scene .bd-near {
+    translate: calc(var(--px, 0) * -13px) 0;
+  }
+
+  .bd-scene .bd-front {
+    translate: calc(var(--px, 0) * -22px) 0;
+  }
+
+  /* The sun sets and the boat sails on, as far as the page has been scrolled. */
+  .bd-scene .bd-sun {
+    translate: 0 calc(var(--dusk, 0) * 106px);
+  }
+
+  .bd-scene .bd-boat {
+    translate: calc(var(--dusk, 0) * -90px) 0;
+  }
+
+  /* The path draws itself across the island when the page opens. */
+  @keyframes bd-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  .bd-run-reveal {
+    stroke-dasharray: 1;
+    animation: bd-draw 1500ms cubic-bezier(0.45, 0, 0.2, 1) 450ms backwards;
+  }
+
+  /* A landmark lifts and shows its name under the pointer. */
+  .bd-scene .bd-spot-art,
+  .bd-scene .bd-tag {
+    transition:
+      translate 240ms var(--ease-out),
+      opacity 180ms ease-out;
+  }
+
+  .bd-scene .bd-tag {
+    translate: 0 5px;
+  }
+
+  .bd-scene .bd-spot:hover .bd-spot-art {
+    translate: 0 -2.5px;
+  }
+
+  .bd-scene .bd-spot:hover .bd-tag {
+    translate: 0 0;
+  }
+
+  .bd-scene .bd-ball {
+    transition: scale 200ms var(--ease-out);
+  }
+
+  .bd-scene .bd-ball:hover {
+    scale: 1.25;
+  }
+
+  /* The handle sweeps in from the right the first time the frame is seen,
+     which shows that it moves. */
+  @keyframes bd-sweep {
+    from {
+      --split: 97%;
+    }
+  }
+
+  .v2-reveal.is-in .bd-compare {
+    animation: bd-sweep 1100ms var(--ease-out) 250ms backwards;
+  }
+
+  .bd-phones img {
+    transition:
+      translate 260ms var(--ease-out),
+      border-color 160ms ease;
+  }
+
+  /* The halfway line draws outwards from the centre circle. */
+  .v2 .bd-half.v2-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .bd-half::before {
+    transform: scaleX(0);
+    transition: transform 700ms var(--ease-out) 120ms;
+  }
+
+  .bd-half::after {
+    scale: 0;
+    transition: scale 360ms var(--ease-out);
+  }
+
+  .bd-half.is-in::before {
+    transform: none;
+  }
+
+  .bd-half.is-in::after {
+    scale: 1;
+  }
+
+  /* The dashed line between the places I have lived draws from left to right. */
+  .is-board .v2-route::before {
+    transform: none;
+    clip-path: inset(-2px 100% -2px 0);
+    transition: clip-path 700ms var(--ease-out) 250ms;
+  }
+
+  .is-board .v2-reveal.is-in .v2-route::before {
+    clip-path: inset(-2px 0 -2px 0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Point at a project and the run in its diagram moves along, once. */
+  .bd-emblem .bd-run {
+    transition: stroke-dashoffset 520ms var(--ease-out);
+  }
+
+  .v2-row:hover .bd-run,
+  .v2-list li:hover .bd-run,
+  .bd-crest:hover .bd-run {
+    stroke-dashoffset: -14;
+  }
+}

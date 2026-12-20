@@ -23,6 +23,29 @@ function persistVisited(visited: Set<BuildingId>) {
   }
 }
 
+/**
+ * Live per-frame player transform — deliberately NOT in the zustand store.
+ *
+ * The store's `playerPosition` is throttled (it only publishes once the player
+ * has moved >0.01u) so that the HUD, minimap and prompts aren't re-rendered
+ * 120 times a second. That throttling is right for React consumers and wrong
+ * for the camera: reading a quantised, stale-by-a-frame position and
+ * differentiating it to guess velocity produced a noisy estimate that showed
+ * up directly as camera jitter while walking.
+ *
+ * This object is mutated in place every frame by Player and read by the
+ * camera. No allocation, no staircase, and the camera gets the *actual*
+ * velocity rather than a reconstruction of it.
+ */
+export const playerLive = {
+  x: 0,
+  y: 0,
+  z: 0,
+  /** World-units/second, straight from the movement integrator. */
+  vx: 0,
+  vz: 0,
+};
+
 interface GameState {
   playerPosition: [number, number, number];
   playerFacing: number;
