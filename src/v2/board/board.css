@@ -29,11 +29,16 @@
    lamps all read it. --px is where the pointer is, from -1 to 1. */
 
 .is-board .v2-hero {
+  /* The picture is never taller than a little under half the screen, so on a
+     short laptop screen it shrinks and leaves room for what comes next. */
+  --scene-h: max(min(36vw, 46svh), min(380px, 46svh));
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  /* The opening stops short of the bottom of the screen, so the start of the
+     Work section is always in view and it is plain that the page goes on. */
+  min-height: calc(100svh - 132px);
 }
 
 /* The sky at dusk, laid over the golden-hour sky and faded in by scrolling. */
@@ -47,7 +52,7 @@
 }
 
 .v2.is-board .bd-scene {
-  height: max(380px, 36vw);
+  height: var(--scene-h);
   margin-top: auto;
   overflow: hidden;
 }
@@ -56,7 +61,33 @@
 .is-board .v2-hero > .v2-shell {
   width: 100%;
   box-sizing: border-box;
-  margin-bottom: calc(max(380px, 36vw) * -0.3);
+  margin-bottom: calc(var(--scene-h) * -0.3);
+}
+
+/* The way down to the work, under the opening words. */
+.v2 p.bd-down {
+  margin: 22px 0 0;
+  font-family: var(--v2-head);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.bd-down a {
+  text-decoration-color: var(--v2-accent);
+  text-decoration-thickness: 2px;
+}
+
+.bd-down a::after {
+  display: inline-block;
+  width: 28px;
+  height: 9px;
+  margin-left: 4px;
+  background: currentColor;
+  content: '';
+  rotate: 90deg;
+  vertical-align: 1px;
+  -webkit-mask: var(--bd-arrow) center / contain no-repeat;
+  mask: var(--bd-arrow) center / contain no-repeat;
 }
 
 /* A light comes on once dusk has passed its own moment. */
@@ -799,6 +830,21 @@
 
   .bd-scene .bd-boat {
     translate: calc(var(--dusk, 0) * -90px) 0;
+  }
+
+  /* The arrow to the work dips twice once the page has settled, then rests. */
+  @keyframes bd-dip {
+    50% {
+      translate: 0 5px;
+    }
+  }
+
+  .bd-down {
+    animation: v2-rise 480ms var(--ease-out) 180ms both;
+  }
+
+  .bd-down a::after {
+    animation: bd-dip 700ms ease-in-out 1500ms 2;
   }
 
   /* The path draws itself across the island when the page opens. */

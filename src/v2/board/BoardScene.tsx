@@ -157,9 +157,14 @@ export function BoardScene() {
     const hero = svg?.closest<HTMLElement>('.v2-hero');
     if (!svg || !hero) return;
 
+    const page = svg.closest<HTMLElement>('.v2');
     const onScroll = () => {
       const box = svg.getBoundingClientRect();
-      const travelled = (window.innerHeight - box.bottom) / (box.height * 0.8);
+      // Where the bottom of the picture sits before any scrolling. Dusk is
+      // measured from there, or from the bottom of the screen if the picture
+      // starts below it, so the page always opens at golden hour.
+      const resting = Math.min(window.innerHeight, box.bottom + (page?.scrollTop ?? 0));
+      const travelled = (resting - box.bottom) / (box.height * 0.8);
       hero.style.setProperty('--dusk', Math.max(0, Math.min(1, travelled)).toFixed(3));
     };
     document.addEventListener('scroll', onScroll, { capture: true, passive: true });
@@ -238,8 +243,8 @@ export function BoardScene() {
         <Cloud x={610} y={-58} w={230} />
         <Cloud x={842} y={-6} w={150} />
         <Cloud x={1060} y={-84} w={150} />
-        <Cloud x={300} y={8} w={190} />
-        <Cloud x={90} y={-40} w={130} />
+        <Cloud x={300} y={62} w={190} />
+        <Cloud x={90} y={84} w={130} />
         <path d="M884 -14q4.5 -5 9 0q4.5 -5 9 0M906 -30q3.5 -4 7 0q3.5 -4 7 0M866 -34q3 -3.5 6 0q3 -3.5 6 0" fill="none" {...line} strokeWidth={1.25} opacity="0.75" />
         <g className="bd-sun">
           <circle cx="1000" cy="44" r="50" fill="#fff6dc" opacity="0.5" />

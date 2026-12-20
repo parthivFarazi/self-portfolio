@@ -289,6 +289,9 @@ export function HomeV2() {
               startup and built its computer vision. I turned my friends&apos; house game into an app that more than 70
               people used. Most of what is below you can open and try.
             </p>
+            <p className="bd-down">
+              <a href="#v2-work">See the work</a>
+            </p>
           </div>
         </div>
         <BoardScene />
