@@ -38,8 +38,16 @@
      below the headline, and scrolls away with it. */
   div[style*="perspective"] {
     position: absolute !important;
-    top: 64vh !important;
-    top: 64svh !important;
+    top: 66vh !important;
+    top: 66svh !important;
+  }
+
+  /* The floating note is solid here, so the words scrolling behind it do not
+     show through. */
+  .archive-note {
+    background: #17161b !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 
   /* The opening: the headline above the card, one or two words to a line. */
