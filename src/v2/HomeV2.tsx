@@ -43,9 +43,16 @@ const accentOf = (key: string) => (key in THEMES ? THEMES[key as ThemeKey].accen
 function A({ link, className }: { link: Link; className?: string }) {
   const external = link.href.startsWith('http') || link.newTab;
   return (
-    <a className={className} href={link.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
-      {link.label}
-      {external ? <span aria-hidden="true"> ↗</span> : null}
+    <a
+      className={className}
+      href={link.href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+    >
+      <span className="v2-link-text">
+        {link.label}
+        {external ? <span aria-hidden="true"> ↗</span> : null}
+      </span>
     </a>
   );
 }

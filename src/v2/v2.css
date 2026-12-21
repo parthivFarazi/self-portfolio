@@ -282,17 +282,51 @@
   font-weight: 500;
 }
 
-.v2-links a {
-  text-decoration-color: var(--v2-line);
-}
+/* Two links sit side by side. Weight and colour say which is the main one: it
+   is bold and darker. The other is lighter and greyer. Neither carries an
+   arrow, because an arrow between two links reads as pointing from one to the
+   other, and neither is underlined until it is pointed at.
 
-.v2-links a:hover {
-  text-decoration-color: currentColor;
+   Pointing at a link darkens it to full ink and a line in the project's colour
+   slides in under it from the left. Pointing at a project's picture does the
+   same to its main link, since both open the same page. */
+.v2-links a {
+  color: var(--v2-muted);
+  font-weight: 500;
+  text-decoration: none;
 }
 
 .v2-links a.v2-link-main {
+  color: var(--v2-soft);
   font-weight: 700;
-  text-decoration-color: var(--row-accent);
+}
+
+/* The line under the words. It has no length until the link is pointed at. */
+.v2-links .v2-link-text {
+  padding-bottom: 4px;
+  background: linear-gradient(var(--row-accent, var(--v2-accent)), var(--row-accent, var(--v2-accent))) no-repeat 0 100% / 0 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v2-links a:hover,
+  .v2-row:has(.v2-media:hover) .v2-link-main {
+    color: var(--v2-ink);
+  }
+
+  .v2-links a:hover .v2-link-text,
+  .v2-row:has(.v2-media:hover) .v2-link-main .v2-link-text {
+    background-size: 100% 2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v2 .v2-links a {
+    transition: color 180ms ease;
+  }
+
+  .v2-links .v2-link-text {
+    transition: background-size 360ms var(--ease-out);
+  }
 }
 
 /* ── More work: a compact list, with each project's links on the right ─ */
@@ -1373,14 +1407,6 @@
     text-decoration-color 150ms ease;
 }
 
-/* The main link on each project carries an arrow. */
-.v2-link-main::after {
-  display: inline-block;
-  margin-left: 6px;
-  content: '→';
-  font-family: var(--rw-sans);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   /* ── Opening the page ── */
   @keyframes v2-rise {
@@ -1522,7 +1548,6 @@
   .v2-vision img,
   .v2-vision svg,
   .v2-phones img,
-  .v2-link-main::after,
   .v2-back span,
   .v2-next a span,
   .v2-tracks img {
@@ -1548,8 +1573,6 @@
     transition-delay: 80ms;
   }
 
-  .v2-row:has(.v2-media:hover, .v2-link-main:hover) .v2-link-main::after,
-  .v2-list li:has(a:hover) .v2-link-main::after,
   .v2-next a:hover span {
     transform: translateX(4px);
   }
