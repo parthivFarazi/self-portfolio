@@ -1570,7 +1570,9 @@
     transform: scale(1.06);
   }
 
-  /* A print straightens when you point at it, and lifts when you pick it up. */
+  /* A print lifts a little when you point at it, and straightens when you pick
+     it up. It keeps its tilt until then: turning under the pointer would move
+     its corners out from under it, and a press there would miss. */
   .v2-print {
     transition:
       rotate 260ms var(--ease-out),
@@ -1579,8 +1581,16 @@
   }
 
   .v2-print:hover {
-    rotate: 0deg;
     scale: 1.02;
+  }
+
+  /* Let go past the edge of the table, a print slides back onto it. */
+  .v2-print.is-settling {
+    transition:
+      translate 340ms var(--ease-out),
+      rotate 260ms var(--ease-out),
+      scale 260ms var(--ease-out),
+      box-shadow 260ms ease;
   }
 
   .v2-print.is-held {
