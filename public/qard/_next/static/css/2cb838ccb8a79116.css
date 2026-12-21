@@ -236,3 +236,58 @@
     padding-top: 112px;
   }
 }
+
+/* ── Phones: text is cut off at the card's panel and at the top bar ──────
+   Newer Safari draws the page underneath its own toolbar and beside the clock,
+   where a pinned panel cannot reach, so words showed through down there. Each
+   block of text is clipped as it crosses into the card's part of the screen
+   and again as it passes under the top bar, tied to the scroll position. */
+@property --qard-below {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --qard-above {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes qard-enter {
+  from { --qard-below: 100%; }
+  to { --qard-below: 0%; }
+}
+
+@keyframes qard-leave {
+  from { --qard-above: 0%; }
+  to { --qard-above: 100%; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (max-width: 700px) {
+    /* These wrappers hide overflow, which makes each one count as its own
+       scrolling box and would tie the clipping to them instead of the page.
+       "clip" hides the same overflow without that side effect. */
+    [class*="overflow-x-hidden"] {
+      overflow: clip visible !important;
+    }
+
+    section.h-screen,
+    section[class*="min-h-[100vh]"] {
+      overflow: clip !important;
+    }
+
+    section.h-screen h1,
+    [class*="text-[1vw]"],
+    [class*="ScrollKeywordsSection_tagline"],
+    [class*="ScrollKeywordsSection_description"],
+    section[class*="min-h-[100vh]"] > [class*="text-[2vw]"],
+    section[class*="min-h-[100vh]"] > h1 {
+      clip-path: inset(var(--qard-above) -24px var(--qard-below) -24px);
+      animation: qard-enter linear both, qard-leave linear both;
+      animation-timeline: view(block 40px 30%), view(block 40px 30%);
+      animation-range: entry 0% entry 100%, exit 0% exit 100%;
+    }
+  }
+}
