@@ -77,7 +77,7 @@ export const BUILDINGS: BuildingDef[] = [
     // Tall enough for the right-hand column plus the footer, with room to spare.
     panelSize: { w: 1280, h: 1380 },
     colliders: [{ kind: 'ellipse', rx: 15.4, rz: 11.4 }],
-    link: { href: '/demo/scoutpro', label: 'Try the walkthrough' },
+    link: { href: '/demo/scoutpro', label: 'Read how I built it' },
   },
   {
     id: 'rmaict',

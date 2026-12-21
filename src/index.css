@@ -233,7 +233,8 @@ body,
    to their place on its own page, and back. */
 .vt-shared h3,
 .v2-page-head h1,
-.vr-header h1 {
+.vr-header h1,
+.ux-head h1 {
   width: fit-content;
   view-transition-name: project-title;
 }

@@ -1,46 +1,67 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { AppWindow, FormulaTable, ScoutTour } from './ScoutTour';
-import { Scrolly, type Step } from './Scrolly';
-import { VisionTour } from './VisionTour';
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { Mark } from '@/v2/board/Emblem';
+import { useRunOnHover } from '@/v2/board/useRunOnHover';
+import { THEMES } from '@/work/themes';
+import { LearnedScene } from './Learned';
+import { Scene } from './Scene';
+import { ScoutScene } from './ScoutTour';
+import { BallScene, HeadingScene, ReviewScene, TrustScene, VisionScene } from './VisionTour';
+import '@/v2/board/board.css';
 import './vision.css';
 
-type Section = 'scoutpro' | 'vision' | 'plan';
+type Part = 'problem' | 'built' | 'hard' | 'status' | 'learned';
 
-const SECTIONS: Array<{ id: Section; name: string; line: string }> = [
-  { id: 'scoutpro', name: 'ScoutPro', line: 'Before the match' },
-  { id: 'vision', name: 'Vision', line: 'After the match' },
-  { id: 'plan', name: 'The plan', line: 'One dataset behind both' },
+const PARTS: Array<{ id: Part; name: string }> = [
+  { id: 'problem', name: 'The problem' },
+  { id: 'built', name: 'What we built' },
+  { id: 'hard', name: 'The hard parts' },
+  { id: 'status', name: 'Where it was heading' },
+  { id: 'learned', name: 'What I learned' },
 ];
 
-function sectionFromPath(): Section {
+// Older links to this page named a product. Each still lands on the right place.
+function placeFromPath(): string | null {
   const path = window.location.pathname;
   if (path.startsWith('/demo/vision')) return 'vision';
-  if (path.startsWith('/demo/plan')) return 'plan';
-  return 'scoutpro';
+  if (path.startsWith('/demo/plan')) return 'status';
+  return null;
 }
 
+const SKILLS = [
+  'Computer vision',
+  'Model training',
+  'PyTorch',
+  'YOLOv8',
+  'OpenCV',
+  'Next.js',
+  'FastAPI',
+  'Supabase',
+  'Working with a domain expert',
+];
+
 /**
- * One page for UPDT, read from top to bottom: a tool for before the match, a
- * tool for after it, and the plan to join them. The bar at the top shows which
- * part is being read and how far through it the reader is.
+ * UPDT on one page. It opens like the other projects: a name, its diagram and
+ * one sentence. After that it is a run of scenes. Each holds one picture still
+ * and gives the reader one sentence at a time as they scroll, so the words
+ * arrive slowly and there is always something to look at.
  */
 export function UpdtDemo() {
-  const [current, setCurrent] = useState<Section>(sectionFromPath);
-  const parts = useRef<Partial<Record<Section, HTMLElement | null>>>({});
-  const bars = useRef<Partial<Record<Section, HTMLElement | null>>>({});
+  const [current, setCurrent] = useState<Part>('problem');
+  const parts = useRef<Partial<Record<Part, HTMLElement | null>>>({});
+  const bars = useRef<Partial<Record<Part, HTMLElement | null>>>({});
+  useRunOnHover();
 
-  // Opened at /demo/vision or /demo/plan: start at that part.
   useEffect(() => {
-    const start = sectionFromPath();
-    if (start !== 'scoutpro') parts.current[start]?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const place = placeFromPath();
+    if (place) document.getElementById(place)?.scrollIntoView({ behavior: 'instant', block: 'start' });
   }, []);
 
-  // Follow the reading position: fill each part's bar, and keep the address in step.
+  // Follow the reading position: mark the part being read and fill its bar.
   useEffect(() => {
     const check = () => {
       const mark = window.innerHeight * 0.4;
-      let reading: Section = 'scoutpro';
-      SECTIONS.forEach(({ id }) => {
+      let reading: Part = 'problem';
+      PARTS.forEach(({ id }) => {
         const part = parts.current[id];
         if (!part) return;
         const box = part.getBoundingClientRect();
@@ -59,199 +80,150 @@ export function UpdtDemo() {
     };
   }, []);
 
-  useEffect(() => {
-    const path = `/demo/${current}`;
-    if (window.location.pathname !== path && window.location.pathname.startsWith('/demo/')) {
-      window.history.replaceState(window.history.state, '', path);
-    }
-  }, [current]);
-
-  const jump = (id: Section) => (event: MouseEvent) => {
+  const jump = (id: string) => (event: MouseEvent) => {
     event.preventDefault();
-    parts.current[id]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const part = (id: Part) => ({
+    id,
+    className: 'ux-part',
+    ref: (box: HTMLElement | null) => {
+      parts.current[id] = box;
+    },
+    'aria-label': PARTS.find((p) => p.id === id)?.name,
+  });
+
   return (
-    <main className="vr-page">
+    <main className="vr-page is-updt" style={{ ['--row-accent' as string]: THEMES.updt.accent } as CSSProperties}>
       <div className="vr-shell">
-        <header className="vr-header">
+        <header className="ux-head">
           <a className="vr-back" href="/">
             <span aria-hidden="true">←</span> Back to portfolio
           </a>
-          <h1>UPDT</h1>
+          <div className="bd-head-row">
+            <h1>UPDT</h1>
+            <span className="bd-crest">
+              <Mark slug="updt" />
+            </span>
+          </div>
+          <p className="ux-meta">Co-founder and CTO, January to June 2026</p>
           <p className="vr-lede">
-            UPDT was built to be a football team&apos;s complete analytics package: one tool to prepare for a match and
-            one to analyse it afterwards.
+            A football analytics company I co-founded with a UEFA B-licensed analyst. I built its two tools: one to
+            prepare for a match, and one to analyse it afterwards.
           </p>
-          <p className="vr-note">
-            I was co-founder and CTO from January to June 2026. My co-founder, a UEFA B-licensed analyst, designed the
-            scoring model. I rebuilt ScoutPro as a web app and built Vision.
+          <p className="ux-actions">
+            <a className="vr-btn vr-btn-primary" href="/scoutpro-app/" target="_blank" rel="noopener noreferrer">
+              Open the real ScoutPro app <span aria-hidden="true">↗</span>
+              <span className="vr-sr"> (opens in a new tab)</span>
+            </a>
           </p>
         </header>
 
-        <nav className="up-rail" aria-label="Parts of this page">
-          {SECTIONS.map((s, k) => (
+        <nav className="ux-rail" aria-label="Parts of this page">
+          {PARTS.map((p) => (
             <a
-              key={s.id}
+              key={p.id}
               ref={(link) => {
-                bars.current[s.id] = link;
+                bars.current[p.id] = link;
               }}
-              href={`/demo/${s.id}`}
-              className={`up-rail-part${s.id === current ? ' is-current' : ''}`}
-              aria-current={s.id === current ? 'true' : undefined}
-              onClick={jump(s.id)}
+              href={`#${p.id}`}
+              className={p.id === current ? 'is-current' : undefined}
+              aria-current={p.id === current ? 'true' : undefined}
+              onClick={jump(p.id)}
             >
-              <span className="up-rail-num">{k + 1}</span>
-              <span className="up-rail-text">
-                <strong>{s.name}</strong>
-                <span>{s.line}</span>
-              </span>
+              {p.name}
             </a>
           ))}
         </nav>
 
-        {SECTIONS.map((s) => (
-          <section
-            key={s.id}
-            id={s.id}
-            className="up-part"
-            ref={(part) => {
-              parts.current[s.id] = part;
-            }}
-            aria-labelledby={`up-${s.id}`}
-          >
-            <h2 id={`up-${s.id}`}>
-              {s.name}: {s.line.toLowerCase()}
-            </h2>
-            {s.id === 'scoutpro' ? <ScoutTour /> : null}
-            {s.id === 'vision' ? <VisionTour /> : null}
-            {s.id === 'plan' ? <Plan /> : null}
-          </section>
-        ))}
+        <div {...part('problem')}>
+          <ProblemScene />
+        </div>
 
-        <p className="up-end">
-          <a className="vr-btn vr-btn-primary" href="/">
-            Back to portfolio
-          </a>
-          <a className="vr-btn" href="/scoutpro-app/" target="_blank" rel="noopener noreferrer">
-            Open the real ScoutPro app <span aria-hidden="true">↗</span>
-            <span className="vr-sr"> (opens in a new tab)</span>
-          </a>
-        </p>
+        <div {...part('built')}>
+          <ScoutScene />
+          <VisionScene />
+        </div>
+
+        <div {...part('hard')}>
+          <BallScene />
+          <TrustScene />
+          <ReviewScene />
+        </div>
+
+        <div {...part('status')}>
+          <HeadingScene />
+        </div>
+
+        <section {...part('learned')}>
+          <LearnedScene />
+          <div className="ux-still">
+            <ul className="ux-skills" aria-label="Skills">
+              {SKILLS.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+            <p className="up-end">
+              <a className="vr-btn vr-btn-primary" href="/">
+                Back to portfolio
+              </a>
+              <a className="vr-btn" href="/scoutpro-app/" target="_blank" rel="noopener noreferrer">
+                Open the real ScoutPro app <span aria-hidden="true">↗</span>
+                <span className="vr-sr"> (opens in a new tab)</span>
+              </a>
+            </p>
+          </div>
+        </section>
       </div>
     </main>
   );
 }
 
-/** The two tools and where their data came from. In the plan, one dataset sits between them. */
-function PlanDiagram({ joined }: { joined: boolean }) {
+// Where the hand-marked events fall along the 90 minutes. Fixed, so the drawing never changes.
+const MARKS = [3, 7, 9, 14, 18, 21, 22, 27, 31, 36, 38, 44, 47, 52, 55, 58, 63, 64, 69, 73, 77, 79, 84, 88];
+
+/** The two questions a club asks every week, and how each was answered before. */
+function ProblemScene() {
   return (
-    <div className="pl-stage">
-      <div className="pl-lane">
-        <span className="pl-when">Before the match</span>
-        <div className="pl-flow">
-          <span className={`pl-box${joined ? ' is-faded' : ''}`}>
-            <strong>Wyscout export</strong>
-            <span>Stats bought from a provider</span>
-          </span>
-          <span className="pl-arrow" aria-hidden="true" />
-          <span className="pl-box is-product">
-            <strong>ScoutPro</strong>
-            <span>Opponent prep and recruiting</span>
-          </span>
-        </div>
-      </div>
-
-      <div className={`pl-link${joined ? ' is-on' : ''}`}>
-        <span className="pl-link-line" aria-hidden="true" />
-        <span className="pl-box is-dataset">
-          <strong>UPDT&apos;s own dataset</strong>
-          <span>Every match adds its events</span>
-        </span>
-        <span className="pl-link-line" aria-hidden="true" />
-      </div>
-
-      <div className="pl-lane">
-        <span className="pl-when">After the match</span>
-        <div className="pl-flow">
-          <span className="pl-box">
-            <strong>Match video</strong>
-            <span>From the team&apos;s own camera</span>
-          </span>
-          <span className="pl-arrow" aria-hidden="true" />
-          <span className="pl-box is-product">
-            <strong>Vision</strong>
-            <span>Events and a post-match report</span>
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Plan() {
-  const steps: Step[] = [
-    {
-      id: 'ran',
-      hold: 'flow',
-      stage: <PlanDiagram joined={false} />,
-      side: (
-        <>
-          <h3>How it ran</h3>
-          <p>
-            The two tools ran side by side. ScoutPro worked from stats exported from Wyscout. Vision worked from the
-            team&apos;s own match video. Nothing passed between them.
-          </p>
-        </>
-      ),
-    },
-    {
-      id: 'joined',
-      hold: 'flow',
-      stage: <PlanDiagram joined />,
-      side: (
-        <>
-          <h3>One dataset behind both</h3>
-          <p>
-            Every match Vision processed would add its events to a dataset UPDT owned, built like Wyscout&apos;s.
-            ScoutPro would then run on that in-house data, and the bought export would no longer be needed.
-          </p>
-          <p className="vr-note">This was the plan. The dataset and the link between the tools were not built.</p>
-        </>
-      ),
-    },
-    {
-      id: 'example',
-      stage: (
-        <AppWindow active="Search">
-          <div className="sp-head">
-            <div>
-              <h3>One rating, one player</h3>
-              <p>The five counts behind a Progression rating</p>
-            </div>
+    <Scene
+      id="problem-scene"
+      title="The problem: two questions a week, both answered by hand"
+      beats={[
+        {
+          text: (
+            <>
+              Before a match, staff ask who they are facing and who to sign. The answer sat in a data export with over
+              a hundred columns for every player.
+            </>
+          ),
+        },
+        {
+          text: <>After it, they ask what happened. A video analyst watched all 90 minutes and marked every event by hand.</>,
+        },
+        { text: <>UPDT was one tool for each question.</> },
+      ]}
+    >
+      {(beat) => (
+        <div className="sc-frame wk">
+          <div className={`wk-half${beat === 1 ? ' is-dim' : ''}`}>
+            <strong>Before a match</strong>
+            <div className="wk-sheet" aria-hidden="true" />
+            <span>100+ columns for every player</span>
+            <em className={beat >= 2 ? 'sc-layer is-on' : 'sc-layer'}>ScoutPro</em>
           </div>
-          <FormulaTable linkFirstRow />
-        </AppWindow>
-      ),
-      side: (
-        <>
-          <h3>Where the two would have joined</h3>
-          <p>
-            ScoutPro&apos;s Progression rating is built from five counts. The one with the most weight is the
-            progressive pass, the same event Vision was designed to mark.
-          </p>
-        </>
-      ),
-    },
-  ];
-
-  return (
-    <>
-      <p className="up-premise">
-        ScoutPro and Vision were two tools for two moments in a team&apos;s week. The plan was to put one dataset behind
-        both.
-      </p>
-      <Scrolly steps={steps} />
-    </>
+          <div className={`wk-half${beat === 0 ? ' is-dim' : ''}`}>
+            <strong>After the match</strong>
+            <div className="wk-tape" aria-hidden="true">
+              {MARKS.map((minute) => (
+                <i key={minute} style={{ left: `${(minute / 90) * 100}%` }} />
+              ))}
+            </div>
+            <span>90 minutes, every event marked by hand</span>
+            <em className={beat >= 2 ? 'sc-layer is-on' : 'sc-layer'}>Vision</em>
+          </div>
+        </div>
+      )}
+    </Scene>
   );
 }

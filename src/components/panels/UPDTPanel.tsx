@@ -170,7 +170,7 @@ export function UPDTPanel({ width = 1280, height = 1380 }: PanelProps) {
             e.currentTarget.style.boxShadow = `0 0 20px ${CYAN}66, 0 3px 0 #2a8a8a, inset 0 0 0 1px rgba(255,255,255,.4)`;
           }}
         >
-          <span>Try the walkthrough</span>
+          <span>Read how I built it</span>
           <span style={{ font: '15px var(--rw-serif)' }}>→</span>
         </a>
       </div>

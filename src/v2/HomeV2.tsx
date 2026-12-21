@@ -182,7 +182,7 @@ const FEATURES: Feature[] = [
     name: 'UPDT',
     meta: 'Co-founder and CTO, 2026',
     body: 'A complete analytics package for football teams. ScoutPro prepares staff for a match or a signing. Vision analyses the match afterwards from ordinary video.',
-    story: { label: 'Try the walkthrough', href: '/demo/scoutpro' },
+    story: { label: 'Read how I built it', href: '/demo/scoutpro' },
     link: { label: 'Open the real app', href: '/scoutpro-app/', newTab: true },
     media: <VisionFrame />,
     live: true,

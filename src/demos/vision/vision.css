@@ -1353,6 +1353,7 @@ button.vr-back {
 }
 
 .sp-head h3,
+.sp-head .sp-title,
 .sp-versus h3 {
   margin: 0;
   font-size: 22px;
@@ -2350,37 +2351,6 @@ a.vr-btn {
   margin: 48px 0 0;
 }
 
-/* A walkthrough: the picture stays put, the steps scroll past it. */
-.sy.is-wide {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 372px;
-  gap: 0 28px;
-  align-items: start;
-}
-
-.sy-stage {
-  position: sticky;
-  top: 78px;
-}
-
-.sy.is-wide .sy-step {
-  display: flex;
-  min-height: 62vh;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 0 0 18px;
-  opacity: 0.36;
-  transition: opacity 280ms ease;
-}
-
-.sy.is-wide .sy-step.is-current {
-  opacity: 1;
-}
-
-.sy.is-wide .sy-step:last-child {
-  min-height: 70vh;
-}
-
 .vt-side h3 {
   margin: 0 0 10px;
   font-size: 23px;
@@ -2393,27 +2363,7 @@ a.vr-btn {
   margin-bottom: 0;
 }
 
-/* On a narrow screen each step has its picture above it. */
-.sy:not(.is-wide) .sy-step + .sy-step {
-  margin-top: 40px;
-}
-
-.sy-inline {
-  margin-bottom: 14px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes sy-in {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-  }
-
-  .sy-stage-in {
-    animation: sy-in 340ms cubic-bezier(0.23, 1, 0.32, 1) both;
-  }
-
   .up-rail-part::after {
     transition: transform 120ms linear;
   }
@@ -2443,5 +2393,1485 @@ a.vr-btn {
 
   .up-part {
     padding-top: 32px;
+  }
+}
+
+/* ── UPDT ───────────────────────────────────────────────────────────────
+   The page opens like the other projects: a name, its diagram, one sentence.
+   After that it is a run of scenes. Each holds one picture still and gives the
+   reader one sentence at a time as they scroll. */
+
+.vr-page.is-updt {
+  /* UPDT's own green, the same one its row on the home page uses. */
+  --vr-accent: var(--row-accent);
+  --pg-accent: var(--row-accent);
+  --ux-rail: 47px;
+  /* The diagram beside the name is drawn by the home page's styles, which look for these. */
+  --v2-ink: var(--vr-ink);
+  --v2-muted: var(--vr-muted);
+  --v2-paper: var(--vr-paper);
+  --v2-line: var(--vr-line);
+}
+
+.vr-page.is-updt .vr-shell {
+  max-width: 1120px;
+}
+
+.ux-head {
+  margin-bottom: 30px;
+}
+
+.ux-head h1 {
+  margin: 0;
+  font-size: clamp(48px, 8vw, 96px);
+  font-stretch: 78%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+}
+
+.ux-head .bd-head-row {
+  margin-bottom: 12px;
+}
+
+.ux-meta {
+  margin: 0 0 14px;
+  color: var(--pg-accent);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ux-head .vr-lede {
+  max-width: 31em;
+  margin-bottom: 22px;
+}
+
+.ux-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+
+/* Where the reader is. Each name fills as its part is read. */
+.ux-rail {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  gap: 0 26px;
+  margin: 0 -24px;
+  padding: 13px 24px 0;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--vr-line);
+  background: var(--vr-paper);
+  scrollbar-width: none;
+}
+
+.ux-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.ux-rail a {
+  position: relative;
+  flex: none;
+  padding-bottom: 11px;
+  color: var(--vr-muted);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ux-rail a::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  background: var(--pg-accent);
+  content: '';
+  transform: scaleX(var(--done, 0));
+  transform-origin: left;
+}
+
+.ux-rail a.is-current,
+.ux-rail a:hover {
+  color: var(--vr-ink);
+}
+
+.ux-rail a:focus-visible {
+  outline: 2px solid var(--vr-accent);
+  outline-offset: 2px;
+}
+
+.ux-part {
+  scroll-margin-top: var(--ux-rail);
+}
+
+/* ── A scene ── */
+
+.sc {
+  position: relative;
+  scroll-margin-top: var(--ux-rail);
+}
+
+/* Tall enough to hold the picture still while every sentence has its turn. */
+.sc.is-pinned {
+  height: calc(100svh - var(--ux-rail) + var(--beats) * 30svh);
+}
+
+.sc.is-pinned .sc-pin {
+  position: sticky;
+  top: var(--ux-rail);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  height: calc(100svh - var(--ux-rail));
+  padding: 28px 0 22px;
+}
+
+.sc-title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 38px);
+  font-stretch: 84%;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.sc.is-pinned .sc-pin:has(.sc-above) {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+
+.sc.is-pinned .sc-stage {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  place-items: center;
+  container-type: size;
+}
+
+/* Every sentence's picture, laid out unseen for a moment so the tallest can be measured. */
+.sc-measure {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.sc-measure > div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* A picture a little too tall for the screen is shown slightly smaller. */
+.sc.is-pinned .sc-stage > * {
+  zoom: var(--fit, 1);
+}
+
+.sc-frame {
+  position: relative;
+  width: 100%;
+}
+
+/* A 16:9 picture, as large as the space left for it allows. */
+.sc.is-pinned .sc-frame {
+  width: min(100cqw, calc(100cqh * 16 / 9));
+}
+
+.sc-app {
+  width: min(100%, 880px);
+}
+
+@media (min-width: 701px) {
+  /* A drawn card is laid out at one width whatever the screen, so its words
+     never rewrap. On a short screen the whole card is shown smaller instead. */
+  .sc.is-pinned .sc-frame:is(.ln-card, .up-card, .ln-two, .ln-pair, .wk, .sc-plan) {
+    width: min(100cqw, 920px);
+  }
+}
+
+/* A short screen gives up some of its margins to the picture. */
+@media (min-width: 701px) and (max-height: 800px) {
+  .sc.is-pinned .sc-pin {
+    gap: 10px;
+    padding: 14px 0 10px;
+  }
+
+  .sc-title {
+    font-size: clamp(22px, 2.4vw, 28px);
+  }
+
+  .sc-say {
+    font-size: clamp(17px, 1.5vw, 19px);
+    line-height: 1.36;
+  }
+
+  .sc-words {
+    gap: 8px;
+  }
+}
+
+.sc-words {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+/* Every sentence sits in the same place. Only the current one can be seen. */
+.sc-caps {
+  display: grid;
+  width: 100%;
+}
+
+.sc-cap {
+  grid-area: 1 / 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sc-cap.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sc-say {
+  max-width: 33em;
+  margin: 0 auto;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(18px, 1.75vw, 23px);
+  line-height: 1.42;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.sc-note {
+  max-width: 46em;
+  margin: 6px auto 0;
+  color: var(--vr-muted);
+  font-size: 14.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* Each sentence's buttons sit in the same place and keep their room, so the
+   picture is never squeezed when a button arrives. */
+.sc-controls {
+  display: grid;
+  width: min(100%, 600px);
+}
+
+.sc-control {
+  display: grid;
+  grid-area: 1 / 1;
+  gap: 10px;
+  justify-items: center;
+  visibility: hidden;
+}
+
+.sc-control.is-on {
+  visibility: visible;
+}
+
+.sc-controls .vt-seg {
+  width: 100%;
+  margin: 0;
+}
+
+.sc-outcome {
+  width: 100%;
+  min-height: 3.9em;
+  margin: 0;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #f3f0e9;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.sc-outcome.is-exact {
+  background: var(--vr-good-bg);
+}
+
+.sc-outcome.is-approx {
+  background: var(--vr-medium-bg);
+}
+
+.sc-outcome.is-limited {
+  background: var(--vr-failed-bg);
+}
+
+/* How many sentences this picture has, and which one this is. */
+.sc-dots {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-dots button {
+  display: block;
+  box-sizing: content-box;
+  width: 22px;
+  height: 5px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--vr-line) content-box;
+  cursor: pointer;
+}
+
+.sc-dots button.is-done {
+  background-color: #a89b87;
+}
+
+.sc-dots button.is-on {
+  width: 40px;
+  background-color: var(--vr-ink);
+}
+
+.sc-dots button:focus-visible {
+  outline: 2px solid var(--vr-accent);
+  outline-offset: 2px;
+}
+
+/* Something a later sentence adds to the picture. */
+.sc-layer {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sc-layer.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* A small picture set into a corner of the big one. */
+.sc-inset {
+  position: absolute;
+  bottom: 3.5%;
+  width: 22%;
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.sc-inset.is-left {
+  left: 2%;
+}
+
+.sc-inset.is-right {
+  right: 2%;
+  width: 36%;
+  background: #24523a;
+}
+
+.sc-inset img,
+.sc-inset .vt-map {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+}
+
+.sc-inset figcaption,
+.sc-inset > span {
+  display: block;
+  padding: 4px 8px 5px;
+  background: #fff;
+  color: var(--vr-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* The month on the ball: four weeks, each without one. */
+.sc-weeks {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  translate: -50% 0;
+}
+
+.sc-weeks li {
+  padding: 6px 13px 7px;
+  border-radius: 8px;
+  background: rgba(31, 26, 23, 0.84);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sc-weeks li span {
+  display: block;
+  color: #ffb199;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* A panel laid over the picture: the three checks, then the totals. */
+.sc-cards {
+  position: absolute;
+  right: 2.5%;
+  bottom: 4%;
+  display: grid;
+  width: min(47%, 420px);
+  align-items: end;
+}
+
+.sc-card {
+  grid-area: 1 / 1;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--vr-card);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.sc-card .vt-checks,
+.sc-card .vt-batch {
+  margin: 0;
+}
+
+/* ── Vision's stages, over its picture ── */
+
+.vp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+}
+
+.vp .ux-status {
+  margin-left: 0;
+}
+
+.vp-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-strip li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 10px;
+  border: 1.5px solid var(--vr-line);
+  border-radius: 999px;
+  color: var(--vr-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* The line that joins one stage to the next. */
+.vp-strip li + li {
+  margin-left: 18px;
+}
+
+.vp-strip li + li::after {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 18px;
+  height: 1.5px;
+  margin-right: 1.5px;
+  background: var(--vr-line);
+  content: '';
+}
+
+/* How far the stage got: the same three colours as the labels. */
+.vp-strip li::before {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #8a8680;
+  content: '';
+}
+
+.vp-strip li.is-built::before {
+  background: var(--vr-good);
+}
+
+.vp-strip li.is-prototype::before {
+  background: #d99a1c;
+}
+
+.vp-strip.is-plain li::before {
+  content: none;
+}
+
+.vp-strip.is-plain li {
+  padding-left: 12px;
+}
+
+.vp-strip li.is-done {
+  border-color: #b9ac97;
+  color: var(--vr-ink);
+}
+
+.vp-strip li.is-on {
+  border-color: var(--vr-ink);
+  background: var(--vr-ink);
+  color: #fff;
+}
+
+/* What the coach hands over: the video, and a few facts about the match. */
+.up-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 4%;
+  align-items: center;
+  padding: 5%;
+  border: 1px solid var(--vr-line);
+  border-radius: 14px;
+  background: var(--vr-card);
+  aspect-ratio: 16 / 9;
+}
+
+.up-file {
+  display: grid;
+  height: 100%;
+  align-content: center;
+  gap: 4px;
+  justify-items: center;
+  padding: 8%;
+  border: 2px dashed #b9ac97;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.up-file strong {
+  font-size: clamp(17px, 2vw, 26px);
+  font-stretch: 88%;
+  font-weight: 700;
+}
+
+.up-file > span:last-child {
+  color: var(--vr-muted);
+  font-size: clamp(13px, 1.2vw, 15.5px);
+}
+
+/* A strip of film. */
+.up-film {
+  width: clamp(54px, 9vw, 104px);
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background:
+    linear-gradient(var(--vr-ink), var(--vr-ink)) 50% 50% / 62% 62% no-repeat,
+    repeating-linear-gradient(to bottom, var(--vr-ink) 0 14%, transparent 14% 28%) 0 0 / 12% 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--vr-ink) 0 14%, transparent 14% 28%) 100% 0 / 12% 100% no-repeat,
+    #cfc3ae;
+  aspect-ratio: 4 / 3;
+}
+
+.up-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.up-fields li {
+  padding: clamp(8px, 1.1vw, 14px) clamp(10px, 1.2vw, 16px);
+  border: 1px solid var(--vr-line);
+  border-radius: 8px;
+  background: var(--vr-paper);
+  font-size: clamp(13px, 1.25vw, 16px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* A verdict stamped on a frame. */
+.sc-badge {
+  position: absolute;
+  top: 4%;
+  left: 2.5%;
+  padding: 6px 13px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: clamp(13px, 1.3vw, 16px);
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.sc-badge.is-good {
+  background: var(--vr-good);
+}
+
+.sc-badge.is-held {
+  background: var(--vr-bad);
+}
+
+/* ── What I learned ── */
+
+.ln-conf {
+  fill: #fff;
+  font-size: 30px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.75);
+  stroke-width: 7px;
+  text-anchor: middle;
+}
+
+/* A plain card that fills the picture's space and centres what is in it. */
+.ln-card {
+  display: grid;
+  align-content: center;
+  gap: clamp(14px, 2.2vw, 28px);
+  justify-items: center;
+  padding: 5%;
+  border: 1px solid var(--vr-line);
+  border-radius: 14px;
+  background: var(--vr-card);
+  aspect-ratio: 16 / 9;
+}
+
+.ln-card > * {
+  width: 100%;
+  margin: 0;
+}
+
+.ln-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ln-chips li {
+  padding: 6px 14px;
+  border: 1.5px solid var(--pg-accent);
+  border-radius: 999px;
+  color: var(--pg-accent);
+  font-size: clamp(13px, 1.25vw, 15.5px);
+  font-weight: 700;
+}
+
+.ln-small {
+  color: var(--vr-muted);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* The ball, missed and found. */
+.ln-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3%;
+  align-items: center;
+  aspect-ratio: 16 / 9;
+}
+
+.ln-tile {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--vr-line);
+  border-radius: 14px;
+  background: var(--vr-card);
+}
+
+.ln-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* A ring where the second model found the ball. */
+.ln-found {
+  position: relative;
+}
+
+.ln-found span {
+  position: absolute;
+  top: 50.5%;
+  left: 52%;
+  width: 15%;
+  border: 3px solid #ff5fc4;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+.ln-tile.is-miss img {
+  filter: grayscale(1) contrast(0.8);
+  opacity: 0.6;
+}
+
+.ln-tile figcaption {
+  display: grid;
+  gap: 3px;
+  padding: clamp(10px, 1.4vw, 18px);
+}
+
+.ln-tile strong {
+  font-size: clamp(14.5px, 1.5vw, 19px);
+  font-stretch: 90%;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ln-tile figcaption span {
+  font-size: clamp(13.5px, 1.25vw, 16px);
+  font-weight: 600;
+}
+
+.ln-tile.is-miss figcaption span {
+  color: var(--vr-bad);
+}
+
+.ln-tile.is-hit figcaption span {
+  color: var(--vr-good);
+}
+
+/* A confidence threshold, low to high. */
+.ln-axis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 18px 0 0;
+  border-top: 4px solid var(--vr-ink);
+  list-style: none;
+}
+
+.ln-axis li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 0 10px;
+  text-align: center;
+}
+
+.ln-axis li::before {
+  position: absolute;
+  top: -27px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--vr-card);
+  border-radius: 50%;
+  background: var(--vr-ink);
+  content: '';
+}
+
+.ln-axis strong {
+  font-size: clamp(24px, 3.4vw, 44px);
+  font-stretch: 84%;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ln-axis span {
+  color: var(--vr-muted);
+  font-size: clamp(13.5px, 1.3vw, 16.5px);
+  line-height: 1.3;
+}
+
+/* The same six points, in the picture and on the pitch. */
+.ln-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 2%;
+  align-items: center;
+  aspect-ratio: 16 / 9;
+}
+
+.ln-point {
+  fill: var(--vr-accent);
+  stroke: #fff;
+  stroke-width: 5px;
+}
+
+.ln-point-no {
+  fill: #fff;
+  font-size: 54px;
+  font-weight: 800;
+  dominant-baseline: central;
+  text-anchor: middle;
+}
+
+.vt-map .ln-point {
+  stroke-width: 0.6px;
+}
+
+.ln-point-no.is-map {
+  font-size: 4.2px;
+}
+
+.ln-arrow {
+  width: clamp(18px, 3vw, 40px);
+  height: 12px;
+  background:
+    linear-gradient(var(--vr-ink), var(--vr-ink)) 0 50% / calc(100% - 4px) 2px no-repeat,
+    conic-gradient(from 240deg at 100% 50%, var(--vr-ink) 60deg, transparent 0) 100% 50% / 10px 12px no-repeat;
+}
+
+.ln-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6%;
+}
+
+.ln-metrics dt {
+  font-size: clamp(34px, 5vw, 64px);
+  font-stretch: 84%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.ln-metrics dd {
+  margin: 6px 0 0;
+  color: var(--vr-muted);
+  font-size: clamp(13.5px, 1.3vw, 16.5px);
+  line-height: 1.35;
+}
+
+.ln-card .vt-batch {
+  padding-top: 14px;
+}
+
+/* A coach's question, what it becomes, and the number that comes out. */
+.ln-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr) auto minmax(0, 0.6fr);
+  gap: 2%;
+  align-items: center;
+}
+
+.ln-step {
+  display: grid;
+  gap: 8px;
+  padding: clamp(10px, 1.4vw, 18px);
+  border: 1px solid var(--vr-line);
+  border-radius: 12px;
+  background: var(--vr-paper);
+}
+
+.ln-step > span {
+  color: var(--vr-muted);
+  font-size: clamp(12.5px, 1.1vw, 14.5px);
+  font-weight: 600;
+}
+
+.ln-step > strong {
+  font-size: clamp(16px, 1.7vw, 22px);
+  font-stretch: 88%;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ln-step ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  font-size: clamp(13px, 1.2vw, 15.5px);
+  list-style: none;
+}
+
+.ln-step li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ln-step em {
+  color: var(--vr-muted);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.ln-step.is-result {
+  border-color: var(--pg-accent);
+  text-align: center;
+}
+
+.ln-step.is-result > strong {
+  color: var(--pg-accent);
+  font-size: clamp(34px, 5vw, 60px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* A page of the planned report, cut off at the bottom like a sheet peeking out. */
+.sc-doc {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 16 / 9;
+}
+
+.sc-doc::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 22%;
+  background: linear-gradient(to bottom, transparent, var(--vr-paper));
+  content: '';
+  pointer-events: none;
+}
+
+/* The plan for one dataset, centred in the same space as the pictures before it. */
+.sc-plan {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+}
+
+.sc-plan .pl-stage {
+  width: min(100%, 680px);
+}
+
+/* The problem, drawn: a sheet of columns, and ninety minutes of marks. */
+.wk {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3%;
+  aspect-ratio: 16 / 9;
+}
+
+.wk-half {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: clamp(8px, 1.2vw, 16px);
+  padding: clamp(14px, 2.2vw, 30px);
+  border: 1px solid var(--vr-line);
+  border-radius: 14px;
+  background: var(--vr-card);
+}
+
+.wk-half.is-dim {
+  opacity: 0.26;
+}
+
+.wk-half strong {
+  font-size: clamp(17px, 2.1vw, 28px);
+  font-stretch: 88%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.wk-half > span {
+  color: var(--vr-muted);
+  font-size: clamp(13.5px, 1.25vw, 16px);
+  line-height: 1.35;
+}
+
+.wk-half em {
+  position: absolute;
+  top: clamp(12px, 2vw, 26px);
+  right: clamp(12px, 2vw, 26px);
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: var(--pg-accent);
+  color: #fff;
+  font-size: clamp(13px, 1.3vw, 16px);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.wk-sheet {
+  min-height: 44px;
+  flex: 1;
+  border: 1px solid var(--vr-line);
+  border-radius: 6px;
+  background:
+    linear-gradient(#e9dfcd, #e9dfcd) 0 0 / 100% 12.5% no-repeat,
+    repeating-linear-gradient(to bottom, transparent 0 calc(12.5% - 1px), var(--vr-line) calc(12.5% - 1px) 12.5%),
+    repeating-linear-gradient(to right, transparent 0 calc(5% - 1px), var(--vr-line) calc(5% - 1px) 5%);
+}
+
+.wk-tape {
+  position: relative;
+  min-height: 44px;
+  flex: 1;
+}
+
+.wk-tape::before {
+  position: absolute;
+  top: calc(50% - 5px);
+  right: 0;
+  left: 0;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--vr-line);
+  content: '';
+}
+
+.wk-tape i {
+  position: absolute;
+  top: calc(50% - 16px);
+  width: 3px;
+  height: 32px;
+  border-radius: 2px;
+  background: var(--vr-ink);
+}
+
+/* ── The parts that are not scenes ── */
+
+.ux-still {
+  padding: 8px 0 0;
+}
+
+.ux-still .sc-title {
+  margin-bottom: 30px;
+}
+
+.ux-status {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.4;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ux-status.is-built {
+  background: var(--vr-good-bg);
+  color: var(--vr-good);
+}
+
+.ux-status.is-prototype {
+  background: var(--vr-medium-bg);
+  color: var(--vr-medium);
+}
+
+.ux-status.is-planned {
+  background: var(--vr-failed-bg);
+  color: var(--vr-failed);
+}
+
+/* Six months on one line. */
+.ux-time {
+  margin: 0 0 26px;
+}
+
+.ux-time-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px 0;
+}
+
+.ux-time-month {
+  padding: 0 0 4px 8px;
+  border-left: 1px solid var(--vr-line);
+  color: var(--vr-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.ux-time-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 15.5px;
+  line-height: 1.3;
+}
+
+.ux-time-bar strong {
+  font-weight: 700;
+}
+
+.ux-time-bar span {
+  font-size: 14px;
+  opacity: 0.86;
+}
+
+/* The third month is hatched: it took two to three. */
+.ux-time-bar.is-scout {
+  grid-column: 1 / span 3;
+  background:
+    linear-gradient(90deg, var(--vr-ink) 0 66.6%, transparent 66.6%),
+    repeating-linear-gradient(135deg, var(--vr-ink) 0 6px, #3d342e 6px 12px);
+}
+
+.ux-time-bar.is-vision {
+  grid-column: 1 / -1;
+  background: var(--pg-accent);
+}
+
+.ux-time figcaption {
+  margin-top: 10px;
+  color: var(--vr-muted);
+  font-size: 15px;
+}
+
+.ux-progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ux-progress > div {
+  padding: 16px 18px 18px;
+  border: 1px solid var(--vr-line);
+  border-radius: 12px;
+  background: var(--vr-card);
+}
+
+.ux-progress h3 {
+  margin: 0 0 12px;
+  font-size: inherit;
+  line-height: 1;
+}
+
+.ux-progress .ux-status {
+  margin-left: 0;
+  font-size: 14px;
+}
+
+.ux-progress ul {
+  margin: 0;
+  padding-left: 20px;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 16.5px;
+  line-height: 1.45;
+  list-style: disc;
+}
+
+.ux-progress li + li {
+  margin-top: 6px;
+}
+
+.ux-lessons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 48px;
+}
+
+.ux-lessons p {
+  margin: 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(19px, 1.8vw, 23px);
+  line-height: 1.45;
+}
+
+.ux-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ux-skills li {
+  padding: 6px 13px;
+  border: 1.5px solid var(--vr-ink);
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.ux-still .up-end {
+  justify-content: center;
+}
+
+/* ── A scene whose picture cannot fit on the screen: an ordinary column ── */
+
+.sc.is-loose {
+  padding-top: 56px;
+}
+
+.sc.is-loose .sc-title {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.sc.is-loose .sc-stage {
+  margin-bottom: 14px;
+}
+
+.sc-loose-beat + .sc-loose-beat {
+  margin-top: 22px;
+}
+
+.sc.is-loose .sc-say,
+.sc.is-loose .sc-note {
+  max-width: none;
+  margin-right: 0;
+  margin-left: 0;
+  text-align: left;
+}
+
+.sc.is-loose .ux-actions,
+.sc.is-loose .vt-seg,
+.sc.is-loose .sc-outcome {
+  margin-top: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sc-cap {
+    transform: translateY(8px);
+    transition:
+      opacity 320ms ease,
+      transform 420ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .sc-cap.is-on {
+    transform: none;
+    transition-delay: 90ms;
+  }
+
+  .sc-layer,
+  .wk-half {
+    transition: opacity 420ms ease;
+  }
+
+  .sc-dots button {
+    transition:
+      width 260ms cubic-bezier(0.23, 1, 0.32, 1),
+      background-color 200ms ease;
+  }
+
+  /* One picture giving way to another. */
+  @keyframes sc-swap {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  .sc-swap {
+    animation: sc-swap 380ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  /* The four weeks arrive one after another. */
+  .sc-weeks li {
+    opacity: 0;
+    transition: opacity 280ms ease;
+  }
+
+  .sc-weeks.is-on li {
+    opacity: 1;
+  }
+
+  .sc-weeks.is-on li:nth-child(2) {
+    transition-delay: 160ms;
+  }
+
+  .sc-weeks.is-on li:nth-child(3) {
+    transition-delay: 320ms;
+  }
+
+  .sc-weeks.is-on li:nth-child(4) {
+    transition-delay: 480ms;
+  }
+
+  /* The page arrives: the name first, then the lines under it. */
+  @keyframes ux-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  .ux-head > :not(.vr-back) {
+    animation: ux-rise 520ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+
+  .ux-head > .ux-meta {
+    animation-delay: 70ms;
+  }
+
+  .ux-head > .vr-lede {
+    animation-delay: 130ms;
+  }
+
+  .ux-head > .ux-actions {
+    animation-delay: 190ms;
+  }
+}
+
+@media (max-width: 900px) {
+  .ux-rail {
+    margin: 0 -16px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .ux-progress {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  /* On a narrow screen a picture is as wide as the screen and no taller than
+     it needs to be. The name, the picture and the sentence sit together in
+     the middle, with no gaps between them. */
+  .sc.is-pinned .sc-pin {
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    gap: 14px;
+    padding: 14px 0;
+  }
+
+  .sc.is-pinned .sc-pin:has(.sc-above) {
+    grid-template-rows: auto auto auto auto;
+  }
+
+  .sc.is-pinned .sc-stage {
+    container-type: normal;
+  }
+
+  .sc.is-pinned .sc-frame {
+    width: 100%;
+  }
+
+  /* Stacked, so each half has room for its drawing. */
+  .wk,
+  .sc.is-pinned .sc-frame.wk {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    aspect-ratio: auto;
+  }
+
+  .wk-half {
+    min-height: 124px;
+  }
+
+  .sc-plan {
+    aspect-ratio: auto;
+  }
+
+  /* A little more of the report than a 16:9 strip would show. */
+  .sc-doc {
+    aspect-ratio: 4 / 3;
+  }
+
+  .vp-strip li {
+    padding: 3px 9px 3px 7px;
+    font-size: 12px;
+  }
+
+  .vp-strip li + li {
+    margin-left: 8px;
+  }
+
+  .vp-strip li + li::after {
+    width: 8px;
+  }
+
+  /* Things that sat side by side stack, and take the height they need. */
+  .up-card,
+  .ln-card,
+  .ln-two,
+  .ln-pair {
+    aspect-ratio: auto;
+  }
+
+  .up-card,
+  .ln-pair,
+  .ln-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .ln-card {
+    padding: 16px;
+  }
+
+  .ln-arrow {
+    justify-self: center;
+    rotate: 90deg;
+  }
+
+  .ln-pair .ln-arrow {
+    margin: 2px 0;
+  }
+
+  .ln-step ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 14px;
+  }
+
+  /* Too small to lay a panel over: it goes under the picture instead. */
+  .sc-cards {
+    position: static;
+    width: auto;
+    margin-top: 10px;
+  }
+
+  .sc-card {
+    border: 1px solid var(--vr-line);
+    box-shadow: none;
+  }
+
+  .sc-inset.is-right {
+    width: 42%;
+  }
+
+  .sc-weeks {
+    gap: 4px;
+  }
+
+  .sc-weeks li {
+    padding: 4px 7px 5px;
+    font-size: 12px;
+  }
+
+  .sc-weeks li span {
+    font-size: 11px;
+  }
+
+  .ux-lessons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ux-still {
+    padding-top: 56px;
   }
 }

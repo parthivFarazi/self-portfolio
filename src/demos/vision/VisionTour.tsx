@@ -3,25 +3,26 @@ import detect from './detect.json';
 import { BATCH, FRAME_H, FRAME_W, formatError, segmentById, type Landmark } from './data';
 import { PITCH_LENGTH, PITCH_WIDTH, THRESHOLDS, gradePairs, pitchPath, type Mat3, type Pair } from './geometry';
 import { ReportDoc } from './Report';
-import { Scrolly, type Step } from './Scrolly';
+import { Scene, Status, type Stage } from './Scene';
 import './vision.css';
 
 type Decision = 'accept' | 'redo' | 'limited';
 
-// Steps 1 and 2 use one frame: boxes from the trained detectors, positions from
-// the pipeline's own pitch fit for that frame (graded GOOD).
+// One frame: boxes from the trained detectors, positions from the pipeline's
+// own pitch fit for that frame (graded GOOD).
 const PLAYERS = detect.players;
 const BALL = detect.ball;
 const DETECT_H = detect.H as Mat3;
+const BALL_WIDTH = Math.round(BALL.box[2] - BALL.box[0]);
 
-// Steps 4 and 5 use two frames the pipeline flagged.
-const DRIFTED = segmentById('s2'); // graded MEDIUM, error over the limit
+// Two frames the pipeline flagged.
+export const DRIFTED = segmentById('s2'); // graded MEDIUM, error over the limit
 const COLLAPSED = segmentById('s1'); // graded BAD on coverage alone
-const FIX_LANDMARKS: Landmark[] = DRIFTED.redo ?? [];
+export const FIX_LANDMARKS: Landmark[] = DRIFTED.redo ?? [];
 const ERROR_LIMIT = THRESHOLDS.good.error;
 
-// Step 3 draws example passes between real positions from the frame. The
-// passes themselves are illustrations: the event engine was designed, not built.
+// The example passes are drawn between real positions from the frame. The
+// passes themselves are illustrations: this stage was designed, not built.
 const PASSER = PLAYERS[3];
 const RECEIVER = PLAYERS[19];
 const UNSURE_FROM = PLAYERS[9];
@@ -34,14 +35,285 @@ const PASS_GAIN = dist(PASSER, GOAL) - dist(RECEIVER, GOAL);
 const UNSURE_GAP = dist(UNSURE_A, UNSURE_B);
 const UNSURE_TARGET = { X: (UNSURE_A.X + UNSURE_B.X) / 2, Y: (UNSURE_A.Y + UNSURE_B.Y) / 2 };
 
-const REVIEW_STEP = 'review';
+const share = (count: number) => Math.round((count / BATCH.total) * 100);
+const on = (shown: boolean) => (shown ? 'sc-layer is-on' : 'sc-layer');
 
-export function VisionTour() {
+export const playerBoxes = PLAYERS.map((p, k) => (
+  <rect key={k} className="vt-box" x={p.box[0]} y={p.box[1]} width={p.box[2] - p.box[0]} height={p.box[3] - p.box[1]} />
+));
+const ballRing = (
+  <circle className="vt-ballring" cx={(BALL.box[0] + BALL.box[2]) / 2} cy={(BALL.box[1] + BALL.box[3]) / 2} r={26} />
+);
+
+// The flow Vision was designed around, from the video going in to the report
+// coming out, and how far each stage got.
+const STAGES: Array<{ name: string; stage: Stage }> = [
+  { name: 'Upload', stage: 'planned' },
+  { name: 'Perception pass', stage: 'built' },
+  { name: 'Analyst checks flags', stage: 'prototype' },
+  { name: 'Event pass', stage: 'planned' },
+  { name: 'Analyst checks events', stage: 'planned' },
+  { name: 'Report', stage: 'planned' },
+];
+
+// What the coach was to enter with the video.
+const SETUP = ['Team colours', 'Goalkeeper colours', 'Squad list', 'Shirt numbers', 'Score', 'Pitch type'];
+
+/** Which stage each sentence of the Vision scene belongs to. */
+const AT = [0, 1, 1, 1, 2, 3, 4, 5];
+
+/**
+ * Vision from end to end, as it was designed: the video goes in, the report
+ * comes out. The strip over the picture is the whole flow, and it shows which
+ * stage each sentence is about and whether that stage was built.
+ */
+export function VisionScene() {
+  return (
+    <Scene
+      id="vision"
+      title="Vision, from match video to the coach's report"
+      loose={[0, 1, 2, 3, 4, 5, 6, 7]}
+      above={(beat) => {
+        const at = AT[beat];
+        return (
+          <div className="vp">
+            <ol className="vp-strip" aria-label="The stages of Vision">
+              {STAGES.map((s, k) => (
+                <li key={s.name} className={`is-${s.stage}${k === at ? ' is-on' : k < at ? ' is-done' : ''}`}>
+                  {s.name}
+                </li>
+              ))}
+            </ol>
+            <Status stage={STAGES[at].stage} />
+          </div>
+        );
+      }}
+      beats={[
+        {
+          text: <>A coach uploads the match video and enters the basics: team colours, the squad list and the pitch type.</>,
+        },
+        { text: <>The perception pass finds every player and the ball. Nobody marks them by hand.</> },
+        { text: <>It fits the pitch to the painted lines, so each player becomes a position in metres.</> },
+        {
+          text: <>Then it grades its own fit, so a bad one never reaches the numbers.</>,
+          note: (
+            <>
+              This frame: {detect.pointsUsed} pitch markings matched, {formatError(detect.error)} error.
+            </>
+          ),
+        },
+        {
+          text: <>An analyst looks only at what it flagged, such as this frame, where the lines have drifted off the paint.</>,
+        },
+        {
+          text: <>The event pass reads a pass from positions over time: who had the ball, where it went and how far.</>,
+          note: (
+            <>
+              An example pass, drawn between real positions from the frame: {PASS_LENGTH.toFixed(1)} m long, and{' '}
+              {PASS_GAIN.toFixed(1)} m closer to goal.
+            </>
+          ),
+        },
+        {
+          text: (
+            <>
+              Where two players stand {UNSURE_GAP.toFixed(1)} m apart under the ball, it would not guess who received
+              it. An analyst checks that event.
+            </>
+          ),
+        },
+        {
+          text: <>The coach receives a report in place of the hand tagging: the team as a whole, then each player.</>,
+          note: <>Its layout follows how clubs review a match. The numbers are an example.</>,
+        },
+      ]}
+    >
+      {(beat) =>
+        beat === 0 ? (
+          <div className="sc-frame sc-swap up-card" key="upload">
+            <div className="up-file">
+              <span className="up-film" aria-hidden="true" />
+              <strong>Match video</strong>
+              <span>from the team&apos;s own camera</span>
+            </div>
+            <ul className="up-fields">
+              {SETUP.map((field) => (
+                <li key={field}>{field}</li>
+              ))}
+            </ul>
+          </div>
+        ) : beat <= 3 ? (
+          <div className="sc-frame sc-swap" key="frame">
+            <Frame img={detect.img} alt="A match frame with the players, the ball and the pitch lines Vision found drawn on it">
+              <g className={on(beat >= 2)}>
+                <FitLines H={DETECT_H} tone="machine" />
+              </g>
+              {playerBoxes}
+              {ballRing}
+            </Frame>
+            <div className={`sc-inset is-right ${on(beat === 2)}`}>
+              <PitchMap small label="Top-down pitch with a dot for each player found in the frame" />
+              <span>The same moment, from above</span>
+            </div>
+            <span className={`sc-badge is-good ${on(beat === 3)}`}>Fit graded {detect.status.toLowerCase()}</span>
+          </div>
+        ) : beat === 4 ? (
+          <div className="sc-frame sc-swap" key="held">
+            <Frame img={DRIFTED.img} alt="A frame where the fitted pitch lines have drifted off the painted lines">
+              <FitLines H={DRIFTED.H} tone="machine" />
+            </Frame>
+            <span className="sc-badge is-held">Held for a person</span>
+          </div>
+        ) : beat <= 6 ? (
+          <div className="sc-frame sc-swap" key="map">
+            <div className="vt-mapstage">
+              <PitchMap label="Top-down pitch with the players found in the frame and an example pass">
+                <g className={on(beat === 5)}>
+                  <line className="vt-pass" x1={PASSER.X} y1={PASSER.Y} x2={RECEIVER.X} y2={RECEIVER.Y} markerEnd="url(#vt-arrow)" />
+                  <circle className="vt-halo" cx={PASSER.X} cy={PASSER.Y} r={2.6} />
+                  <circle className="vt-halo" cx={RECEIVER.X} cy={RECEIVER.Y} r={2.6} />
+                </g>
+                <g className={on(beat === 6)}>
+                  <line
+                    className="vt-pass vt-pass-unsure"
+                    x1={UNSURE_FROM.X}
+                    y1={UNSURE_FROM.Y}
+                    x2={UNSURE_TARGET.X}
+                    y2={UNSURE_TARGET.Y - 3.4}
+                    markerEnd="url(#vt-arrow-unsure)"
+                  />
+                  <circle className="vt-halo" cx={UNSURE_FROM.X} cy={UNSURE_FROM.Y} r={2.6} />
+                  <circle className="vt-halo vt-halo-unsure" cx={UNSURE_A.X} cy={UNSURE_A.Y} r={2.6} />
+                  <circle className="vt-halo vt-halo-unsure" cx={UNSURE_B.X} cy={UNSURE_B.Y} r={2.6} />
+                </g>
+              </PitchMap>
+            </div>
+          </div>
+        ) : (
+          <div className="sc-frame sc-swap sc-doc" key="report">
+            <ReportDoc view="team" />
+          </div>
+        )
+      }
+    </Scene>
+  );
+}
+
+/** Hard part one: the ball. */
+export function BallScene() {
+  return (
+    <Scene
+      id="ball"
+      title="The ball took a month"
+      beats={[
+        {
+          text: (
+            <>
+              The ball is about {BALL_WIDTH} pixels wide. The first model, trained to find players and ball together,
+              never found it.
+            </>
+          ),
+        },
+        {
+          text: (
+            <>
+              I was stuck for about a month, copying approaches other people had published. None of them found the ball
+              in our footage.
+            </>
+          ),
+        },
+        {
+          text: <>What worked was a second model, trained only on the ball, at twice the resolution.</>,
+          note: <>Ball detection reached an mAP50 of 0.42 across 24 clips and 480 frames.</>,
+        },
+      ]}
+    >
+      {(beat) => (
+        <div className="sc-frame">
+          <Frame img={detect.img} alt="The match frame with a ring around the ball, found by a second model">
+            {playerBoxes}
+            <g className={on(beat >= 2)}>{ballRing}</g>
+          </Frame>
+          <figure className="sc-inset is-left">
+            <img src={detect.ballImg} alt="Close-up of the ball" width={192} height={144} />
+            <figcaption>The ball, enlarged</figcaption>
+          </figure>
+          <ol className={`sc-weeks ${on(beat === 1)}`} aria-hidden="true">
+            {[1, 2, 3, 4].map((week) => (
+              <li key={week}>
+                Week {week} <span>no ball</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </Scene>
+  );
+}
+
+/** Hard part two: knowing when a pitch fit can be trusted. */
+export function TrustScene() {
+  return (
+    <Scene
+      id="trust"
+      title="A fit can be wrong while its error looks fine"
+      loose={[1, 2]}
+      beats={[
+        {
+          text: (
+            <>
+              Every position depends on the pitch fit. Here the error is inside the limit, yet the pitch has collapsed
+              into the middle of the picture.
+            </>
+          ),
+        },
+        { text: <>So every fit gets three checks before any number from it is used. The third one catches this.</> },
+        {
+          text: (
+            <>
+              Across {BATCH.total.toLocaleString('en-US')} frames, {share(BATCH.good)}% were cleared for exact stats and{' '}
+              {share(BATCH.bad + BATCH.failed)}% were held back for a person.
+            </>
+          ),
+          note: <>The average error across them was 1.4 m on the pitch.</>,
+        },
+      ]}
+    >
+      {(beat) => (
+        <div className="sc-frame">
+          <Frame img={COLLAPSED.img} alt="A frame where the fitted pitch has collapsed into the middle of the picture">
+            <FitLines H={COLLAPSED.H} tone="machine" />
+            {COLLAPSED.keypoints.map((p) => (
+              <circle key={p.name} className="vr-dot" cx={p.x} cy={p.y} r={9} />
+            ))}
+          </Frame>
+          <div className="sc-cards">
+          <div className={`sc-card ${on(beat === 1)}`}>
+            <ul className="vt-checks">
+              <CheckRow ok title="Enough markings matched" detail={`${COLLAPSED.pointsUsed} found, ${THRESHOLDS.good.points} needed`} />
+              <CheckRow ok title="Error inside the limit" detail={`${formatError(COLLAPSED.error)}, limit ${ERROR_LIMIT.toFixed(1)} m`} />
+              <CheckRow
+                ok={false}
+                title="Markings spread across the frame"
+                detail={`${COLLAPSED.spread.toFixed(2)} out of 1, ${THRESHOLDS.good.spread.toFixed(2)} needed`}
+              />
+            </ul>
+          </div>
+          <div className={`sc-card ${on(beat === 2)}`}>
+            <BatchBar />
+          </div>
+          </div>
+        </div>
+      )}
+    </Scene>
+  );
+}
+
+/** Hard part three: what happens to a frame the checks hold back. This one can be operated. */
+export function ReviewScene() {
   const [decision, setDecision] = useState<Decision | null>(null);
   const [placed, setPlaced] = useState(0);
-  const [reportView, setReportView] = useState<'team' | 'players'>('team');
   const timers = useRef<number[]>([]);
-  const shownRedo = useRef(false);
 
   const clearTimers = () => {
     timers.current.forEach((t) => window.clearTimeout(t));
@@ -65,228 +337,58 @@ export function VisionTour() {
       });
     }
   };
+  const start = useRef(decide);
+  start.current = decide;
+
+  // The first time this scene fills the screen, Redo plays by itself.
+  useEffect(() => {
+    const box = document.querySelector('#review .sc-stage');
+    if (!box) return;
+    const watch = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        watch.disconnect();
+        start.current('redo');
+      },
+      { threshold: 0.9 },
+    );
+    watch.observe(box);
+    return () => watch.disconnect();
+  }, []);
 
   const redoDone = decision === 'redo' && placed >= FIX_LANDMARKS.length;
+  const outcome =
+    decision === 'accept'
+      ? { tone: 'is-approx', text: 'Accept: the coach receives approximate zones, and nothing from this frame in exact metres.' }
+      : decision === 'limited'
+        ? { tone: 'is-limited', text: 'Mark limited: the fit is thrown away. The coach receives the clip, with no positions.' }
+        : redoDone
+          ? {
+              tone: 'is-exact',
+              text: `Redo: six hand-placed points refit the pitch. The error falls from ${formatError(DRIFTED.error)} to ${formatError(redoFit?.error ?? null)}, and the coach receives exact stats.`,
+            }
+          : { tone: '', text: `Redo: marking six points by hand. ${placed} of ${FIX_LANDMARKS.length} placed.` };
 
-  const boxes = PLAYERS.map((p, k) => (
-    <rect key={k} className="vt-box" x={p.box[0]} y={p.box[1]} width={p.box[2] - p.box[0]} height={p.box[3] - p.box[1]} />
-  ));
-
-  const eventsNote = (
-    <p className="vr-note">
-      This stage was designed and not built. The rules are written, the positions on the map are real, and the passes
-      are examples drawn to show the rules.
-    </p>
-  );
-
-  const steps: Step[] = [
-    {
-      id: 'detect',
-      hold: 'frame',
-      stage: (
-        <Frame img={detect.img} alt="A match frame with a box around every player Vision found">
-          {boxes}
-        </Frame>
-      ),
-      side: (
+  return (
+    <Scene
+      id="review"
+      title={
         <>
-          <h3>It finds the players</h3>
-          <p>
-            Each yellow box is a person Vision found in this frame. There are {PLAYERS.length}, and nobody marked them
-            by hand.
-          </p>
-          <p>
-            The ball is harder. It is a few pixels wide, and the first model, trained to find players and ball
-            together, never found it.
-          </p>
+          When it is unsure, a person decides <Status stage="prototype" />
         </>
-      ),
-    },
-    {
-      id: 'ball',
-      hold: 'frame',
-      stage: (
-        <Frame img={detect.img} alt="The same frame with a ring around the ball, found by a second model">
-          {boxes}
-          <circle className="vt-ballring" cx={(BALL.box[0] + BALL.box[2]) / 2} cy={(BALL.box[1] + BALL.box[3]) / 2} r={26} />
-        </Frame>
-      ),
-      side: (
-        <>
-          <h3>The ball needed its own model</h3>
-          <p>
-            A second model, trained only on the ball at twice the resolution, finds it. Two small models with one job
-            each did what one model could not.
-          </p>
-          <figure className="vt-inset">
-            <img src={detect.ballImg} alt="Close-up of the ball as found by the second model" width={192} height={144} />
-            <figcaption>The ball, enlarged. It is about 13 pixels wide in the frame.</figcaption>
-          </figure>
-        </>
-      ),
-    },
-    {
-      id: 'locate',
-      hold: 'frame',
-      stage: (
-        <Frame img={detect.img} alt="The same frame with the pitch lines Vision fitted and a dot at each player's feet">
-          <FitLines H={DETECT_H} tone="machine" />
-          {PLAYERS.map((p, k) => (
-            <circle key={k} className="vt-foot" cx={(p.box[0] + p.box[2]) / 2} cy={p.box[3]} r={8} />
-          ))}
-        </Frame>
-      ),
-      side: (
-        <>
-          <h3>It places them on the pitch</h3>
-          <p>
-            A box in a video is not a position. Vision finds the painted lines, fits the pitch to them, and turns each
-            player into a spot measured in metres.
-          </p>
-          <PitchMap small label="Top-down pitch with a dot for each player found in the frame" />
-          <p>The yellow lines are its fit for this frame. The map is the same moment seen from above.</p>
-        </>
-      ),
-    },
-    {
-      id: 'events',
-      hold: 'map',
-      stage: (
-        <div className="vt-mapstage">
-          <PitchMap label="Top-down pitch with the players found in the frame and an example pass">
-            <line className="vt-pass" x1={PASSER.X} y1={PASSER.Y} x2={RECEIVER.X} y2={RECEIVER.Y} markerEnd="url(#vt-arrow)" />
-            <circle className="vt-halo" cx={PASSER.X} cy={PASSER.Y} r={2.6} />
-            <circle className="vt-halo" cx={RECEIVER.X} cy={RECEIVER.Y} r={2.6} />
-          </PitchMap>
-        </div>
-      ),
-      side: (
-        <>
-          <h3>Positions become events</h3>
-          <p>
-            Once the players and the ball have positions over time, a pass is geometry: who had the ball, where it
-            went and how far.
-          </p>
-          <div className="vt-result is-exact">
-            <ul className="vt-tags">
-              <li>Pass</li>
-              <li>Forward</li>
-              <li>Progressive</li>
-              <li>{PASS_LENGTH.toFixed(1)} m</li>
-            </ul>
-            <p>
-              It moves the ball {PASS_GAIN.toFixed(1)} m closer to goal, past the 7 m the rules ask for in the
-              attacking half. One passer and one receiver, so it is published without review.
-            </p>
-          </div>
-          {eventsNote}
-        </>
-      ),
-    },
-    {
-      id: 'unsure',
-      hold: 'map',
-      stage: (
-        <div className="vt-mapstage">
-          <PitchMap label="Top-down pitch with an example pass that lands between two players">
-            <line
-              className="vt-pass vt-pass-unsure"
-              x1={UNSURE_FROM.X}
-              y1={UNSURE_FROM.Y}
-              x2={UNSURE_TARGET.X}
-              y2={UNSURE_TARGET.Y - 3.4}
-              markerEnd="url(#vt-arrow-unsure)"
-            />
-            <circle className="vt-halo" cx={UNSURE_FROM.X} cy={UNSURE_FROM.Y} r={2.6} />
-            <circle className="vt-halo vt-halo-unsure" cx={UNSURE_A.X} cy={UNSURE_A.Y} r={2.6} />
-            <circle className="vt-halo vt-halo-unsure" cx={UNSURE_B.X} cy={UNSURE_B.Y} r={2.6} />
-          </PitchMap>
-        </div>
-      ),
-      side: (
-        <>
-          <h3>When it is unsure, it does not guess</h3>
-          <div className="vt-result is-held">
-            <ul className="vt-tags">
-              <li>Pass</li>
-              <li>Receiver unclear</li>
-            </ul>
-            <p>
-              Two players stand {UNSURE_GAP.toFixed(1)} m apart where the ball lands. Vision does not guess which one
-              received it. The event goes to an analyst.
-            </p>
-          </div>
-        </>
-      ),
-    },
-    {
-      id: 'check',
-      stage: (
-        <Frame img={DRIFTED.img} alt="A frame where the fitted pitch lines have drifted off the painted lines">
-          <FitLines H={DRIFTED.H} tone="machine" />
-        </Frame>
-      ),
-      side: (
-        <>
-          <h3>It checks whether to trust itself</h3>
-          <p>Every number depends on the pitch fit being right, so Vision grades each fit before using it.</p>
-          <ErrorMeter value={DRIFTED.error} />
-          <p>
-            The lines have drifted off the paint. Vision measured its own error at {formatError(DRIFTED.error)}, over
-            its {ERROR_LIMIT.toFixed(1)} m limit, and held the frame back.
-          </p>
-        </>
-      ),
-    },
-    {
-      id: 'spread',
-      stage: (
-        <Frame img={COLLAPSED.img} alt="A frame where the fitted pitch has collapsed into the middle of the picture">
-          <FitLines H={COLLAPSED.H} tone="machine" />
-          {COLLAPSED.keypoints.map((p) => (
-            <circle key={p.name} className="vr-dot" cx={p.x} cy={p.y} r={9} />
-          ))}
-        </Frame>
-      ),
-      side: (
-        <>
-          <h3>A low error is not enough</h3>
-          <ul className="vt-checks">
-            <CheckRow ok title="Enough markings matched" detail={`${COLLAPSED.pointsUsed} found, ${THRESHOLDS.good.points} needed`} />
-            <CheckRow ok title="Error inside the limit" detail={`${formatError(COLLAPSED.error)}, limit ${ERROR_LIMIT.toFixed(1)} m`} />
-            <CheckRow
-              ok={false}
-              title="Markings spread across the frame"
-              detail={`${COLLAPSED.spread.toFixed(2)} out of 1, ${THRESHOLDS.good.spread.toFixed(2)} needed`}
-            />
-          </ul>
-          <p>
-            The error looks fine, yet the pitch has collapsed into the middle. The matched markings are bunched in one
-            patch, and a third check catches that.
-          </p>
-        </>
-      ),
-    },
-    {
-      id: REVIEW_STEP,
-      stage: (
-        <Frame img={DRIFTED.img} alt="The held frame, showing the result of the chosen decision">
-          {decision === 'limited' ? null : decision === 'redo' ? (
+      }
+      beats={[
+        {
+          text: (
             <>
-              <FitLines H={placed >= 4 ? redoFit?.H ?? null : DRIFTED.H} tone={placed >= 4 ? 'analyst' : 'machine'} />
-              {FIX_LANDMARKS.slice(0, placed).map((l) => (
-                <circle key={l.name} className="vr-dot vr-dot-analyst" cx={l.x} cy={l.y} r={9} />
-              ))}
+              Here the lines have drifted off the paint. Vision measured its own error at {formatError(DRIFTED.error)},
+              over its {ERROR_LIMIT.toFixed(1)} m limit, and held the frame for an analyst. Try the three choices.
             </>
-          ) : (
-            <FitLines H={DRIFTED.H} tone="machine" />
-          )}
-        </Frame>
-      ),
-      side: (
+          ),
+        },
+      ]}
+      controls={() => (
         <>
-          <h3>A person makes the call</h3>
-          <p>A held frame goes to an analyst, who has three choices. Redo plays first, and you can try the other two.</p>
           <Segmented
             label="Analyst decision"
             value={decision ?? ''}
@@ -297,87 +399,118 @@ export function VisionTour() {
             ]}
             onChange={(v) => decide(v as Decision)}
           />
-          {decision === 'accept' ? (
-            <div className="vt-result is-approx">
-              <strong>The coach receives approximate zones</strong>
-              <p>
-                The fit stays {formatError(DRIFTED.error)} off, so nothing from this frame is reported in exact
-                metres.
-              </p>
-            </div>
-          ) : null}
-          {decision === 'redo' || decision == null ? (
-            <div className={`vt-result${redoDone ? ' is-exact' : ''}`}>
-              <strong>{redoDone ? 'The coach receives exact stats' : 'Marking six points by hand'}</strong>
-              <p>
-                {redoDone
-                  ? `Six hand-placed points refit the pitch. The error falls from ${formatError(DRIFTED.error)} to ${formatError(redoFit?.error ?? null)}, and the lines sit on the paint again.`
-                  : `${placed} of ${FIX_LANDMARKS.length} placed.`}
-              </p>
-            </div>
-          ) : null}
-          {decision === 'limited' ? (
-            <div className="vt-result is-limited">
-              <strong>The coach receives clips only</strong>
-              <p>The fit is thrown away. The moment can still be watched, with no positions attached.</p>
-            </div>
-          ) : null}
-          <BatchBar />
-          <p className="vr-note">
-            The detections, pitch fits and grades are real output from the models and the pipeline. The review step is
-            a prototype of the planned analyst workflow.
+          <p className={`sc-outcome ${outcome.tone}`} aria-live="polite">
+            {outcome.text}
           </p>
         </>
-      ),
-    },
-    {
-      id: 'report',
-      stage: <ReportDoc view={reportView} />,
-      side: (
-        <>
-          <h3>The coach gets a report</h3>
-          <p>This is what replaces the tagging: how the team did as a whole, and who did well in each position.</p>
-          <Segmented
-            label="Report section"
-            value={reportView}
-            options={[
-              { value: 'team', label: 'Team' },
-              { value: 'players', label: 'Players' },
-            ]}
-            onChange={(v) => setReportView(v as 'team' | 'players')}
-          />
-          <p>
-            Every number would link to its clips and carry the grade from the check step, so staff know which figures
-            are exact.
-          </p>
-          <p className="vr-note">
-            The report was planned and not built. Its layout follows how clubs review a match, at team, unit and
-            individual level, using the events Vision was designed to mark. The numbers are an example.
-          </p>
-        </>
-      ),
-    },
-  ];
-
-  // The first time the review step is reached, Redo plays by itself.
-  const onStep = (index: number) => {
-    if (steps[index]?.id !== REVIEW_STEP || shownRedo.current) return;
-    shownRedo.current = true;
-    decide('redo');
-  };
-
-  return (
-    <>
-      <p className="up-premise">
-        After a match, a video analyst watches all 90 minutes and marks every event by hand. Vision was built to do the
-        marking and write the report.
-      </p>
-      <Scrolly steps={steps} onStep={onStep} />
-    </>
+      )}
+    >
+      {() => (
+        <div className="sc-frame">
+          <Frame img={DRIFTED.img} alt="A held frame, showing the result of the chosen decision">
+            {decision === 'limited' ? null : decision === 'redo' ? (
+              <>
+                <FitLines H={placed >= 4 ? redoFit?.H ?? null : DRIFTED.H} tone={placed >= 4 ? 'analyst' : 'machine'} />
+                {FIX_LANDMARKS.slice(0, placed).map((l) => (
+                  <circle key={l.name} className="vr-dot vr-dot-analyst" cx={l.x} cy={l.y} r={9} />
+                ))}
+              </>
+            ) : (
+              <FitLines H={DRIFTED.H} tone="machine" />
+            )}
+          </Frame>
+        </div>
+      )}
+    </Scene>
   );
 }
 
-function Frame({ img, alt, children }: { img: string; alt: string; children?: ReactNode }) {
+/** Where it was heading: one dataset of our own behind both tools. */
+export function HeadingScene() {
+  return (
+    <Scene
+      id="heading"
+      tall
+      title={
+        <>
+          Where it was heading <Status stage="planned" />
+        </>
+      }
+      beats={[
+        {
+          text: (
+            <>
+              ScoutPro ran on stats bought from Wyscout. Vision ran on the team&apos;s own video. Nothing passed between
+              them.
+            </>
+          ),
+        },
+        {
+          text: (
+            <>
+              Our goal was to collect the data in house. Every match Vision processed would add to a dataset UPDT
+              owned, so ScoutPro would no longer depend on Wyscout.
+            </>
+          ),
+        },
+      ]}
+    >
+      {(beat) => (
+        <div className="sc-frame sc-plan">
+          <PlanDiagram joined={beat >= 1} />
+        </div>
+      )}
+    </Scene>
+  );
+}
+
+/** The two tools and where their data came from. In the plan, one dataset of UPDT's own sits between them. */
+function PlanDiagram({ joined }: { joined: boolean }) {
+  return (
+    <div className="pl-stage">
+      <div className="pl-lane">
+        <span className="pl-when">Before the match</span>
+        <div className="pl-flow">
+          <span className={`pl-box${joined ? ' is-faded' : ''}`}>
+            <strong>Wyscout export</strong>
+            <span>Stats bought from a provider</span>
+          </span>
+          <span className="pl-arrow" aria-hidden="true" />
+          <span className="pl-box is-product">
+            <strong>ScoutPro</strong>
+            <span>Opponent prep and recruiting</span>
+          </span>
+        </div>
+      </div>
+
+      <div className={`pl-link${joined ? ' is-on' : ''}`}>
+        <span className="pl-link-line" aria-hidden="true" />
+        <span className="pl-box is-dataset">
+          <strong>UPDT&apos;s own dataset</strong>
+          <span>Every match adds its events</span>
+        </span>
+        <span className="pl-link-line" aria-hidden="true" />
+      </div>
+
+      <div className="pl-lane">
+        <span className="pl-when">After the match</span>
+        <div className="pl-flow">
+          <span className="pl-box">
+            <strong>Match video</strong>
+            <span>From the team&apos;s own camera</span>
+          </span>
+          <span className="pl-arrow" aria-hidden="true" />
+          <span className="pl-box is-product">
+            <strong>Vision</strong>
+            <span>Events and a post-match report</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function Frame({ img, alt, children }: { img: string; alt: string; children?: ReactNode }) {
   return (
     <div className="vr-frame">
       <img src={img} alt={alt} width={1280} height={720} />
@@ -399,8 +532,8 @@ function FitLines({ H, tone }: { H: Mat3 | null; tone: 'machine' | 'analyst' }) 
   );
 }
 
-/** Top-down pitch with the players and ball from the detection frame. */
-function PitchMap({ small = false, label, children }: { small?: boolean; label: string; children?: ReactNode }) {
+/** A football pitch seen from above, in metres. Whatever is passed in is drawn on it. */
+export function Pitch({ small = false, label, children }: { small?: boolean; label: string; children?: ReactNode }) {
   return (
     <svg
       className={`vt-map${small ? ' is-small' : ''}`}
@@ -426,11 +559,20 @@ function PitchMap({ small = false, label, children }: { small?: boolean; label: 
         <rect x={114.5} y={25.84} width={5.5} height={18.32} />
       </g>
       {children}
+    </svg>
+  );
+}
+
+/** The pitch with the players and ball from the detection frame. */
+function PitchMap({ small = false, label, children }: { small?: boolean; label: string; children?: ReactNode }) {
+  return (
+    <Pitch small={small} label={label}>
+      {children}
       {PLAYERS.map((p, k) => (
         <circle key={k} className="vt-player" cx={p.X} cy={p.Y} r={small ? 1.7 : 1.25} />
       ))}
       <circle className="vt-ball" cx={BALL.X} cy={BALL.Y} r={small ? 1.3 : 0.95} />
-    </svg>
+    </Pitch>
   );
 }
 
@@ -462,44 +604,6 @@ export function Segmented({
   );
 }
 
-export function Actions({ children, onBack }: { children: ReactNode; onBack?: () => void }) {
-  return (
-    <div className="vt-actions">
-      {children}
-      {onBack ? (
-        <button type="button" className="vt-back" onClick={onBack}>
-          Back
-        </button>
-      ) : null}
-    </div>
-  );
-}
-
-/** A 0 to 3 m scale with the 1.5 m limit marked, so the error reads at a glance. */
-function ErrorMeter({ value }: { value: number | null }) {
-  const max = ERROR_LIMIT * 2;
-  const shown = value == null ? null : Math.min(value, max);
-  const over = value != null && value > ERROR_LIMIT;
-  return (
-    <div className={`vt-meter${over ? ' is-over' : ' is-under'}`}>
-      <div className="vt-meter-head">
-        <span>Position error</span>
-        <strong>{formatError(value)}</strong>
-      </div>
-      <div className="vt-meter-track" aria-hidden="true">
-        <span className="vt-meter-safe" />
-        <span className="vt-meter-limit" />
-        {shown != null ? <span className="vt-meter-marker" style={{ left: `${(shown / max) * 100}%` }} /> : null}
-      </div>
-      <div className="vt-meter-scale" aria-hidden="true">
-        <span>0 m</span>
-        <span>limit {ERROR_LIMIT.toFixed(1)} m</span>
-        <span>{max.toFixed(0)} m</span>
-      </div>
-    </div>
-  );
-}
-
 function CheckRow({ ok, title, detail }: { ok: boolean; title: string; detail: string }) {
   return (
     <li className={ok ? 'is-ok' : 'is-fail'}>
@@ -516,7 +620,7 @@ function CheckRow({ ok, title, detail }: { ok: boolean; title: string; detail: s
   );
 }
 
-function BatchBar() {
+export function BatchBar() {
   const held = BATCH.bad + BATCH.failed;
   const rows = [
     { key: 'exact', count: BATCH.good, label: 'Cleared for exact stats' },
