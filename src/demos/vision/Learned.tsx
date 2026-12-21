@@ -36,7 +36,6 @@ export function LearnedScene() {
   return (
     <Scene
       id="learned-scene"
-      tall
       loose={[0, 1, 2, 3, 4, 5, 6]}
       title="What I learned"
       above={(beat) => (

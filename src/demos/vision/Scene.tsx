@@ -62,6 +62,8 @@ export function Scene({
   const [mode, setMode] = useState<Mode>('measuring');
   // A picture a little too tall for the screen is shown slightly smaller, so it can still be held.
   const [fit, setFit] = useState(1);
+  // The height of the tallest picture, so the others are given the same room and nothing jumps.
+  const [hold, setHold] = useState(0);
   const box = useRef<HTMLElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -79,12 +81,20 @@ export function Scene({
     if (pictures.length === 0) return;
     const tallest = Math.max(...pictures.map((p) => p.offsetHeight));
     const widest = Math.max(...pictures.map((p) => p.offsetWidth));
-    const scale = Math.min(1, area.clientHeight / tallest, area.clientWidth / widest);
-    const fits =
-      !(tall && window.innerWidth < 700) &&
-      area.clientHeight >= 150 &&
-      scale >= 0.6 &&
-      frame.scrollHeight <= frame.clientHeight + 1;
+    // The room left for the picture once the name, the sentences and the dots have theirs.
+    const style = getComputedStyle(frame);
+    const rows = Array.from(frame.children) as HTMLElement[];
+    const taken =
+      parseFloat(style.paddingTop) +
+      parseFloat(style.paddingBottom) +
+      (parseFloat(style.rowGap) || 0) * (rows.length - 1) +
+      rows.filter((row) => row !== area).reduce((sum, row) => sum + row.offsetHeight, 0);
+    const room = frame.clientHeight - taken;
+    const narrow = window.innerWidth < 700;
+    const scale = Math.min(1, room / tallest, area.clientWidth / widest);
+    // On a phone a picture is already as wide as the screen, so it may only shrink a little.
+    const fits = !(tall && narrow) && room >= 150 && scale >= (narrow ? 0.74 : 0.6);
+    setHold(fits ? Math.ceil(tallest * scale) : 0);
     setFit(fits ? scale : 1);
     setMode(fits ? 'pinned' : 'loose');
   }, [mode, tall]);
@@ -156,7 +166,11 @@ export function Scene({
       <div ref={pin} className="sc-pin">
         <h2 className="sc-title">{title}</h2>
         {above ? <div className="sc-above">{above(beat)}</div> : null}
-        <div ref={stage} className="sc-stage" style={{ ['--fit' as string]: fit }}>
+        <div
+          ref={stage}
+          className="sc-stage"
+          style={{ ['--fit' as string]: fit, ['--hold' as string]: mode === 'measuring' ? '0px' : `${hold}px` }}
+        >
           {children(beat)}
           {mode === 'measuring' ? (
             <div className="sc-measure" aria-hidden="true">

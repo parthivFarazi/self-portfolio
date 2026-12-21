@@ -2525,6 +2525,8 @@ a.vr-btn {
   position: sticky;
   top: var(--ux-rail);
   display: grid;
+  /* One column, never wider than the screen, whatever is inside it. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 18px;
   height: calc(100svh - var(--ux-rail));
@@ -2549,6 +2551,7 @@ a.vr-btn {
 .sc.is-pinned .sc-stage {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-height: 0;
   place-items: center;
   container-type: size;
@@ -2567,6 +2570,7 @@ a.vr-btn {
   position: absolute;
   inset: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
 }
 
@@ -3762,8 +3766,242 @@ a.vr-btn {
     grid-template-rows: auto auto auto auto;
   }
 
+  /* Every picture in a scene is given the room of the tallest, so the name
+     and the sentence stay where they are from one sentence to the next. */
   .sc.is-pinned .sc-stage {
+    min-height: var(--hold, 0px);
     container-type: normal;
+  }
+
+  .sc-title {
+    font-size: 23px;
+  }
+
+  .sc-say {
+    font-size: 16.5px;
+    line-height: 1.4;
+  }
+
+  .sc-note {
+    margin-top: 4px;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  .sc-words {
+    gap: 8px;
+  }
+
+  /* ── ScoutPro, drawn for a phone: positions and players as rows of chips,
+        then the chosen player's seven ratings ── */
+  .sc-app .sp-nav {
+    display: none;
+  }
+
+  .sc-app .sp-body {
+    padding: 14px 14px 12px;
+  }
+
+  .sc-app .sp-head {
+    margin-bottom: 10px;
+  }
+
+  .sc-app .sp-head .sp-title {
+    font-size: 19px;
+  }
+
+  .sc-app .sp-chips,
+  .sc-app .sp-results tbody {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .sc-app .sp-chips::-webkit-scrollbar,
+  .sc-app .sp-results tbody::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sc-app .sp-chips {
+    margin-bottom: 8px;
+  }
+
+  .sc-app .sp-chips button {
+    flex: none;
+  }
+
+  .sc-app .sp-search {
+    display: block;
+  }
+
+  .sc-app .sp-results {
+    display: block;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .sc-app .sp-results thead,
+  .sc-app .sp-results td:first-child,
+  .sc-app .sp-results td:nth-child(3),
+  .sc-app .sp-results .sp-sub {
+    display: none;
+  }
+
+  .sc-app .sp-results tr {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    background: #151515;
+  }
+
+  .sc-app .sp-results tr.is-selected {
+    border-color: #1eff78;
+    background: #14251b;
+  }
+
+  .sc-app .sp-results th,
+  .sc-app .sp-results td {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 13.5px;
+  }
+
+  .sc-app .sp-preview {
+    margin-top: 10px;
+  }
+
+  .sc-app .sp-preview h4 {
+    margin: 0;
+  }
+
+  .sc-app .sp-radar {
+    width: min(100%, 236px);
+    margin: 0 auto;
+  }
+
+  .sc-app .sp-formula th,
+  .sc-app .sp-formula td {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  /* ── The plan for one dataset, without the small print ── */
+  .sc-plan .pl-stage {
+    padding: 14px;
+  }
+
+  .sc-plan .pl-box {
+    padding: 9px 11px;
+  }
+
+  .sc-plan .pl-box span {
+    display: none;
+  }
+
+  .sc-plan .pl-lane {
+    gap: 6px;
+  }
+
+  /* ── The lessons, each small enough to hold ── */
+  .ln-card {
+    gap: 12px;
+  }
+
+  .ln-chips {
+    gap: 5px;
+  }
+
+  .ln-chips li {
+    padding: 4px 10px;
+    font-size: 12.5px;
+  }
+
+  .ln-pair > * {
+    width: min(100%, 250px);
+    justify-self: center;
+  }
+
+  .ln-pair .ln-arrow {
+    width: 26px;
+  }
+
+  .ln-axis strong {
+    font-size: 26px;
+  }
+
+  .ln-axis span {
+    font-size: 12.5px;
+  }
+
+  .ln-axis li {
+    padding: 0 4px;
+  }
+
+  .ln-small {
+    font-size: 13px;
+  }
+
+  .ln-metrics dt {
+    font-size: 32px;
+  }
+
+  /* The question on top, then what to count beside the number it gives. */
+  .ln-flow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .ln-flow > .ln-arrow {
+    display: none;
+  }
+
+  .ln-flow > .ln-step:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .ln-step {
+    padding: 9px 11px;
+    gap: 4px;
+  }
+
+  .ln-step > strong {
+    font-size: 16px;
+  }
+
+  .ln-step ul {
+    font-size: 12.5px;
+  }
+
+  .ln-step.is-result {
+    align-content: center;
+    min-width: 76px;
+  }
+
+  .ln-step.is-result > strong {
+    font-size: 34px;
+  }
+
+  .ln-card .ux-time-bar {
+    padding: 7px 10px;
+    font-size: 13.5px;
+  }
+
+  .ln-card .ux-time-bar span {
+    font-size: 12.5px;
+  }
+
+  /* Only the half being read is named, to leave the picture more room. */
+  .vp-strip.is-plain li:not(.is-on) {
+    display: none;
   }
 
   .sc.is-pinned .sc-frame {
@@ -3814,8 +4052,7 @@ a.vr-btn {
   }
 
   .up-card,
-  .ln-pair,
-  .ln-flow {
+  .ln-pair {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
@@ -3833,10 +4070,6 @@ a.vr-btn {
     margin: 2px 0;
   }
 
-  .ln-step ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px 14px;
-  }
 
   /* Too small to lay a panel over: it goes under the picture instead. */
   .sc-cards {

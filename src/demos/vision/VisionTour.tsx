@@ -430,7 +430,6 @@ export function HeadingScene() {
   return (
     <Scene
       id="heading"
-      tall
       title={
         <>
           Where it was heading <Status stage="planned" />
