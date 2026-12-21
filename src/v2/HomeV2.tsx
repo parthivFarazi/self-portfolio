@@ -301,7 +301,7 @@ export function HomeV2() {
           <div className="v2-intro">
             <h1>Parthiv Farazi</h1>
             <p>
-              I am a software engineer, graduating from Georgia Tech in December 2026. I co-founded a soccer analytics
+              I am a software engineer and graduated from Georgia Tech in December 2026. I co-founded a soccer analytics
               startup and built its computer vision. I turned my friends&apos; house game into an app that more than 70
               people used. Most of what is below you can open and try.
             </p>
@@ -399,7 +399,7 @@ export function HomeV2() {
                 <div>
                   <dt>School</dt>
                   <dd>
-                    Georgia Tech, computer science, graduating December 2026. My two threads, Georgia Tech's name
+                    Georgia Tech, computer science, graduated December 2026. My two threads, Georgia Tech's name
                     for focus areas, are Intelligence and Modeling &amp; Simulation.
                   </dd>
                 </div>

@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { Ending, NextNav } from '@/v2/PageEnd';
+import { useReveal } from '@/v2/useReveal';
+import { findProject } from '@/work/projects';
 import '../vision/vision.css';
 import './valuations.css';
 
@@ -28,9 +31,13 @@ export function Valuations() {
   const gap = (ratioTied - ratioTotal) * unattributed;
   const bar = (value: number) => `${total > 0 ? (value / total) * 100 : 0}%`;
 
+  useReveal();
+  // On the home page the valuations come just before the quote search.
+  const next = findProject('quote-search');
+
   return (
     <main className="vr-page">
-      <div className="vr-shell va-shell">
+      <div className="vr-shell va-shell" id="top">
         <header className="vr-header">
           <a className="vr-back" href="/">
             <span aria-hidden="true">←</span> Back to portfolio
@@ -133,7 +140,10 @@ export function Valuations() {
             departments: the datasets I built were what the rest of the team&apos;s models ran on.
           </p>
         </section>
+
+        {next ? <NextNav next={{ name: next.name, href: `/work/${next.slug}` }} /> : null}
       </div>
+      <Ending />
     </main>
   );
 }

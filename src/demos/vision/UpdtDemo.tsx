@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { Mark } from '@/v2/board/Emblem';
 import { useRunOnHover } from '@/v2/board/useRunOnHover';
+import { Ending, NextNav } from '@/v2/PageEnd';
+import { useReveal } from '@/v2/useReveal';
+import { PROJECTS } from '@/work/projects';
 import { THEMES } from '@/work/themes';
 import { LearnedScene } from './Learned';
 import { Scene } from './Scene';
@@ -50,6 +53,9 @@ export function UpdtDemo() {
   const parts = useRef<Partial<Record<Part, HTMLElement | null>>>({});
   const bars = useRef<Partial<Record<Part, HTMLElement | null>>>({});
   useRunOnHover();
+  useReveal();
+  // UPDT is first on the home page, so the next project is the first of the rest.
+  const next = PROJECTS[0];
 
   useEffect(() => {
     const place = placeFromPath();
@@ -96,7 +102,7 @@ export function UpdtDemo() {
 
   return (
     <main className="vr-page is-updt" style={{ ['--row-accent' as string]: THEMES.updt.accent } as CSSProperties}>
-      <div className="vr-shell">
+      <div className="vr-shell" id="top">
         <header className="ux-head">
           <a className="vr-back" href="/">
             <span aria-hidden="true">←</span> Back to portfolio
@@ -164,18 +170,11 @@ export function UpdtDemo() {
                 <li key={skill}>{skill}</li>
               ))}
             </ul>
-            <p className="up-end">
-              <a className="vr-btn vr-btn-primary" href="/">
-                Back to portfolio
-              </a>
-              <a className="vr-btn" href="/scoutpro-app/" target="_blank" rel="noopener noreferrer">
-                Open the real ScoutPro app <span aria-hidden="true">↗</span>
-                <span className="vr-sr"> (opens in a new tab)</span>
-              </a>
-            </p>
+            <NextNav next={{ name: next.name, href: `/work/${next.slug}` }} />
           </div>
         </section>
       </div>
+      <Ending />
     </main>
   );
 }

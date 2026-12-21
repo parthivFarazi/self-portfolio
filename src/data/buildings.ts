@@ -112,7 +112,7 @@ export const BUILDINGS: BuildingDef[] = [
     id: 'tech',
     name: 'The Tech Tower',
     shortLabel: 'Tech Tower',
-    subtitle: 'B.S. Computer Science at Georgia Tech, graduating December 2026.',
+    subtitle: 'B.S. Computer Science at Georgia Tech, graduated December 2026.',
     ring: 'mid',
     position: [-30, 0, -30],
     shape: { kind: 'box', width: 4.4, depth: 4.4, height: 14 },

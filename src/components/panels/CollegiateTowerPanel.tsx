@@ -38,7 +38,7 @@ export function CollegiateTowerPanel({ width = 720, height = 860 }: PanelProps) 
           <div style={{ font: '20px/1.5 var(--rw-serif)', textAlign: 'center', color: '#2a1a0e', margin: '0 auto 18px', maxWidth: 460 }}>
             Threads<br/>
             <em style={{ font: '17px var(--rw-serif)', color: '#5a3e20' }}>Intelligence · Modeling &amp; Simulation</em><br/>
-            <span style={{ font: '14px var(--rw-mono)', color: '#7a5a30' }}>Expected · December 2026</span>
+            <span style={{ font: '14px var(--rw-mono)', color: '#7a5a30' }}>Graduated · December 2026</span>
           </div>
 
           <div style={{ borderTop: '1px solid #b89860', borderBottom: '1px solid #b89860', padding: '14px 0', margin: '8px 0 20px' }}>
@@ -59,7 +59,7 @@ export function CollegiateTowerPanel({ width = 720, height = 860 }: PanelProps) 
             <div>
               <div style={{ font: '32px/1 "Caveat", var(--rw-serif)', color: '#2a1a0e' }}>Parthiv Farazi</div>
               <div style={{ font: '11px var(--rw-mono)', letterSpacing: '.16em', textTransform: 'uppercase', color: '#7a5a30', marginTop: 4 }}>
-                Candidate · cs · atl
+                Graduate · cs · atl
               </div>
             </div>
             <WaxSeal/>
