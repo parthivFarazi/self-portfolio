@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { numberOf } from './board';
 
 /**
@@ -20,7 +20,12 @@ function Run({ d, end, dir }: { d: string; end: [number, number]; dir: [number, 
   return (
     <>
       <path className="bd-run" d={d} />
-      <path className="bd-acc" d={`M${wing(1)}L${end[0]} ${end[1]}L${wing(-1)}`} />
+      <path
+        className="bd-acc bd-head"
+        d={`M${wing(1)}L${end[0]} ${end[1]}L${wing(-1)}`}
+        // Which way the head points, for the small push it makes when the run moves.
+        style={{ ['--ax' as string]: (-bx).toFixed(3), ['--ay' as string]: (-by).toFixed(3) } as CSSProperties}
+      />
     </>
   );
 }

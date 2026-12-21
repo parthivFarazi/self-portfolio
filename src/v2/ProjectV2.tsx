@@ -5,6 +5,7 @@ import { V2 } from './content';
 import { VISUALS } from './diagrams';
 import { SignOff } from './SignOff';
 import { useReveal } from './useReveal';
+import { useRunOnHover } from './board/useRunOnHover';
 import './v2.css';
 import './board/board.css';
 
@@ -12,6 +13,7 @@ import './board/board.css';
 export function ProjectV2({ slug }: { slug: string | undefined }) {
   const project = findProject(slug);
   useReveal();
+  useRunOnHover();
 
   if (!project) {
     return (

@@ -924,15 +924,29 @@
   }
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  /* Point at a project and the run in its diagram moves along, once. */
-  .bd-emblem .bd-run {
-    transition: stroke-dashoffset 520ms var(--ease-out);
+@media (prefers-reduced-motion: no-preference) {
+  /* Come onto a project's name or its diagram and the run in the diagram moves
+     along, once, the same way every time. The dashes travel exactly four of
+     their own lengths, so the line ends looking as it began, and the arrowhead
+     pushes forward as they arrive and settles back. The class is set in
+     useRunOnHover. */
+  @keyframes bd-march {
+    to {
+      stroke-dashoffset: -30;
+    }
   }
 
-  .v2-row:hover .bd-run,
-  .v2-list li:hover .bd-run,
-  .bd-crest:hover .bd-run {
-    stroke-dashoffset: -14;
+  @keyframes bd-push {
+    55% {
+      translate: calc(var(--ax, 0) * 2.6px) calc(var(--ay, 0) * 2.6px);
+    }
+  }
+
+  .bd-emblem.is-running .bd-run {
+    animation: bd-march 760ms cubic-bezier(0.45, 0, 0.2, 1);
+  }
+
+  .bd-emblem.is-running .bd-head {
+    animation: bd-push 760ms cubic-bezier(0.45, 0, 0.2, 1);
   }
 }

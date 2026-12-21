@@ -18,6 +18,7 @@ import { Music } from './Music';
 import { Prints } from './Prints';
 import { SignOff } from './SignOff';
 import { useReveal } from './useReveal';
+import { useRunOnHover } from './board/useRunOnHover';
 import './v2.css';
 import './board/board.css';
 
@@ -280,6 +281,7 @@ const MORE: Entry[] = [
 
 export function HomeV2() {
   useReveal();
+  useRunOnHover();
   return (
     <main className="v2 is-board">
       <div className="v2-hero" id="top">
