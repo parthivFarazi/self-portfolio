@@ -1,12 +1,10 @@
 import { useMemo } from 'react';
 import type { PanelProps } from './UPDTPanel';
 
-export function CollegiateTowerPanel({ width = 720, height = 760 }: PanelProps) {
+export function CollegiateTowerPanel({ width = 720, height = 860 }: PanelProps) {
   const courses = [
-    'Data Structures', 'Algorithms', 'Discrete Math', 'Object-Oriented Programming', 'Operating Systems',
-    'Algorithm Design', 'Software Engineering', 'Linear Algebra',
-    'Machine Learning', 'Artificial Intelligence', 'Combinatorics',
-    'Systems & Networks', 'Cognitive Science',
+    'Machine Learning', 'Artificial Intelligence', 'Algorithm Design and Analysis', 'Data Structures',
+    'Software Engineering', 'Operating Systems', 'Linear Algebra',
   ];
   return (
     <div style={{ width, height, position: 'relative', background: 'radial-gradient(ellipse at 50% 40%, rgba(20,15,8,.45), rgba(0,0,0,.7))', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 28 }}>
@@ -39,7 +37,7 @@ export function CollegiateTowerPanel({ width = 720, height = 760 }: PanelProps) 
 
           <div style={{ font: '20px/1.5 var(--rw-serif)', textAlign: 'center', color: '#2a1a0e', margin: '0 auto 18px', maxWidth: 460 }}>
             Threads<br/>
-            <em style={{ font: '17px var(--rw-serif)', color: '#5a3e20' }}>Intelligence · Modelling and Simulation</em><br/>
+            <em style={{ font: '17px var(--rw-serif)', color: '#5a3e20' }}>Intelligence · Modeling &amp; Simulation</em><br/>
             <span style={{ font: '14px var(--rw-mono)', color: '#7a5a30' }}>Expected · December 2026</span>
           </div>
 

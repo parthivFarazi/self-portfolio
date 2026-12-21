@@ -45,7 +45,7 @@ export function LighthousePanel({ width = 760, height = 780 }: PanelProps) {
 
         <div style={{ marginTop: 18, padding: '14px 16px', background: 'rgba(255,255,255,.45)', border: '1px dashed #c8b585', display: 'flex', flexDirection: 'column', gap: 8 }}>
           <ContactLine icon="✉" label="Write to" value="parthivfarazi@icloud.com" href="mailto:parthivfarazi@icloud.com"/>
-          <ContactLine icon="☎" label="Call" value="(+1) 404 · 203 · 5379" href="tel:+14042035379"/>
+          <ContactLine icon="❐" label="Resume" value="Open the PDF" href="/resume.pdf" external/>
           <ContactLine icon="✦" label="GitHub" value="github.com/parthivFarazi" href="https://github.com/parthivFarazi" external/>
           <ContactLine icon="❖" label="LinkedIn" value="Parthiv Farazi" href="https://www.linkedin.com/in/parthiv-farazi-1aba8b223/" external/>
         </div>
@@ -53,41 +53,23 @@ export function LighthousePanel({ width = 760, height = 780 }: PanelProps) {
         <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse at 100% 0%, rgba(120,70,20,.1), transparent 30%), radial-gradient(ellipse at 0% 100%, rgba(120,70,20,.1), transparent 30%)' }}/>
       </div>
 
+      {/* A second note, pinned beside the letter: what I am looking for. */}
       <div style={{
-        position: 'absolute', right: 32, top: 220, width: 250, height: 380,
-        background: '#1a1410',
-        borderRadius: 10,
-        boxShadow: '0 14px 28px rgba(0,0,0,.55), inset 0 0 0 4px #2a2018, inset 0 0 24px rgba(0,0,0,.6)',
+        position: 'absolute', right: 32, top: 236, width: 250,
+        background: 'linear-gradient(180deg, #fbf3da, #f1e6c0)',
+        boxShadow: '0 14px 28px rgba(0,0,0,.55), inset 0 0 40px rgba(120,80,40,.08)',
         transform: 'rotate(3deg)',
-        padding: 12,
+        padding: '26px 24px 28px',
+        color: '#2a1a0e',
       }}>
-        <div style={{
-          position: 'absolute', inset: 12,
-          background: 'radial-gradient(ellipse at 50% 40%, #0a1a14 0%, #050a08 100%)',
-          borderRadius: 4,
-          boxShadow: 'inset 0 0 32px rgba(124,209,122,.18)',
-          overflow: 'hidden',
-          font: '11px/1.5 "JetBrains Mono", monospace',
-          color: '#7cd17a',
-          padding: '12px 14px',
-        }}>
-          <div style={{ position: 'absolute', inset: 0, backgroundImage: 'repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.18) 2px 3px)', pointerEvents: 'none' }}/>
-          <div style={{ color: '#94e2c0' }}>$ contact --who parthiv</div>
-          <div style={{ color: 'rgba(124,209,122,.65)', marginTop: 6 }}>{'>'} resolving handles…</div>
-          <div style={{ marginTop: 8 }}><span style={{ color: '#f5d97a' }}>email</span>  parthivfarazi@icloud.com</div>
-          <div><span style={{ color: '#f5d97a' }}>phone</span>  +1 404 203 5379</div>
-          <div><span style={{ color: '#f5d97a' }}>gh   </span>  parthivFarazi</div>
-          <div><span style={{ color: '#f5d97a' }}>in   </span>  Parthiv Farazi</div>
-          <div style={{ marginTop: 10, color: 'rgba(124,209,122,.65)' }}>{'>'} status: <span style={{ color: '#7cd17a' }}>online</span></div>
-          <div style={{ color: 'rgba(124,209,122,.65)' }}>{'>'} latency: warm</div>
-          <div style={{ marginTop: 14, display: 'flex', alignItems: 'center' }}>
-            <span>$ </span>
-            <span style={{ marginLeft: 2, width: 7, height: 14, background: '#7cd17a', boxShadow: '0 0 6px #7cd17a', display: 'inline-block', animation: 'blink 1s steps(2) infinite' }}/>
-          </div>
-        </div>
-        <div style={{ position: 'absolute', bottom: -4, left: 24, font: '8px "JetBrains Mono", monospace', letterSpacing: '.2em', color: '#f5d97a' }}>
-          ◉ LIGHTHOUSE-01
-        </div>
+        <div style={{ position: 'absolute', top: -9, left: '50%', width: 18, height: 18, marginLeft: -9, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #d35a4a 0%, #9a2a1a 60%, #5a1208 100%)', boxShadow: '0 3px 5px rgba(0,0,0,.45)' }}/>
+        <h2 style={{ font: 'italic 24px/1.15 var(--rw-serif)', margin: '0 0 12px' }}>What I am looking for</h2>
+        <p style={{ font: '21px/1.4 "Caveat", cursive', margin: 0 }}>
+          I am graduating from Georgia Tech in December 2026 and looking for a full-time software engineering role.
+        </p>
+        <p style={{ font: '21px/1.4 "Caveat", cursive', margin: '12px 0 0' }}>
+          Email is the quickest way to reach me.
+        </p>
       </div>
 
       <svg viewBox="0 0 120 16" width="120" height="16" style={{ position: 'absolute', right: 60, top: 620, transform: 'rotate(-12deg)', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,.5))' }}>
@@ -111,7 +93,6 @@ export function LighthousePanel({ width = 760, height = 780 }: PanelProps) {
         </div>
       </div>
 
-      <style>{`@keyframes blink { 0%,49% {opacity:1} 50%,100% {opacity:0} }`}</style>
     </div>
   );
 }

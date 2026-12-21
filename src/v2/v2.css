@@ -916,8 +916,16 @@
   outline-color: var(--v2-lamp);
 }
 
+.v2-end-goal {
+  max-width: 36em;
+  margin: 14px 0 0;
+  color: rgba(245, 238, 226, 0.84);
+  font-size: 19px;
+  line-height: 1.5;
+}
+
 .v2-end-mail {
-  margin: 18px 0 0;
+  margin: 22px 0 0;
   font-family: var(--v2-head);
   font-size: clamp(24px, 4.3cqw, 54px);
   font-stretch: 84%;

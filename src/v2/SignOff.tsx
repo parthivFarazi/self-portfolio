@@ -24,6 +24,10 @@ export function SignOff() {
       <div className="v2-end-night">
         <div className="v2-shell v2-end-body">
           <h2>Get in touch</h2>
+          <p className="v2-end-goal">
+            I am graduating from Georgia Tech in December 2026 and looking for a full-time software engineering role.
+            Email is the quickest way to reach me.
+          </p>
           <p className="v2-end-mail">
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </p>

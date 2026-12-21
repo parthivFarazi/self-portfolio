@@ -379,8 +379,8 @@ export function HomeV2() {
                 <div>
                   <dt>School</dt>
                   <dd>
-                    Georgia Tech, computer science, graduating December 2026. My focus areas are artificial
-                    intelligence and modeling and simulation.
+                    Georgia Tech, computer science, graduating December 2026. My two threads, Georgia Tech's name
+                    for focus areas, are Intelligence and Modeling &amp; Simulation.
                   </dd>
                 </div>
                 <div>

@@ -118,7 +118,7 @@ export const BUILDINGS: BuildingDef[] = [
     shape: { kind: 'box', width: 4.4, depth: 4.4, height: 14 },
     color: '#a8553c',
     triggerRadius: 7,
-    panelSize: { w: 720, h: 760 },
+    panelSize: { w: 720, h: 860 },
     colliders: [{ kind: 'box', halfX: 2.6, halfZ: 2.6 }],
   },
   {

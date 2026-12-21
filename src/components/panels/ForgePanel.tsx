@@ -1,5 +1,31 @@
 import type { PanelProps } from './UPDTPanel';
 
+// Every tool here is one a project or role on this site used. The count in the
+// footer is worked out from these lists so it cannot drift from them.
+const SHELVES = [
+  {
+    label: 'Languages',
+    accent: '#f5d97a',
+    items: ['Python', 'TypeScript', 'JavaScript', 'C++', 'C', 'Java', 'SQL', 'Bash'],
+  },
+  {
+    label: 'Frameworks',
+    accent: '#6fd5e0',
+    items: ['React', 'Next.js', 'React Native', 'FastAPI', 'Three.js', 'Framer Motion', 'Expo', 'Tailwind'],
+  },
+  {
+    label: 'AI / ML',
+    accent: '#e07ec3',
+    items: ['PyTorch', 'YOLOv8', 'OpenCV', 'Hugging Face', 'Donut', 'FAISS', 'EmbeddingGemma', 'OpenAI API', 'Dialogflow CX', 'NumPy', 'Pandas'],
+  },
+  {
+    label: 'DevOps & Data',
+    accent: '#94e2c0',
+    items: ['Supabase', 'PostgreSQL', 'Firebase', 'GCP', 'Cloudflare R2', 'Docker', 'GitHub Actions', 'Slurm', 'CUDA', 'PACE H100', 'Linux'],
+  },
+];
+const TOOL_COUNT = SHELVES.reduce((sum, shelf) => sum + shelf.items.length, 0);
+
 export function ForgePanel({ width = 760, height = 780 }: PanelProps) {
   return (
     <div style={{
@@ -34,30 +60,14 @@ export function ForgePanel({ width = 760, height = 780 }: PanelProps) {
         </div>
 
         <div style={{ marginTop: 18, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, flex: 1 }}>
-          <Shelf label="Languages" accent="#f5d97a" items={[
-            { name: 'Python' }, { name: 'TypeScript' }, { name: 'JavaScript' },
-            { name: 'C++' }, { name: 'Java' }, { name: 'SQL' }, { name: 'Bash' },
-          ]}/>
-          <Shelf label="Frameworks" accent="#6fd5e0" items={[
-            { name: 'React' }, { name: 'Next.js' }, { name: 'React Native' },
-            { name: 'FastAPI' }, { name: 'Three.js' }, { name: 'Framer Motion' },
-            { name: 'Expo' }, { name: 'Tailwind' },
-          ]}/>
-          <Shelf label="AI / ML" accent="#e07ec3" items={[
-            { name: 'PyTorch' }, { name: 'Hugging Face' }, { name: 'FAISS' },
-            { name: 'Donut' }, { name: 'EmbeddingGemma' }, { name: 'OpenCV' },
-            { name: 'OpenAI API' }, { name: 'NumPy' },
-          ]}/>
-          <Shelf label="DevOps & Data" accent="#94e2c0" items={[
-            { name: 'GCP' }, { name: 'Firebase' }, { name: 'Supabase' },
-            { name: 'PostgreSQL' }, { name: 'Docker' }, { name: 'GitHub Actions' },
-            { name: 'PACE H100' }, { name: 'Linux' },
-          ]}/>
+          {SHELVES.map((shelf) => (
+            <Shelf key={shelf.label} label={shelf.label} accent={shelf.accent} items={shelf.items.map((name) => ({ name }))}/>
+          ))}
         </div>
 
         <div style={{ marginTop: 16, paddingTop: 12, borderTop: '1px dashed rgba(245,217,122,.3)', display: 'flex', justifyContent: 'space-between', font: '10px "JetBrains Mono", monospace', letterSpacing: '.18em', textTransform: 'uppercase', color: 'rgba(245,217,122,.55)' }}>
           <span>Forged · ATL · 2022 — present</span>
-          <span>33 tools · 4 disciplines</span>
+          <span>{TOOL_COUNT} tools · {SHELVES.length} disciplines</span>
         </div>
       </div>
     </div>

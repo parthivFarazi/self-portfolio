@@ -60,7 +60,7 @@ export function PongPanelV2({ width = 760, height = 880 }: PanelProps) {
           }}>
             <p style={{ margin: 0 }}><span style={{ color: '#c44a3a' }}>★</span> Cross-platform mobile app. <em>70+ users</em>, multiple locations.</p>
             <p style={{ margin: 0 }}><span style={{ color: '#c44a3a' }}>★</span> Supabase backend: secure auth, real-time, persistent storage.</p>
-            <p style={{ margin: 0 }}><span style={{ color: '#c44a3a' }}>★</span> Replaced paper scorebooks and saved <strong style={{ background: '#f5d97a' }}>2+ hrs</strong> of post-game entry.</p>
+            <p style={{ margin: 0 }}><span style={{ color: '#c44a3a' }}>★</span> Replaced paper scorebooks and saved <strong style={{ background: '#f5d97a' }}>2+ hrs</strong> of post-game entry per game.</p>
           </div>
 
           <OpenAppSticker/>

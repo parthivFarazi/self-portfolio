@@ -28,7 +28,7 @@ export function PetronasTowersPanel({ width = 900, height = 820 }: PanelProps) {
         color: '#2a1a0e',
         zIndex: 4,
       }}>
-        Hey, I'm Parthiv. CS @ Georgia Tech (Dec '26), CTO of UPDT.<br/>
+        Hey, I'm Parthiv. CS @ Georgia Tech (Dec '26). I co-founded UPDT and was its CTO until June 2026.<br/>
         Born in Jashore, Khulna, Bangladesh,<br/>
         raised in Kuala Lumpur, Malaysia,<br/>
         I now build from Atlanta at the seam of <em>sports, AI, and product</em>.<br/><br/>
