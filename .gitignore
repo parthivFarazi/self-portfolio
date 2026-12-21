@@ -7,3 +7,7 @@ dist
 .vite
 .vercel
 .env*.local
+
+# The Pong Baseball web export keeps its fonts and icons in a folder that is
+# itself named node_modules. Without them the app never gets past loading.
+!public/pong-baseball/assets/node_modules/
