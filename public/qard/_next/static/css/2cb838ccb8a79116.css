@@ -183,3 +183,109 @@
     font-size: 16.5px !important;
   }
 }
+
+/* ── Every screen: the section names ─────────────────────────────────────
+   Each of these three sections had a tiny capital label sitting above a large
+   paragraph. The label now opens the paragraph it names, in the same type. */
+section[class*="min-h-[100vh]"] > [class*="text-[2vw]"] {
+  display: none !important;
+}
+
+section[class*="min-h-[100vh]"] > h1::before {
+  opacity: 0.55;
+}
+
+section:nth-of-type(3)[class*="min-h-[100vh]"] > h1::before {
+  content: "Our mission: ";
+}
+
+section:nth-of-type(4)[class*="min-h-[100vh]"] > h1::before {
+  content: "Our story: ";
+}
+
+section:nth-of-type(5)[class*="min-h-[100vh]"] > h1::before {
+  content: "Our values: ";
+}
+
+/* ── Laptop and desktop ──────────────────────────────────────────────────
+   The 3D card sat in the middle of the screen, on top of the headline and of
+   the paragraphs that follow. It now sits lower, with the words above it. */
+@media (min-width: 701px) {
+  div[style*="perspective"] {
+    top: 67% !important;
+  }
+
+  section.h-screen > [class*="inset-0"][class*="items-center"] {
+    align-items: flex-start !important;
+    padding-top: 16vh !important;
+  }
+
+  section.h-screen h1 {
+    margin: 0 !important;
+    font-size: min(9.2vw, 15vh, 10rem) !important;
+    line-height: 0.86 !important;
+  }
+
+  [class*="text-[1vw]"] {
+    top: auto !important;
+    bottom: 9vh !important;
+    font-size: max(1vw, 12px) !important;
+  }
+
+  /* The keywords were dimmed until pointed at, and their second lines were
+     cut off. They are readable from the start and shown in full. */
+  [class*="ScrollKeywordsSection_container"] {
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  [class*="ScrollKeywordsSection_description"] {
+    display: block !important;
+    overflow: visible !important;
+    -webkit-line-clamp: unset !important;
+  }
+
+  /* Each keeps to its own side, clear of the card in the middle. */
+  [class*="ScrollKeywordsSection_keywordItem"] {
+    max-width: 31vw !important;
+  }
+
+  [class*="ScrollKeywordsSection_tagline"] {
+    font-size: 3.4vw !important;
+  }
+
+  [class*="ScrollKeywordsSection_keywordItem"]:first-child {
+    top: 14vh !important;
+  }
+
+  [class*="ScrollKeywordsSection_keywordItem"]:nth-child(2) {
+    top: 36% !important;
+  }
+
+  /* Mission, story and values start below the logo and the waitlist button,
+     and end above the card. */
+  section[class*="min-h-[100vh]"] {
+    padding-top: 6.5vw !important;
+  }
+
+  section[class*="min-h-[100vh]"] > h1 {
+    font-size: 3vw !important;
+  }
+
+  /* The floating note moves to the corner, off the waitlist form. */
+  .archive-note {
+    left: 20px !important;
+    transform: none !important;
+  }
+
+  [class*="Footer_footer"] {
+    padding-bottom: 72px !important;
+  }
+}
+
+/* Upright tablets: the screen is narrow for its height, so the keywords take a
+   slimmer column each to stay clear of the card. */
+@media (min-width: 701px) and (max-aspect-ratio: 1/1) {
+  [class*="ScrollKeywordsSection_keywordItem"] {
+    max-width: 26vw !important;
+  }
+}
