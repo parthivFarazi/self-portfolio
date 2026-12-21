@@ -15,7 +15,7 @@
     right: 0;
     left: 0;
     height: 100px;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0, rgba(0, 0, 0, 0.95) 56%, rgba(0, 0, 0, 0));
+    background: linear-gradient(to bottom, #000 0, #000 80%, rgba(0, 0, 0, 0));
     pointer-events: none;
   }
 
@@ -32,9 +32,14 @@
     right: 16px;
   }
 
-  /* The card sits lower, leaving the top of the screen for words. */
+  /* On the original the card stays pinned to the middle of the screen for the
+     whole page. A phone has no room beside it, so every paragraph slid over or
+     under it on the way past. Here the card belongs to the opening screen,
+     below the headline, and scrolls away with it. */
   div[style*="perspective"] {
-    top: 64% !important;
+    position: absolute !important;
+    top: 64vh !important;
+    top: 64svh !important;
   }
 
   /* The opening: the headline above the card, one or two words to a line. */
@@ -63,64 +68,95 @@
     text-align: left !important;
   }
 
-  /* The three keywords. They only brightened when pointed at, which a phone
-     cannot do, so here they are bright from the start. Two sit above the card
-     and one below it. */
+  /* The three keywords, one under the other. They only brightened when
+     pointed at, which a phone cannot do, so they are bright from the start,
+     and their text is shown in full instead of being cut at two lines. */
   [class*="ScrollKeywordsSection_container"] {
-    color: rgba(255, 255, 255, 0.88);
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    width: auto !important;
+    height: auto !important;
+    padding: 64px 24px 8px;
+    color: rgba(255, 255, 255, 0.9);
   }
 
   [class*="ScrollKeywordsSection_keywordItem"] {
-    max-width: 82vw !important;
+    position: static !important;
+    max-width: none !important;
     padding: 0 !important;
-    font-size: 16px !important;
-  }
-
-  [class*="ScrollKeywordsSection_keywordItem"]:first-child {
-    top: 106px !important;
-    left: 24px !important;
-  }
-
-  [class*="ScrollKeywordsSection_keywordItem"]:nth-child(2) {
-    top: auto !important;
-    right: 24px !important;
-    bottom: calc(36vh + 104px) !important;
-    bottom: calc(100vh - 64svh + 104px) !important;
     transform: none !important;
-  }
-
-  [class*="ScrollKeywordsSection_keywordItem"]:nth-child(3) {
-    top: calc(64vh + 104px) !important;
-    top: calc(64svh + 104px) !important;
-    bottom: auto !important;
-    left: 24px !important;
+    font-size: 16px !important;
+    text-align: left !important;
   }
 
   [class*="ScrollKeywordsSection_tagline"] {
-    font-size: 19px !important;
+    margin: 0 0 8px !important;
+    font-size: 22px !important;
   }
 
   [class*="ScrollKeywordsSection_description"] {
-    font-size: 13px !important;
-    line-height: 1.3 !important;
+    display: block !important;
+    overflow: visible !important;
+    -webkit-line-clamp: unset !important;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15.5px !important;
+    line-height: 1.45 !important;
   }
 
-  /* Mission, story and values: a small label, then a paragraph you can read,
-     across the full width, clear of the logo. */
+  /* Mission, story and values: each a heading and a paragraph, as tall as its
+     words and no taller, all starting from the left edge. */
   section[class*="min-h-[100vh]"] {
-    padding: 112px 24px 0 !important;
+    align-items: flex-start !important;
+    min-height: 0 !important;
+    padding: 50px 24px 0 !important;
   }
 
   section[class*="min-h-[100vh]"] > [class*="text-[2vw]"] {
+    width: auto !important;
     max-width: none !important;
-    margin-bottom: 10px !important;
-    font-size: 11.5px !important;
+    margin-bottom: 8px !important;
+    padding: 0 !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-family: Arial, sans-serif;
+    font-size: 22px !important;
+    font-weight: 900;
+    letter-spacing: 0.05em !important;
+    line-height: 1.1;
+    text-align: left !important;
   }
 
   section[class*="min-h-[100vh]"] > h1 {
+    width: auto !important;
     max-width: none !important;
-    font-size: 19px !important;
-    line-height: 1.32 !important;
+    padding: 0 !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 15.5px !important;
+    letter-spacing: 0 !important;
+    line-height: 1.45 !important;
+    text-align: left !important;
+  }
+
+  /* The empty placeholder each of those sections carried for the card. */
+  section[class*="min-h-[100vh]"] > [class*="pointer-events-none"] {
+    display: none !important;
+  }
+
+  /* Team cards: as tall as what is in them, not a fixed height with a gap. */
+  [class*="TeamSection_team-section-overlay"] {
+    min-height: 0 !important;
+    padding: 56px 0 48px !important;
+  }
+
+  [class*="TeamSection_team-cards"] {
+    gap: 18px !important;
+    margin-top: 28px !important;
+  }
+
+  [class*="TeamSection_team-card__"] {
+    width: calc(100vw - 48px) !important;
+    min-height: 0 !important;
+    padding: 26px 22px 22px !important;
   }
 
   /* Room at the very bottom for the note that floats there. */
@@ -129,10 +165,11 @@
   }
 }
 
-/* A short phone, such as an iPhone SE: a smaller card, and everything a size down. */
+/* A short phone, such as an iPhone SE: a smaller card and headline. */
 @media (max-width: 700px) and (max-height: 620px) {
   div[style*="perspective"] {
-    top: 62% !important;
+    top: 62vh !important;
+    top: 62svh !important;
     width: 230px !important;
     min-width: 230px !important;
     height: 148px !important;
@@ -151,61 +188,5 @@
     bottom: 56px !important;
     bottom: calc(100vh - 100svh + 56px) !important;
     font-size: 11px !important;
-  }
-
-  [class*="ScrollKeywordsSection_keywordItem"]:first-child {
-    top: 96px !important;
-  }
-
-  [class*="ScrollKeywordsSection_keywordItem"]:nth-child(2) {
-    bottom: calc(38vh + 86px) !important;
-    bottom: calc(100vh - 62svh + 86px) !important;
-  }
-
-  [class*="ScrollKeywordsSection_keywordItem"]:nth-child(3) {
-    top: calc(62vh + 84px) !important;
-    top: calc(62svh + 84px) !important;
-  }
-
-  [class*="ScrollKeywordsSection_tagline"] {
-    font-size: 16.5px !important;
-  }
-
-  [class*="ScrollKeywordsSection_description"] {
-    font-size: 12px !important;
-  }
-
-  section[class*="min-h-[100vh]"] {
-    padding-top: 100px !important;
-  }
-
-  section[class*="min-h-[100vh]"] > h1 {
-    font-size: 16.5px !important;
-  }
-}
-
-/* ── Phones only: the section names ──────────────────────────────────────
-   On a phone each of these three sections had a tiny capital label above a
-   large paragraph. The label opens the paragraph it names instead. Laptop and
-   tablet are left exactly as the original site was. */
-@media (max-width: 700px) {
-  section[class*="min-h-[100vh]"] > [class*="text-[2vw]"] {
-    display: none !important;
-  }
-
-  section[class*="min-h-[100vh]"] > h1::before {
-    opacity: 0.55;
-  }
-
-  section:nth-of-type(3)[class*="min-h-[100vh]"] > h1::before {
-    content: "Our mission: ";
-  }
-
-  section:nth-of-type(4)[class*="min-h-[100vh]"] > h1::before {
-    content: "Our story: ";
-  }
-
-  section:nth-of-type(5)[class*="min-h-[100vh]"] > h1::before {
-    content: "Our values: ";
   }
 }
