@@ -52,6 +52,9 @@
     top: auto !important;
     right: 24px !important;
     bottom: 62px !important;
+    /* In Safari the toolbar covers the bottom of a full-height section, so
+       measure up from the bottom of what can actually be seen. */
+    bottom: calc(100vh - 100svh + 62px) !important;
     left: 24px !important;
     max-width: none !important;
     font-size: 11.5px !important;
@@ -82,11 +85,13 @@
     top: auto !important;
     right: 24px !important;
     bottom: calc(36vh + 104px) !important;
+    bottom: calc(100vh - 64svh + 104px) !important;
     transform: none !important;
   }
 
   [class*="ScrollKeywordsSection_keywordItem"]:nth-child(3) {
     top: calc(64vh + 104px) !important;
+    top: calc(64svh + 104px) !important;
     bottom: auto !important;
     left: 24px !important;
   }
@@ -144,6 +149,7 @@
 
   [class*="text-[1vw]"] {
     bottom: 56px !important;
+    bottom: calc(100vh - 100svh + 56px) !important;
     font-size: 11px !important;
   }
 
@@ -153,10 +159,12 @@
 
   [class*="ScrollKeywordsSection_keywordItem"]:nth-child(2) {
     bottom: calc(38vh + 86px) !important;
+    bottom: calc(100vh - 62svh + 86px) !important;
   }
 
   [class*="ScrollKeywordsSection_keywordItem"]:nth-child(3) {
     top: calc(62vh + 84px) !important;
+    top: calc(62svh + 84px) !important;
   }
 
   [class*="ScrollKeywordsSection_tagline"] {
