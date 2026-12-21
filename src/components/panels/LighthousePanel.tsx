@@ -65,7 +65,7 @@ export function LighthousePanel({ width = 760, height = 780 }: PanelProps) {
         <div style={{ position: 'absolute', top: -9, left: '50%', width: 18, height: 18, marginLeft: -9, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #d35a4a 0%, #9a2a1a 60%, #5a1208 100%)', boxShadow: '0 3px 5px rgba(0,0,0,.45)' }}/>
         <h2 style={{ font: 'italic 24px/1.15 var(--rw-serif)', margin: '0 0 12px' }}>What I am looking for</h2>
         <p style={{ font: '21px/1.4 "Caveat", cursive', margin: 0 }}>
-          I graduated from Georgia Tech in December 2026 and am looking for a full-time software engineering role.
+          I graduated from Georgia Tech in December 2026 and am looking for a full-time role.
         </p>
         <p style={{ font: '21px/1.4 "Caveat", cursive', margin: '12px 0 0' }}>
           Email is the quickest way to reach me.

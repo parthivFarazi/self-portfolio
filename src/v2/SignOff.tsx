@@ -25,7 +25,7 @@ export function SignOff() {
         <div className="v2-shell v2-end-body">
           <h2>Get in touch</h2>
           <p className="v2-end-goal">
-            I graduated from Georgia Tech in December 2026 and am looking for a full-time software engineering role.
+            I graduated from Georgia Tech in December 2026 and am looking for a full-time role.
             Email is the quickest way to reach me.
           </p>
           <p className="v2-end-mail">
