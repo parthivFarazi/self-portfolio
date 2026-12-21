@@ -364,17 +364,13 @@
   outline-offset: 3px;
 }
 
-/* Three screens of an app. The one pointed at, or tapped, steps forward and is named. */
-.bd-phones button {
+/* Three screens of an app. The one pointed at steps forward and is named; a click opens the project. */
+.bd-phones a {
   display: block;
-  padding: 0;
-  border: 0;
   border-radius: 14px;
-  background: none;
-  cursor: pointer;
 }
 
-.bd-phones button:focus-visible {
+.bd-phones a:focus-visible {
   outline: 2px solid var(--v2-accent);
   outline-offset: 3px;
 }

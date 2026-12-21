@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
+import { createContext, useContext, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
 import detect from '@/demos/vision/detect.json';
 import { FRAME_H, FRAME_W } from '@/demos/vision/data';
 import { pitchPath, type Mat3 } from '@/demos/vision/geometry';
@@ -50,22 +50,29 @@ function A({ link, className }: { link: Link; className?: string }) {
   );
 }
 
-/** Three screens of an app. Point at one, or tap it, and it steps forward and is named. */
+/** Where a row's pictures lead: its project page. */
+const PhonesLink = createContext({ href: '/', label: '' });
+
+/**
+ * Three screens of an app. Point at one and it steps forward and is named.
+ * Click any of them and the project opens, as the other rows' pictures do.
+ */
 function Phones({ shots }: { shots: Array<{ src: string; alt: string }> }) {
   const [front, setFront] = useState(0);
+  const to = useContext(PhonesLink);
   return (
     <div className="v2-phones bd-phones">
       {shots.map((shot, k) => (
-        <button
+        <a
           key={shot.src}
-          type="button"
+          href={to.href}
           className={k === front ? 'is-front' : undefined}
-          aria-pressed={k === front}
-          onClick={() => setFront(k)}
+          aria-label={`${to.label}. ${shot.alt}`}
           onMouseEnter={() => setFront(k)}
+          onFocus={() => setFront(k)}
         >
-          <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" />
-        </button>
+          <img src={shot.src} alt="" loading="lazy" decoding="async" />
+        </a>
       ))}
       <p className="bd-phones-note" aria-live="polite">
         {shots[front].alt}
@@ -143,7 +150,7 @@ interface Feature {
   story: Link;
   link?: Link;
   media: ReactNode;
-  /** The picture can be operated, so it is not also a link. */
+  /** The picture can be operated, so the frame around it is not one big link. */
   live?: boolean;
 }
 
@@ -303,7 +310,11 @@ export function HomeV2() {
           {FEATURES.map((feature) => (
             <article key={feature.key} id={`row-${feature.key}`} className="v2-row" style={{ ['--row-accent' as string]: accentOf(feature.key) }}>
               {feature.live ? (
-                <div className="v2-media v2-reveal">{feature.media}</div>
+                <div className="v2-media v2-reveal">
+                  <PhonesLink.Provider value={{ href: feature.story.href, label: `${feature.story.label}: ${feature.name}` }}>
+                    {feature.media}
+                  </PhonesLink.Provider>
+                </div>
               ) : (
                 <a className="v2-media v2-reveal" href={feature.story.href} aria-label={`${feature.story.label}: ${feature.name}`}>
                   {feature.media}
